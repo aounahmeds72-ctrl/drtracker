@@ -81,7 +81,7 @@ code{background:var(--hover);padding:2px 6px;border-radius:4px;font-size:12px;fo
 .clock{background:var(--black);color:#fff;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:600;
   white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
 .clock svg{width:13px;height:13px;opacity:.85}
-.content{padding:24px 26px 48px;flex:1}
+.content{padding:24px 26px 24px;flex:1}
 .view{display:none;animation:fade .2s ease}
 .view.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -268,7 +268,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
   .sidebar.open{transform:translateX(0)}
   .main{margin-left:0}
   .hamburger{display:flex}
-  .content{padding:18px 16px 48px}
+  .content{padding:18px 16px 20px}
   .topbar{padding:12px 16px;gap:10px;flex-wrap:wrap}
   .topbar-right{margin-left:auto;gap:8px}
   .search-box input{width:150px}
@@ -282,10 +282,11 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
   .add-layout{grid-template-columns:1fr}
   .edit-list{max-height:260px}
   .db-status .label{display:none}
+  .site-footer{padding:0 16px 22px}
 }
 @media(max-width:640px){
   .search-box{display:none}
-  .content{padding:14px 12px 48px}
+  .content{padding:14px 12px 16px}
   .topbar{padding:10px 12px}
   .form-actions{flex-direction:column}
   .form-actions .btn{width:100%}
@@ -312,6 +313,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
   .btn-xs{padding:5px 8px;font-size:11px;min-height:26px}
   tbody td{padding:9px 10px;font-size:12px}
   thead th{padding:9px 10px;font-size:10px}
+  .site-footer{padding:0 12px 18px}
 }
 @media(max-width:400px){
   .cards{grid-template-columns:1fr}
@@ -323,10 +325,14 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
 
 /* ============================================================
-   DEVELOPER CREDIT + TYPEWRITING ANIMATION
+   SITE FOOTER — DEVELOPED BY (with typewriting animation)
    ============================================================ */
+.site-footer{
+  margin-top:auto;
+  padding:0 26px 26px;
+}
 .dev-credit{
-  margin-top:32px;padding:24px 26px;
+  padding:22px 26px;
   background:var(--card);
   border:1px solid var(--border);
   border-radius:14px;
@@ -473,7 +479,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
       <section class="view active" id="view-dashboard">
         <div class="cards" id="dashCards"></div>
         <div class="panel">
-          <div class="panel-head"><h3>Recent Records</h3><span class="spacer"></span>
+          <div class="panel-head"><h3>Recent Records</h3><span class="spacer"></span><span class="subtle-tag">Longest aging first</span>
             <button class="btn btn-outline btn-sm" data-action="goto-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New DR</button>
           </div>
           <div class="table-wrap" id="recentTable"></div>
@@ -615,7 +621,10 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         <div class="panel"><div class="panel-head"><h3>Storage Summary</h3></div><div class="report-stats" id="backupStats"></div></div>
       </section>
 
-      <!-- DEVELOPER CREDIT -->
+    </main>
+
+    <!-- ========== SITE FOOTER ========== -->
+    <footer class="site-footer">
       <div class="dev-credit">
         <div class="dc-left">
           <div class="dc-badge">AA</div>
@@ -633,8 +642,8 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
           <span>Pakistan Standard Time <strong>Asia/Karachi</strong></span>
         </div>
       </div>
+    </footer>
 
-    </main>
   </div>
 </div>
 
@@ -935,12 +944,15 @@ function pendingWaitMs(r){ const t=pktToMs(r.date,r.timeIn); return t===null?0:M
 function offloadMs(r){ if(!r.timeIn||!r.timeOut) return null; const inMs=pktToMs(r.date,r.timeIn); let outMs=pktToMs(r.date,r.timeOut); if(inMs===null||outMs===null) return null; if(outMs<inMs) outMs+=86400000; return outMs-inMs; }
 function agingBucket(ms){ const h=ms/3600000; if(h<=2) return {cls:'green',label:'0–2 Hrs'}; if(h<=4) return {cls:'yellow',label:'2–4 Hrs'}; if(h<=6) return {cls:'orange',label:'4–6 Hrs'}; return {cls:'red',label:'6+ Hrs'}; }
 function agingBadge(ms){ const b=agingBucket(ms); return `<span class="badge ${b.cls}">${b.label}</span>`; }
-function liveAgingText(r){
+/* Universal aging for any record — used for Recent Records sorting & display */
+function recordAgeMs(r){
   const st = getStatus(r);
-  if(st === 'IN TRANSIT') return fmtDuration(transitAgeMs(r));
-  if(st === 'PENDING OFFLOADING') return fmtDuration(pendingWaitMs(r));
-  return fmtDuration(offloadMs(r));
+  if(st === 'IN TRANSIT')         return transitAgeMs(r);
+  if(st === 'PENDING OFFLOADING') return pendingWaitMs(r);
+  if(st === 'CLOSED')             return offloadMs(r) || 0;
+  return 0;
 }
+function liveAgingText(r){ return fmtDuration(recordAgeMs(r)); }
 
 /* ============================================================
    NAVIGATION
@@ -1009,7 +1021,7 @@ function matchesFilters(r){
 }
 
 /* ============================================================
-   DASHBOARD — Recent Records with Aging column
+   DASHBOARD — Recent Records sorted by AGING (longest first)
    ============================================================ */
 function renderDashboard(){
   const total=records.length;
@@ -1035,7 +1047,14 @@ function renderDashboard(){
       <div class="c-value">${typeof c.value==='number'?c.value:esc(c.value)}</div>
       <div class="c-sub">${c.sub}</div>
     </div>`).join('');
-  const recent=[...records].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,6);
+
+  /* Sort by aging duration — MOST AGED on TOP, LEAST AGED at BOTTOM */
+  const recent = records
+    .map(r => ({ record: r, age: recordAgeMs(r) }))
+    .sort((a, b) => b.age - a.age)
+    .slice(0, 6)
+    .map(x => x.record);
+
   if(!recent.length){
     $('#recentTable').innerHTML=`<table><tbody><tr><td class="empty">No records yet — add your first DR or bulk import.</td></tr></tbody></table>`;
     return;
@@ -1047,6 +1066,7 @@ function renderDashboard(){
     </tr></thead><tbody>
       ${recent.map((r,i)=>{
         const st = getStatus(r);
+        const b  = agingBucket(recordAgeMs(r));
         return `<tr>
           <td class="num">${i+1}</td>
           <td>${esc(r.planId)}</td>
@@ -1056,7 +1076,7 @@ function renderDashboard(){
           <td>${formatDateDisplay(r.date)}</td>
           <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
           <td>${statusBadge(st)}</td>
-          <td class="mono">${liveAgingText(r)}</td>
+          <td><span class="badge ${b.cls}">${liveAgingText(r)}</span></td>
         </tr>`;
       }).join('')}
     </tbody></table>`;
@@ -1638,17 +1658,11 @@ function getAgingRecords(){
     return matchesSearch(r);
   });
 }
-function computeAgingMs(r){
-  const st = getStatus(r);
-  if(st === 'IN TRANSIT')         return transitAgeMs(r);
-  if(st === 'PENDING OFFLOADING') return pendingWaitMs(r);
-  return 0;
-}
 function renderAgingReport(){
   const el = $('#agingTable');
   if(!el) return;
   const rows = getAgingRecords()
-    .map(r=>({ ...r, _age: computeAgingMs(r) }))
+    .map(r=>({ ...r, _age: recordAgeMs(r) }))
     .sort((a,b)=> b._age - a._age);
   if(!rows.length){
     el.innerHTML = `<table><tbody><tr><td class="empty" colspan="8">No active vehicles in this period.</td></tr></tbody></table>`;
@@ -1681,7 +1695,7 @@ function renderAgingReport(){
 }
 function buildAgingPrintableReport(){
   const rows = getAgingRecords()
-    .map(r=>({ ...r, _age: computeAgingMs(r) }))
+    .map(r=>({ ...r, _age: recordAgeMs(r) }))
     .sort((a,b)=> b._age - a._age);
   const now = pktNow();
   const rangeLabel = reportPreset === 'all' ? 'All Records' : `${formatDateDisplay(reportRange.from)} → ${formatDateDisplay(reportRange.to)}`;
@@ -1743,10 +1757,7 @@ function buildAgingPrintableReport(){
   .footer .foot-right{text-align:right}
   .footer .foot-right .lbl{font-size:8px;text-transform:uppercase;letter-spacing:1.2px;color:#a3a3a3;font-weight:700;display:block;margin-bottom:3px}
   .footer .foot-right .name{color:#0a0a0a;font-size:11px;letter-spacing:-.1px;font-weight:800;position:relative;display:inline-block}
-  .footer .foot-right .name::after{
-    content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:100%;
-    background:#0a0a0a;opacity:.15;border-radius:2px;
-  }
+  .footer .foot-right .name::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:100%;background:#0a0a0a;opacity:.15;border-radius:2px}
   @media print{
     body{padding:0}
     @page{size:A4;margin:14mm}
@@ -1900,7 +1911,7 @@ function renderBackupStats(){
 }
 function exportJSON(){
   if(!records.length){ toast('No records to back up','error'); return; }
-  const payload={app:'DR Tracking System',version:10,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
+  const payload={app:'DR Tracking System',version:11,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
   download(`DR_Backup_${pktNow().date}.json`,JSON.stringify(payload,null,2),'application/json'); toast('Backup file downloaded');
 }
 async function importJSON(file){
