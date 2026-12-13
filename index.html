@@ -321,6 +321,113 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .hint.warn{color:#b45309;font-weight:600}
 .hint a{color:var(--black);text-decoration:underline}
 .mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+
+/* ============================================================
+   DEVELOPER CREDIT + TYPEWRITING ANIMATION
+   ============================================================ */
+.dev-credit{
+  margin-top:32px;padding:24px 26px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:22px;flex-wrap:wrap;
+  box-shadow:var(--shadow-xs);
+  position:relative;overflow:hidden;
+}
+.dev-credit::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#0a0a0a 0%,#525252 50%,#0a0a0a 100%);
+  background-size:100% 200%;
+  animation:creditBarShine 3s ease-in-out infinite;
+  border-radius:14px 0 0 14px;
+}
+@keyframes creditBarShine{
+  0%,100%{background-position:0% 0%}
+  50%{background-position:0% 100%}
+}
+.dev-credit .dc-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.dev-credit .dc-badge{
+  width:46px;height:46px;flex:0 0 46px;border-radius:12px;
+  background:var(--black);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;letter-spacing:.4px;
+  box-shadow:0 4px 14px rgba(10,10,10,.32);
+  animation:badgePop .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes badgePop{
+  from{transform:scale(0) rotate(-45deg);opacity:0}
+  to{transform:scale(1) rotate(0);opacity:1}
+}
+.dev-credit .dc-text{min-width:0;overflow:hidden}
+.dev-credit .dc-text .dc-label{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);font-weight:700;margin-bottom:4px;
+  opacity:0;animation:fadeInLabel .5s ease-out .4s forwards;
+}
+@keyframes fadeInLabel{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.dev-credit .dc-text .dc-name{
+  font-size:16px;color:var(--text);font-weight:800;
+  letter-spacing:-.2px;line-height:1.2;
+  display:flex;align-items:center;gap:6px;
+}
+.dev-credit .dc-text .dc-name .typewriter{
+  display:inline-block;
+  overflow:hidden;
+  white-space:nowrap;
+  width:0;
+  border-right:2px solid var(--black);
+  vertical-align:bottom;
+  animation:
+    typewrite 2s steps(10, end) .8s forwards,
+    blinkCaret .75s step-end .8s infinite;
+}
+@keyframes typewrite{
+  from{width:0}
+  to{width:10.5ch}
+}
+@keyframes blinkCaret{
+  0%,100%{border-color:transparent}
+  50%{border-color:var(--black)}
+}
+.dev-credit .dc-text .dc-name .star-icon{
+  width:15px;height:15px;color:var(--black);
+  opacity:0;
+  animation:starSpin .8s cubic-bezier(.34,1.56,.64,1) 3.1s forwards;
+}
+@keyframes starSpin{
+  from{opacity:0;transform:rotate(-180deg) scale(0)}
+  to{opacity:1;transform:rotate(0) scale(1)}
+}
+.dev-credit .dc-right{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted);font-weight:500;
+  opacity:0;animation:fadeInRight .6s ease-out 3.3s forwards;
+}
+@keyframes fadeInRight{
+  from{opacity:0;transform:translateX(8px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.dev-credit .dc-right strong{color:var(--text);font-weight:700}
+.dev-credit .dc-dot{
+  width:4px;height:4px;border-radius:50%;background:var(--border-2);
+  display:inline-block;margin:0 2px;
+}
+@media(max-width:600px){
+  .dev-credit{padding:18px 16px;gap:14px}
+  .dev-credit .dc-badge{width:38px;height:38px;flex:0 0 38px;font-size:13px;border-radius:10px}
+  .dev-credit .dc-text .dc-name{font-size:14px}
+  .dev-credit .dc-text .dc-name .typewriter{animation:typewrite 1.6s steps(10,end) .6s forwards,blinkCaret .75s step-end .6s infinite}
+  .dev-credit .dc-right{font-size:10.5px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dev-credit::before,.dev-credit .dc-badge,.dev-credit .dc-text .dc-label,
+  .dev-credit .dc-text .dc-name .typewriter,.dev-credit .dc-text .dc-name .star-icon,
+  .dev-credit .dc-right{animation:none!important;opacity:1!important;width:auto!important;border-right:none!important}
+}
 </style>
 </head>
 <body>
@@ -403,7 +510,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
               <div class="field"><label>Time In (PKT)</label><div class="input-row"><input type="time" id="timeIn"><button type="button" class="btn btn-ghost btn-sm" data-action="now-in">Now</button></div></div>
               <div class="field"><label>Time Out (PKT)</label><div class="input-row"><input type="time" id="timeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="now-out">Now</button></div></div>
             </div>
-            <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT • Time In only → PENDING OFFLOADING • Time In + Time Out → CLOSED<br><strong>Tip:</strong> Pick a record from the left panel to edit it, or click <strong>New</strong> to start fresh. Adding a Time Out to a pending DR opens the close dialog.</div>
+            <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT • Time In only → PENDING OFFLOADING • Time In + Time Out → CLOSED<br><strong>Tip:</strong> Pick a record from the left panel to edit it, or click <strong>New</strong> to start fresh.</div>
             <div class="form-actions">
               <button class="btn btn-primary" data-action="save-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save DR</button>
               <button class="btn btn-outline" data-action="update-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Update / Close DR</button>
@@ -456,6 +563,15 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         </div>
         <div class="panel"><div class="panel-head"><h3>Daily Receiving Performance</h3></div><div class="table-wrap" id="dailyTable"></div></div>
         <div class="panel"><div class="panel-head"><h3>Date-wise Vehicle Receiving History</h3></div><div class="table-wrap" id="historyTable"></div></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Aging Report — Active Vehicles</h3>
+            <span class="spacer"></span>
+            <span class="subtle-tag">In Transit + Pending Offloading · longest first</span>
+            <button class="btn btn-primary btn-sm" data-action="print-aging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Aging Report</button>
+          </div>
+          <div class="table-wrap" id="agingTable"></div>
+        </div>
       </section>
 
       <section class="view" id="view-backup">
@@ -498,6 +614,26 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         </div>
         <div class="panel"><div class="panel-head"><h3>Storage Summary</h3></div><div class="report-stats" id="backupStats"></div></div>
       </section>
+
+      <!-- DEVELOPER CREDIT -->
+      <div class="dev-credit">
+        <div class="dc-left">
+          <div class="dc-badge">AA</div>
+          <div class="dc-text">
+            <div class="dc-label">Developed by</div>
+            <div class="dc-name">
+              <span class="typewriter">Aoun Ahmed</span>
+              <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="dc-right">
+          <span>DR Tracking <strong>&amp;</strong> Vehicle Receiving System</span>
+          <span class="dc-dot"></span>
+          <span>Pakistan Standard Time <strong>Asia/Karachi</strong></span>
+        </div>
+      </div>
+
     </main>
   </div>
 </div>
@@ -693,7 +829,7 @@ let currentView = 'dashboard';
 let closingId = null;
 let timeInId = null;
 let editingId = null;
-let reportPreset = 'all';      /* default = All DRs */
+let reportPreset = 'all';
 let filters = { search:'', date:'', status:'', site:'', pallet:'', vehicle:'' };
 let reportRange = { from:'', to:'' };
 const authorizedEdits = new Set();
@@ -799,7 +935,6 @@ function pendingWaitMs(r){ const t=pktToMs(r.date,r.timeIn); return t===null?0:M
 function offloadMs(r){ if(!r.timeIn||!r.timeOut) return null; const inMs=pktToMs(r.date,r.timeIn); let outMs=pktToMs(r.date,r.timeOut); if(inMs===null||outMs===null) return null; if(outMs<inMs) outMs+=86400000; return outMs-inMs; }
 function agingBucket(ms){ const h=ms/3600000; if(h<=2) return {cls:'green',label:'0–2 Hrs'}; if(h<=4) return {cls:'yellow',label:'2–4 Hrs'}; if(h<=6) return {cls:'orange',label:'4–6 Hrs'}; return {cls:'red',label:'6+ Hrs'}; }
 function agingBadge(ms){ const b=agingBucket(ms); return `<span class="badge ${b.cls}">${b.label}</span>`; }
-/* Live aging text used in Recent Records + In Transit + Pending */
 function liveAgingText(r){
   const st = getStatus(r);
   if(st === 'IN TRANSIT') return fmtDuration(transitAgeMs(r));
@@ -874,7 +1009,7 @@ function matchesFilters(r){
 }
 
 /* ============================================================
-   DASHBOARD — Recent Records now include an Aging column
+   DASHBOARD — Recent Records with Aging column
    ============================================================ */
 function renderDashboard(){
   const total=records.length;
@@ -900,7 +1035,6 @@ function renderDashboard(){
       <div class="c-value">${typeof c.value==='number'?c.value:esc(c.value)}</div>
       <div class="c-sub">${c.sub}</div>
     </div>`).join('');
-
   const recent=[...records].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,6);
   if(!recent.length){
     $('#recentTable').innerHTML=`<table><tbody><tr><td class="empty">No records yet — add your first DR or bulk import.</td></tr></tbody></table>`;
@@ -913,7 +1047,6 @@ function renderDashboard(){
     </tr></thead><tbody>
       ${recent.map((r,i)=>{
         const st = getStatus(r);
-        const aging = liveAgingText(r);
         return `<tr>
           <td class="num">${i+1}</td>
           <td>${esc(r.planId)}</td>
@@ -923,7 +1056,7 @@ function renderDashboard(){
           <td>${formatDateDisplay(r.date)}</td>
           <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
           <td>${statusBadge(st)}</td>
-          <td class="mono">${aging}</td>
+          <td class="mono">${liveAgingText(r)}</td>
         </tr>`;
       }).join('')}
     </tbody></table>`;
@@ -1400,7 +1533,7 @@ async function bulkImportNow(){
 function bulkClear(){ $('#bulkImportText').value=''; $('#bulkPreviewArea').innerHTML=''; bulkPreview=null; toast('Import panel cleared','info'); }
 
 /* ============================================================
-   REPORTS — default "All DRs"
+   REPORTS
    ============================================================ */
 function setPreset(preset){
   reportPreset=preset; const today=pktNow().date;
@@ -1490,6 +1623,181 @@ function renderReports(){
       </tr>`).join('')}
     </tbody></table>`;
   }
+  renderAgingReport();
+}
+
+/* ============================================================
+   AGING REPORT
+   ============================================================ */
+function getAgingRecords(){
+  return records.filter(r=>{
+    const st = getStatus(r);
+    if(st === 'CLOSED') return false;
+    if(reportRange.from && r.date < reportRange.from) return false;
+    if(reportRange.to   && r.date > reportRange.to)   return false;
+    return matchesSearch(r);
+  });
+}
+function computeAgingMs(r){
+  const st = getStatus(r);
+  if(st === 'IN TRANSIT')         return transitAgeMs(r);
+  if(st === 'PENDING OFFLOADING') return pendingWaitMs(r);
+  return 0;
+}
+function renderAgingReport(){
+  const el = $('#agingTable');
+  if(!el) return;
+  const rows = getAgingRecords()
+    .map(r=>({ ...r, _age: computeAgingMs(r) }))
+    .sort((a,b)=> b._age - a._age);
+  if(!rows.length){
+    el.innerHTML = `<table><tbody><tr><td class="empty" colspan="8">No active vehicles in this period.</td></tr></tbody></table>`;
+    return;
+  }
+  el.innerHTML = `
+    <table>
+      <thead><tr>
+        <th>S.No</th><th>Date</th><th>Plan ID</th><th>Vehicle</th>
+        <th>Time In</th><th>Aging Time</th><th>Aging Level</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map((r,i)=>{
+          const st  = getStatus(r);
+          const b   = agingBucket(r._age);
+          const tin = r.timeIn ? formatTimeDisplay(r.timeIn) : '—';
+          return `<tr>
+            <td class="num">${i+1}</td>
+            <td>${formatDateDisplay(r.date)}</td>
+            <td>${esc(r.planId||'—')}</td>
+            <td><strong>${esc(r.vehicleNumber)}</strong></td>
+            <td class="mono">${tin}</td>
+            <td class="mono"><strong>${fmtDuration(r._age)}</strong></td>
+            <td><span class="badge ${b.cls}">${b.label}</span></td>
+            <td>${statusBadge(st)}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+function buildAgingPrintableReport(){
+  const rows = getAgingRecords()
+    .map(r=>({ ...r, _age: computeAgingMs(r) }))
+    .sort((a,b)=> b._age - a._age);
+  const now = pktNow();
+  const rangeLabel = reportPreset === 'all' ? 'All Records' : `${formatDateDisplay(reportRange.from)} → ${formatDateDisplay(reportRange.to)}`;
+  const total   = rows.length;
+  const transit = rows.filter(r=>getStatus(r)==='IN TRANSIT').length;
+  const pending = rows.filter(r=>getStatus(r)==='PENDING OFFLOADING').length;
+  const over4   = rows.filter(r=>r._age > 4*3600000).length;
+  const over6   = rows.filter(r=>r._age > 6*3600000).length;
+  const oldest  = rows.length ? Math.max(...rows.map(r=>r._age)) : 0;
+  const tableRows = rows.map((r,i)=>{
+    const st = getStatus(r);
+    const b  = agingBucket(r._age);
+    const tin = r.timeIn ? formatTimeDisplay(r.timeIn) : '—';
+    return `<tr>
+      <td class="num">${i+1}</td>
+      <td>${esc(formatDateDisplay(r.date))}</td>
+      <td>${esc(r.planId||'—')}</td>
+      <td><strong>${esc(r.vehicleNumber)}</strong></td>
+      <td class="mono">${tin}</td>
+      <td class="mono"><strong>${fmtDuration(r._age)}</strong></td>
+      <td><span class="pill ${b.cls}">${b.label}</span></td>
+      <td>${st}</td>
+    </tr>`;
+  }).join('');
+  return `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Aging Report — ${esc(now.date)}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;color:#0a0a0a;padding:34px 40px;font-size:11px;line-height:1.5;background:#fff}
+  .header{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #0a0a0a;padding-bottom:14px;margin-bottom:20px;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .logo{width:42px;height:42px;border-radius:10px;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.5px}
+  .brand h1{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+  .brand p{font-size:10px;color:#737373;margin-top:2px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+  .meta{text-align:right;font-size:10px;color:#737373;line-height:1.7}
+  .meta strong{color:#0a0a0a;font-weight:700}
+  h2{font-size:14px;font-weight:800;letter-spacing:-.1px;margin:0 0 6px}
+  .subtitle{font-size:10.5px;color:#737373;margin-bottom:16px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .stat{border:1px solid #e5e5e5;border-left:3px solid #0a0a0a;border-radius:7px;padding:9px 13px;min-width:118px;background:#fafafa}
+  .stat .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:#737373;font-weight:700}
+  .stat .v{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.3px}
+  .stat.danger{border-left-color:#dc2626}
+  .stat.warn{border-left-color:#f97316}
+  table{width:100%;border-collapse:collapse;font-size:10px}
+  thead th{background:#0a0a0a;color:#fff;text-align:left;padding:8px 10px;font-weight:700;font-size:8.5px;text-transform:uppercase;letter-spacing:.6px}
+  tbody td{padding:7px 10px;border-bottom:1px solid #ededed;vertical-align:middle}
+  tbody tr:nth-child(even) td{background:#fafafa}
+  td.num{color:#737373;font-weight:600;width:38px}
+  td.mono{font-variant-numeric:tabular-nums;font-weight:600}
+  .pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:8.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+  .pill.green{background:#dcfce7;color:#166534}
+  .pill.yellow{background:#fef9c3;color:#854d0e}
+  .pill.orange{background:#ffedd5;color:#9a3412}
+  .pill.red{background:#fee2e2;color:#991b1b}
+  .footer{margin-top:24px;padding-top:16px;border-top:1px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;color:#a3a3a3;flex-wrap:wrap;gap:14px}
+  .footer .foot-left{line-height:1.6}
+  .footer .foot-left strong{color:#737373;font-weight:600}
+  .footer .foot-right{text-align:right}
+  .footer .foot-right .lbl{font-size:8px;text-transform:uppercase;letter-spacing:1.2px;color:#a3a3a3;font-weight:700;display:block;margin-bottom:3px}
+  .footer .foot-right .name{color:#0a0a0a;font-size:11px;letter-spacing:-.1px;font-weight:800;position:relative;display:inline-block}
+  .footer .foot-right .name::after{
+    content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:100%;
+    background:#0a0a0a;opacity:.15;border-radius:2px;
+  }
+  @media print{
+    body{padding:0}
+    @page{size:A4;margin:14mm}
+    .stat{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    thead th,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style></head><body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">DR</div>
+      <div><h1>DR Tracking System</h1><p>Aging Report · Active Vehicles</p></div>
+    </div>
+    <div class="meta">
+      <div>Period: <strong>${esc(rangeLabel)}</strong></div>
+      <div>Generated: <strong>${now.date} · ${now.timeSec} PKT</strong></div>
+      <div>Records: <strong>${total}</strong></div>
+    </div>
+  </div>
+  <h2>Aging Summary — Active Vehicles</h2>
+  <div class="subtitle">Vehicles currently in transit or waiting to be offloaded, sorted by longest aging first.</div>
+  <div class="stats">
+    <div class="stat"><div class="l">Total Active</div><div class="v">${total}</div></div>
+    <div class="stat"><div class="l">In Transit</div><div class="v">${transit}</div></div>
+    <div class="stat"><div class="l">Pending Offloading</div><div class="v">${pending}</div></div>
+    <div class="stat warn"><div class="l">Over 4 Hours</div><div class="v">${over4}</div></div>
+    <div class="stat danger"><div class="l">Over 6 Hours</div><div class="v">${over6}</div></div>
+    <div class="stat"><div class="l">Oldest Aging</div><div class="v">${fmtDuration(oldest)}</div></div>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th>Date</th><th>Plan ID</th><th>Vehicle</th><th>Time In</th><th>Aging Time</th><th>Aging Level</th><th>Status</th></tr></thead>
+    <tbody>${tableRows || `<tr><td colspan="8" style="text-align:center;padding:24px;color:#a3a3a3;font-style:italic">No active vehicles in this period</td></tr>`}</tbody>
+  </table>
+  <div class="footer">
+    <div class="foot-left">
+      DR Tracking &amp; Vehicle Receiving Management System<br>
+      <span style="font-size:8.5px">All times shown in <strong>Pakistan Standard Time (Asia/Karachi)</strong></span>
+    </div>
+    <div class="foot-right">
+      <span class="lbl">Developed by</span>
+      <span class="name">Aoun Ahmed</span>
+    </div>
+  </div>
+</body></html>`;
+}
+function printAgingReport(){
+  const html = buildAgingPrintableReport();
+  const w = window.open('', '_blank');
+  if(!w){ toast('Please allow pop-ups to print','error'); return; }
+  w.document.open(); w.document.write(html); w.document.close(); w.focus();
+  setTimeout(()=>{ try{ w.print(); }catch(e){} }, 450);
 }
 
 /* ============================================================
@@ -1530,12 +1838,33 @@ function buildPrintableReport(){
   }).join('');
   const rangeLabel=reportPreset==='all'?'All Records':`${esc(formatDateDisplay(reportRange.from))} → ${esc(formatDateDisplay(reportRange.to))}`;
   return `<html><head><meta charset="utf-8"><title>DR Receiving Report</title>
-  <style>body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;color:#0a0a0a;padding:26px;font-size:11px}h1{font-size:19px;margin:0 0 4px}.meta{color:#737373;font-size:10.5px;margin-bottom:16px}.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.stat{border:1px solid #e5e5e5;border-left:3px solid #0a0a0a;border-radius:6px;padding:7px 12px;min-width:130px;background:#fafafa}.stat .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:#737373;font-weight:700}.stat .v{font-size:14px;font-weight:800;margin-top:2px}table{width:100%;border-collapse:collapse;font-size:9px}th{background:#0a0a0a;color:#fff;text-align:left;padding:6px 7px;font-size:8px;text-transform:uppercase}td{padding:5px 7px;border-bottom:1px solid #e5e5e5}tr:nth-child(even) td{background:#fafafa}.foot{margin-top:18px;font-size:9px;color:#a3a3a3;text-align:center}@media print{body{padding:0}@page{size:landscape;margin:12mm}}</style></head><body>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;color:#0a0a0a;padding:26px;font-size:11px}
+    h1{font-size:19px;margin:0 0 4px}
+    .meta{color:#737373;font-size:10.5px;margin-bottom:16px}
+    .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+    .stat{border:1px solid #e5e5e5;border-left:3px solid #0a0a0a;border-radius:6px;padding:7px 12px;min-width:130px;background:#fafafa}
+    .stat .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:#737373;font-weight:700}
+    .stat .v{font-size:14px;font-weight:800;margin-top:2px}
+    table{width:100%;border-collapse:collapse;font-size:9px}
+    th{background:#0a0a0a;color:#fff;text-align:left;padding:6px 7px;font-size:8px;text-transform:uppercase}
+    td{padding:5px 7px;border-bottom:1px solid #e5e5e5}
+    tr:nth-child(even) td{background:#fafafa}
+    .foot{margin-top:20px;padding-top:12px;border-top:1px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;color:#a3a3a3;flex-wrap:wrap;gap:12px}
+    .foot .fl{line-height:1.6}
+    .foot .fr{text-align:right}
+    .foot .fr .lbl{font-size:7.5px;text-transform:uppercase;letter-spacing:1.2px;color:#a3a3a3;font-weight:700;display:block;margin-bottom:2px}
+    .foot .fr .nm{color:#0a0a0a;font-size:10px;letter-spacing:-.1px;font-weight:800}
+    @media print{body{padding:0}@page{size:landscape;margin:12mm}}
+  </style></head><body>
   <h1>DR Tracking &amp; Vehicle Receiving Report</h1>
   <div class="meta">Period: <strong>${rangeLabel}</strong> · Generated: ${now.date} ${now.timeSec} (PKT) · Records: ${rows.length}</div>
   <div class="stats">${statLines.map(([l,v])=>`<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div>
   <table><thead><tr><th>#</th><th>Date</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th><th>Stuffing</th><th>In</th><th>Out</th><th>Duration</th><th>Remarks</th><th>DBMS</th><th>WMS</th><th>Discrepancy</th><th>Receive</th><th>Status</th></tr></thead><tbody>${tableRows||'<tr><td colspan="16" style="text-align:center;padding:20px;color:#a3a3a3">No records</td></tr>'}</tbody></table>
-  <div class="foot">DR Tracking System · PKT (Asia/Karachi)</div></body></html>`;
+  <div class="foot">
+    <div class="fl">DR Tracking System · PKT (Asia/Karachi)</div>
+    <div class="fr"><span class="lbl">Developed by</span><span class="nm">Aoun Ahmed</span></div>
+  </div></body></html>`;
 }
 function printReport(){ const html=buildPrintableReport(); const w=window.open('','_blank'); if(!w){toast('Please allow pop-ups','error'); return;} w.document.open(); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch(e){}},450); }
 function exportPDF(){ const html=buildPrintableReport(); const w=window.open('','_blank'); if(!w){toast('Please allow pop-ups','error'); return;} w.document.open(); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch(e){} toast('Choose "Save as PDF" in the print dialog','info');},450); }
@@ -1571,7 +1900,7 @@ function renderBackupStats(){
 }
 function exportJSON(){
   if(!records.length){ toast('No records to back up','error'); return; }
-  const payload={app:'DR Tracking System',version:8,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
+  const payload={app:'DR Tracking System',version:10,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
   download(`DR_Backup_${pktNow().date}.json`,JSON.stringify(payload,null,2),'application/json'); toast('Backup file downloaded');
 }
 async function importJSON(file){
@@ -1672,6 +2001,7 @@ document.addEventListener('click', e=>{
     case 'export-csv': exportCSV(); break;
     case 'export-pdf': exportPDF(); break;
     case 'print-report': printReport(); break;
+    case 'print-aging': printAgingReport(); break;
     case 'export-json': exportJSON(); break;
     case 'import-json': $('#importFile').click(); break;
     case 'clear-all': clearAllData(); break;
@@ -1764,7 +2094,6 @@ async function init(){
   $('#bulkUpdateExisting').addEventListener('change',()=>{if(bulkPreview) renderBulkPreview(bulkPreview);});
   $('#rFrom').value=addDays(pktNow().date,-6);
   $('#rTo').value=pktNow().date;
-  /* DEFAULT PRESET = ALL DRs */
   setPreset('all');
   setDefaultDate();
   updateFootCount(); updateClock(); navigate('dashboard');
