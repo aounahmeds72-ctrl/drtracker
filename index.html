@@ -441,11 +441,9 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         <div class="panel">
           <div class="panel-head"><h3>Reporting &amp; Analytics</h3><span class="spacer"></span><span class="badge grey" id="rangeLabel">—</span></div>
           <div class="preset-row">
-            <button class="chip active" data-preset="today">Today</button>
-            <button class="chip" data-preset="yesterday">Yesterday</button>
+            <button class="chip active" data-preset="all">All DRs</button>
             <button class="chip" data-preset="7">Last 7 Days</button>
             <button class="chip" data-preset="30">Last 30 Days</button>
-            <button class="chip" data-preset="all">All DRs</button>
             <button class="chip" data-preset="custom">Custom Range</button>
             <div class="custom-range" id="customRange"><input type="date" id="rFrom"><span>to</span><input type="date" id="rTo"></div>
           </div>
@@ -695,7 +693,7 @@ let currentView = 'dashboard';
 let closingId = null;
 let timeInId = null;
 let editingId = null;
-let reportPreset = 'today';
+let reportPreset = 'all';      /* default = All DRs */
 let filters = { search:'', date:'', status:'', site:'', pallet:'', vehicle:'' };
 let reportRange = { from:'', to:'' };
 const authorizedEdits = new Set();
@@ -801,6 +799,13 @@ function pendingWaitMs(r){ const t=pktToMs(r.date,r.timeIn); return t===null?0:M
 function offloadMs(r){ if(!r.timeIn||!r.timeOut) return null; const inMs=pktToMs(r.date,r.timeIn); let outMs=pktToMs(r.date,r.timeOut); if(inMs===null||outMs===null) return null; if(outMs<inMs) outMs+=86400000; return outMs-inMs; }
 function agingBucket(ms){ const h=ms/3600000; if(h<=2) return {cls:'green',label:'0–2 Hrs'}; if(h<=4) return {cls:'yellow',label:'2–4 Hrs'}; if(h<=6) return {cls:'orange',label:'4–6 Hrs'}; return {cls:'red',label:'6+ Hrs'}; }
 function agingBadge(ms){ const b=agingBucket(ms); return `<span class="badge ${b.cls}">${b.label}</span>`; }
+/* Live aging text used in Recent Records + In Transit + Pending */
+function liveAgingText(r){
+  const st = getStatus(r);
+  if(st === 'IN TRANSIT') return fmtDuration(transitAgeMs(r));
+  if(st === 'PENDING OFFLOADING') return fmtDuration(pendingWaitMs(r));
+  return fmtDuration(offloadMs(r));
+}
 
 /* ============================================================
    NAVIGATION
@@ -869,7 +874,7 @@ function matchesFilters(r){
 }
 
 /* ============================================================
-   DASHBOARD
+   DASHBOARD — Recent Records now include an Aging column
    ============================================================ */
 function renderDashboard(){
   const total=records.length;
@@ -895,23 +900,32 @@ function renderDashboard(){
       <div class="c-value">${typeof c.value==='number'?c.value:esc(c.value)}</div>
       <div class="c-sub">${c.sub}</div>
     </div>`).join('');
+
   const recent=[...records].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,6);
-  if(!recent.length){ $('#recentTable').innerHTML=`<table><tbody><tr><td class="empty">No records yet — add your first DR or bulk import.</td></tr></tbody></table>`; return; }
+  if(!recent.length){
+    $('#recentTable').innerHTML=`<table><tbody><tr><td class="empty">No records yet — add your first DR or bulk import.</td></tr></tbody></table>`;
+    return;
+  }
   $('#recentTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Time In</th><th>Status</th>
+      <th>Date</th><th>Time In</th><th>Status</th><th>Aging</th>
     </tr></thead><tbody>
-      ${recent.map((r,i)=>`<tr>
-        <td class="num">${i+1}</td>
-        <td>${esc(r.planId)}</td>
-        <td><strong>${esc(r.drNumber)}</strong></td>
-        <td>${esc(r.vehicleNumber)}</td>
-        <td>${esc(r.site||'—')}</td>
-        <td>${formatDateDisplay(r.date)}</td>
-        <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
-        <td>${statusBadge(getStatus(r))}</td>
-      </tr>`).join('')}
+      ${recent.map((r,i)=>{
+        const st = getStatus(r);
+        const aging = liveAgingText(r);
+        return `<tr>
+          <td class="num">${i+1}</td>
+          <td>${esc(r.planId)}</td>
+          <td><strong>${esc(r.drNumber)}</strong></td>
+          <td>${esc(r.vehicleNumber)}</td>
+          <td>${esc(r.site||'—')}</td>
+          <td>${formatDateDisplay(r.date)}</td>
+          <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
+          <td>${statusBadge(st)}</td>
+          <td class="mono">${aging}</td>
+        </tr>`;
+      }).join('')}
     </tbody></table>`;
 }
 
@@ -1386,7 +1400,7 @@ async function bulkImportNow(){
 function bulkClear(){ $('#bulkImportText').value=''; $('#bulkPreviewArea').innerHTML=''; bulkPreview=null; toast('Import panel cleared','info'); }
 
 /* ============================================================
-   REPORTS
+   REPORTS — default "All DRs"
    ============================================================ */
 function setPreset(preset){
   reportPreset=preset; const today=pktNow().date;
@@ -1557,7 +1571,7 @@ function renderBackupStats(){
 }
 function exportJSON(){
   if(!records.length){ toast('No records to back up','error'); return; }
-  const payload={app:'DR Tracking System',version:7,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
+  const payload={app:'DR Tracking System',version:8,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
   download(`DR_Backup_${pktNow().date}.json`,JSON.stringify(payload,null,2),'application/json'); toast('Backup file downloaded');
 }
 async function importJSON(file){
@@ -1750,11 +1764,11 @@ async function init(){
   $('#bulkUpdateExisting').addEventListener('change',()=>{if(bulkPreview) renderBulkPreview(bulkPreview);});
   $('#rFrom').value=addDays(pktNow().date,-6);
   $('#rTo').value=pktNow().date;
-  setPreset('today');
+  /* DEFAULT PRESET = ALL DRs */
+  setPreset('all');
   setDefaultDate();
   updateFootCount(); updateClock(); navigate('dashboard');
 
-  // Auto-connect using saved or default credentials
   let url=localStorage.getItem(CONFIG_URL_KEY)||DEFAULT_URL;
   let key=localStorage.getItem(CONFIG_KEY_KEY)||DEFAULT_KEY;
   if(!localStorage.getItem(CONFIG_URL_KEY)) localStorage.setItem(CONFIG_URL_KEY,url);
