@@ -205,6 +205,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .badge.grey{background:var(--hover-2);color:var(--muted);border:1px solid var(--border)}
 .badge.blue{background:#dbeafe;color:#1e40af}
 .badge.dark{background:var(--black);color:#fff}
+.badge.ghost{background:transparent;color:var(--muted-2);border:1px dashed var(--border-2);font-weight:600}
 .preset-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .chip{background:var(--card);border:1px solid var(--border-2);color:var(--muted);padding:8px 16px;
   border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s;min-height:36px}
@@ -323,10 +324,6 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .hint.warn{color:#b45309;font-weight:600}
 .hint a{color:var(--black);text-decoration:underline}
 .mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
-
-/* ============================================================
-   SITE FOOTER — DEVELOPED BY (with typewriting animation)
-   ============================================================ */
 .site-footer{margin-top:auto;padding:0 26px 26px}
 .dev-credit{padding:22px 26px;background:var(--card);border:1px solid var(--border);border-radius:14px;
   display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
@@ -416,7 +413,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
       <section class="view active" id="view-dashboard">
         <div class="cards" id="dashCards"></div>
         <div class="panel">
-          <div class="panel-head"><h3>Recent Records</h3><span class="spacer"></span><span class="subtle-tag">Pending: longest waiting first</span>
+          <div class="panel-head"><h3>Recent Records</h3><span class="spacer"></span><span class="subtle-tag">Pending Offloading sorted by longest wait</span>
             <button class="btn btn-outline btn-sm" data-action="goto-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New DR</button>
           </div>
           <div class="table-wrap" id="recentTable"></div>
@@ -453,7 +450,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
               <div class="field"><label>Time In (PKT)</label><div class="input-row"><input type="time" id="timeIn"><button type="button" class="btn btn-ghost btn-sm" data-action="now-in">Now</button></div></div>
               <div class="field"><label>Time Out (PKT)</label><div class="input-row"><input type="time" id="timeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="now-out">Now</button></div></div>
             </div>
-            <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT (no aging yet) • Time In only → PENDING OFFLOADING (aging starts) • Time In + Time Out → CLOSED<br><strong>Tip:</strong> Pick a record from the left panel to edit it, or click <strong>New</strong> to start fresh.</div>
+            <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT (no aging) • Time In only → PENDING OFFLOADING (aging starts now) • Time In + Time Out → CLOSED</div>
             <div class="form-actions">
               <button class="btn btn-primary" data-action="save-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save DR</button>
               <button class="btn btn-outline" data-action="update-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Update / Close DR</button>
@@ -463,9 +460,10 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         </div>
       </section>
 
+      <!-- IN TRANSIT — NO AGING COLUMN, NO AGING DATA -->
       <section class="view" id="view-transit">
         <div class="panel">
-          <div class="panel-head"><h3>Vehicles In Transit</h3><span class="count-pill" id="transitCount">0</span><span class="spacer"></span><span class="subtle-tag">Time In not yet recorded · aging has not started</span></div>
+          <div class="panel-head"><h3>Vehicles In Transit</h3><span class="count-pill" id="transitCount">0</span><span class="spacer"></span><span class="subtle-tag">Time In not yet recorded</span></div>
           <div id="transitFilterSlot"></div>
           <div class="table-wrap" id="transitTable"></div>
         </div>
@@ -473,7 +471,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 
       <section class="view" id="view-pending">
         <div class="panel">
-          <div class="panel-head"><h3>Pending Offloading</h3><span class="count-pill" id="pendingCount">0</span><span class="spacer"></span><span class="subtle-tag">Live waiting time · aging starts from Time In</span></div>
+          <div class="panel-head"><h3>Pending Offloading</h3><span class="count-pill" id="pendingCount">0</span><span class="spacer"></span><span class="subtle-tag">Aging starts at Time In</span></div>
           <div id="pendingFilterSlot"></div>
           <div class="table-wrap" id="pendingTable"></div>
         </div>
@@ -510,7 +508,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
           <div class="panel-head">
             <h3>Aging Report — Pending Offloading</h3>
             <span class="spacer"></span>
-            <span class="subtle-tag">Only vehicles waiting to be offloaded · longest first</span>
+            <span class="subtle-tag">Only Pending vehicles · aging starts at Time In</span>
             <button class="btn btn-primary btn-sm" data-action="print-aging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Aging Report</button>
           </div>
           <div class="table-wrap" id="agingTable"></div>
@@ -557,10 +555,8 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         </div>
         <div class="panel"><div class="panel-head"><h3>Storage Summary</h3></div><div class="report-stats" id="backupStats"></div></div>
       </section>
-
     </main>
 
-    <!-- ========== SITE FOOTER ========== -->
     <footer class="site-footer">
       <div class="dev-credit">
         <div class="dc-left">
@@ -580,7 +576,6 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         </div>
       </div>
     </footer>
-
   </div>
 </div>
 
@@ -877,27 +872,49 @@ function wmsBadge(v){ return v==='YES'?`<span class="badge dark">${ic('checkSm',
 function discrepancyBadge(r){ if(r.discrepancy==='YES') return `<span class="badge red" title="${esc(r.discrepancyDetail||'')}">${ic('alert',11)} YES</span>`; if(r.discrepancy==='NO') return `<span class="badge green">${ic('checkSm',11)} NO</span>`; return `<span class="badge grey">—</span>`; }
 function receiveBadge(v){ if(v==='RECEIVED') return `<span class="badge dark">RECEIVED</span>`; if(v==='PARTIAL') return `<span class="badge yellow">PARTIAL</span>`; if(v==='NOT RECEIVED') return `<span class="badge red">NOT RECEIVED</span>`; return `<span class="badge grey">—</span>`; }
 
-/* Aging — only PENDING OFFLOADING has active aging (starts from Time In).
-   IN TRANSIT → no aging yet (vehicle hasn't arrived).
-   CLOSED → no aging (completed). Use offloadMs for duration. */
-function pendingWaitMs(r){ const t=pktToMs(r.date,r.timeIn); return t===null?0:Math.max(0,Date.now()-t); }
-function offloadMs(r){ if(!r.timeIn||!r.timeOut) return null; const inMs=pktToMs(r.date,r.timeIn); let outMs=pktToMs(r.date,r.timeOut); if(inMs===null||outMs===null) return null; if(outMs<inMs) outMs+=86400000; return outMs-inMs; }
+/* ---------- Aging: ONLY for PENDING OFFLOADING ----------
+   - IN TRANSIT: returns null — aging has NOT started (vehicle not arrived yet)
+   - PENDING: returns ms since Time In
+   - CLOSED: returns null — aging ended (use offloadMs for duration) */
+function pendingWaitMs(r){
+  if(!r.timeIn) return null;               // no time in → no aging
+  const t = pktToMs(r.date, r.timeIn);
+  if(t === null) return null;
+  return Math.max(0, Date.now() - t);
+}
+function offloadMs(r){
+  if(!r.timeIn||!r.timeOut) return null;
+  const inMs=pktToMs(r.date,r.timeIn);
+  let outMs=pktToMs(r.date,r.timeOut);
+  if(inMs===null||outMs===null) return null;
+  if(outMs<inMs) outMs+=86400000;
+  return outMs-inMs;
+}
 
-/* Universal aging — null when aging has not started (in-transit) or ended (closed) */
+/* Hard rule: aging only applies to PENDING OFFLOADING */
 function recordAgeMs(r){
-  if(getStatus(r) === 'PENDING OFFLOADING') return pendingWaitMs(r);
-  return null;
+  const st = getStatus(r);
+  if(st !== 'PENDING OFFLOADING') return null;   // IN TRANSIT & CLOSED → no aging
+  return pendingWaitMs(r);
 }
 
 function agingBucket(ms){ const h=ms/3600000; if(h<=2) return {cls:'green',label:'0–2 Hrs'}; if(h<=4) return {cls:'yellow',label:'2–4 Hrs'}; if(h<=6) return {cls:'orange',label:'4–6 Hrs'}; return {cls:'red',label:'6+ Hrs'}; }
 function agingBadge(ms){ const b=agingBucket(ms); return `<span class="badge ${b.cls}">${b.label}</span>`; }
 
-/* Aging cell for Recent Records — only pending shows aging */
+/* Aging cell renderer for tables that mix statuses (Dashboard Recent, etc.) */
 function agingCellFor(r){
-  const age = recordAgeMs(r);
-  if(age === null) return `<span style="color:var(--muted-2)">—</span>`;
-  const b = agingBucket(age);
-  return `<span class="badge ${b.cls}" title="${b.label}">${fmtDuration(age)}</span>`;
+  const st = getStatus(r);
+  if(st === 'PENDING OFFLOADING'){
+    const age = pendingWaitMs(r);
+    if(age === null) return `<span class="badge ghost">Not started</span>`;
+    const b = agingBucket(age);
+    return `<span class="badge ${b.cls}" title="${b.label}">${fmtDuration(age)}</span>`;
+  }
+  if(st === 'IN TRANSIT'){
+    return `<span class="badge ghost">Not arrived</span>`;
+  }
+  /* CLOSED */
+  return `<span class="badge ghost">Completed</span>`;
 }
 
 /* ============================================================
@@ -906,7 +923,7 @@ function agingCellFor(r){
 const VIEW_META = {
   dashboard:{title:'Dashboard',sub:'Live overview of vehicle receiving'},
   add:{title:'Add / Edit DR',sub:'Browse existing records or create a new DR'},
-  transit:{title:'In Transit',sub:'Vehicles without Time In — aging has not started'},
+  transit:{title:'In Transit',sub:'Vehicles without Time In — aging not started'},
   pending:{title:'Pending Offloading',sub:'Vehicles at receiving waiting to be offloaded'},
   closed:{title:'Closed DRs',sub:'Completed receiving records'},
   reports:{title:'Reports & Analytics',sub:'Performance insights and exports'},
@@ -967,7 +984,8 @@ function matchesFilters(r){
 }
 
 /* ============================================================
-   DASHBOARD — Recent Records sorted by aging (pending first, longest first)
+   DASHBOARD — Recent Records
+   Sort: PENDING first (longest wait on top), then In Transit & Closed by updatedAt
    ============================================================ */
 function renderDashboard(){
   const total=records.length;
@@ -980,7 +998,7 @@ function renderDashboard(){
   const sites=new Set(records.map(r=>r.site).filter(Boolean)).size;
   const cards=[
     {label:'Total DRs',value:total,sub:'All records',icon:'file',emphasis:true},
-    {label:'In Transit',value:transit,sub:'No Time In · no aging',icon:'truck'},
+    {label:'In Transit',value:transit,sub:'No Time In · not aging',icon:'truck'},
     {label:'Pending Offloading',value:pending,sub:'Aging active',icon:'clock'},
     {label:'Closed DRs',value:closed,sub:'Completed',icon:'check'},
     {label:'Active Sites',value:sites,sub:'Distinct sites',icon:'mapPin'},
@@ -994,14 +1012,12 @@ function renderDashboard(){
       <div class="c-sub">${c.sub}</div>
     </div>`).join('');
 
-  /* Sort by aging:
-     - PENDING records first (sorted by aging desc — longest wait first)
-     - Then other records (CLOSED + IN TRANSIT) by updatedAt desc */
+  /* Sort: PENDING first (longest wait), then others by recency */
   const recent = records
     .map(r => ({ record: r, age: recordAgeMs(r) }))
     .sort((a, b) => {
-      if(a.age !== null && b.age !== null) return b.age - a.age;
-      if(a.age !== null) return -1;
+      if(a.age !== null && b.age !== null) return b.age - a.age;   // both pending → longest first
+      if(a.age !== null) return -1;                                 // pending before non-pending
       if(b.age !== null) return 1;
       return String(b.record.updatedAt||'').localeCompare(String(a.record.updatedAt||''));
     })
@@ -1064,12 +1080,15 @@ async function selectRecordForEdit(id){
 }
 
 /* ============================================================
-   IN TRANSIT (NO AGING — aging has not started until Time In is entered)
+   IN TRANSIT — NO AGING COLUMN, NO AGING DATA EVER
    ============================================================ */
 function renderTransit(){
   const list=records.filter(r=>getStatus(r)==='IN TRANSIT').filter(matchesFilters).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   $('#transitCount').textContent=list.length;
-  if(!list.length){ $('#transitTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="10">No vehicles currently in transit.</td></tr></tbody></table>`; return; }
+  if(!list.length){
+    $('#transitTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="10">No vehicles currently in transit.</td></tr></tbody></table>`;
+    return;
+  }
   $('#transitTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
@@ -1094,7 +1113,7 @@ function renderTransit(){
 }
 
 /* ============================================================
-   PENDING (AGING ACTIVE — from Time In)
+   PENDING — AGING ACTIVE (starts at Time In)
    ============================================================ */
 function renderPending(){
   const list=records.filter(r=>getStatus(r)==='PENDING OFFLOADING').filter(matchesFilters).sort((a,b)=>pktToMs(a.date,a.timeIn)-pktToMs(b.date,b.timeIn));
@@ -1106,7 +1125,7 @@ function renderPending(){
       <th>Date</th><th>Time In</th><th>Stuffing</th><th>Remarks</th>
       <th>Waiting</th><th>Aging</th><th>Action</th>
     </tr></thead><tbody>
-      ${list.map((r,i)=>{ const w=pendingWaitMs(r); return `<tr>
+      ${list.map((r,i)=>{ const w=pendingWaitMs(r)||0; return `<tr>
         <td class="num">${i+1}</td>
         <td>${esc(r.planId)}</td>
         <td><strong>${esc(r.drNumber)}</strong></td>
@@ -1163,14 +1182,20 @@ function renderClosed(){
 }
 
 /* ============================================================
-   LIVE TICK — only pending has live aging
+   LIVE TICK — only pending cells update (transit & closed have no aging)
    ============================================================ */
 function updateLiveCells(){
   const now=Date.now();
   $$('[data-live]').forEach(el=>{
     const k=el.dataset.live;
-    if(k==='pending'){ const s=pktToMs(el.dataset.date,el.dataset.timein); el.textContent=fmtDuration(s===null?0:Math.max(0,now-s)); }
-    else if(k==='aging'){ const s=pktToMs(el.dataset.date,el.dataset.timein); el.innerHTML=agingBadge(s===null?0:Math.max(0,now-s)); }
+    if(k==='pending'){
+      const s=pktToMs(el.dataset.date,el.dataset.timein);
+      el.textContent=fmtDuration(s===null?0:Math.max(0,now-s));
+    } else if(k==='aging'){
+      const s=pktToMs(el.dataset.date,el.dataset.timein);
+      el.innerHTML=agingBadge(s===null?0:Math.max(0,now-s));
+    }
+    /* NOTE: no 'transit' handler — aging does NOT exist for transit */
   });
 }
 function updateClock(){ const n=pktNow(); const c=$('#clock'); if(c) c.innerHTML=`${ic('clock',13)}<span>${formatDateDisplay(n.date)} · ${n.timeSec} PKT</span>`; }
@@ -1380,7 +1405,7 @@ async function deleteRecord(id){
 }
 
 /* ============================================================
-   BULK IMPORT PARSERS
+   BULK IMPORT
    ============================================================ */
 function parseImportDate(str){
   if(!str) return ''; str=String(str).trim(); let m;
@@ -1597,11 +1622,11 @@ function renderReports(){
 }
 
 /* ============================================================
-   AGING REPORT — only PENDING OFFLOADING (aging has started)
+   AGING REPORT — PENDING ONLY
    ============================================================ */
 function getAgingRecords(){
   return records.filter(r=>{
-    if(getStatus(r) !== 'PENDING OFFLOADING') return false;
+    if(getStatus(r) !== 'PENDING OFFLOADING') return false;   // only pending has aging
     if(reportRange.from && r.date < reportRange.from) return false;
     if(reportRange.to   && r.date > reportRange.to)   return false;
     return matchesSearch(r);
@@ -1611,7 +1636,7 @@ function renderAgingReport(){
   const el = $('#agingTable');
   if(!el) return;
   const rows = getAgingRecords()
-    .map(r=>({ ...r, _age: pendingWaitMs(r) }))
+    .map(r=>({ ...r, _age: pendingWaitMs(r) || 0 }))
     .sort((a,b)=> b._age - a._age);
   if(!rows.length){
     el.innerHTML = `<table><tbody><tr><td class="empty" colspan="8">No pending offloading vehicles in this period.</td></tr></tbody></table>`;
@@ -1643,7 +1668,7 @@ function renderAgingReport(){
 }
 function buildAgingPrintableReport(){
   const rows = getAgingRecords()
-    .map(r=>({ ...r, _age: pendingWaitMs(r) }))
+    .map(r=>({ ...r, _age: pendingWaitMs(r) || 0 }))
     .sort((a,b)=> b._age - a._age);
   const now = pktNow();
   const rangeLabel = reportPreset === 'all' ? 'All Records' : `${formatDateDisplay(reportRange.from)} → ${formatDateDisplay(reportRange.to)}`;
@@ -1856,7 +1881,7 @@ function renderBackupStats(){
 }
 function exportJSON(){
   if(!records.length){ toast('No records to back up','error'); return; }
-  const payload={app:'DR Tracking System',version:12,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
+  const payload={app:'DR Tracking System',version:13,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
   download(`DR_Backup_${pktNow().date}.json`,JSON.stringify(payload,null,2),'application/json'); toast('Backup file downloaded');
 }
 async function importJSON(file){
