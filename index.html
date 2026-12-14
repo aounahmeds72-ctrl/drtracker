@@ -195,6 +195,8 @@ tbody tr.partial-row{background:var(--purple-bg)!important}
 tbody tr.partial-row:hover{background:#ddd6fe!important}
 td.num{color:var(--muted);font-weight:600}
 td.mono{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
+td .dt-date{font-size:12px;color:var(--text);font-weight:500;line-height:1.2}
+td .dt-time{font-size:11px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
 td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:italic;background:var(--card)!important}
 .tbl-actions{display:flex;gap:6px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:10.5px;
@@ -282,6 +284,49 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .copy-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .spin{animation:spin .6s linear}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.hint.warn{color:#b45309;font-weight:600}
+.hint a{color:var(--black);text-decoration:underline}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+.site-footer{margin-top:auto;padding:0 26px 26px}
+.dev-credit{padding:22px 26px;background:var(--card);border:1px solid var(--border);border-radius:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  box-shadow:var(--shadow-xs);position:relative;overflow:hidden}
+.dev-credit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#0a0a0a 0%,#525252 50%,#0a0a0a 100%);background-size:100% 200%;
+  animation:creditBarShine 3s ease-in-out infinite;border-radius:14px 0 0 14px}
+@keyframes creditBarShine{0%,100%{background-position:0% 0%}50%{background-position:0% 100%}}
+.dev-credit .dc-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.dev-credit .dc-badge{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:var(--black);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.4px;
+  box-shadow:0 4px 14px rgba(10,10,10,.32);animation:badgePop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes badgePop{from{transform:scale(0) rotate(-45deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.dev-credit .dc-text{min-width:0;overflow:hidden}
+.dev-credit .dc-text .dc-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);font-weight:700;margin-bottom:4px;opacity:0;animation:fadeInLabel .5s ease-out .4s forwards}
+@keyframes fadeInLabel{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.dev-credit .dc-text .dc-name{font-size:16px;color:var(--text);font-weight:800;
+  letter-spacing:-.2px;line-height:1.2;display:flex;align-items:center;gap:6px}
+.dev-credit .dc-text .dc-name .typewriter{display:inline-block;overflow:hidden;white-space:nowrap;width:0;
+  border-right:2px solid var(--black);vertical-align:bottom;
+  animation:
+    typewriterLoop 22s linear 0s infinite,
+    blinkCaret .75s step-end 0s infinite}
+@keyframes typewriterLoop{
+  0%   { width: 0; animation-timing-function: steps(10, end); }
+  7%   { width: 10.5ch; animation-timing-function: linear; }
+  93%  { width: 10.5ch; animation-timing-function: steps(10, end); }
+  100% { width: 0; }
+}
+@keyframes blinkCaret{0%,100%{border-color:transparent}50%{border-color:var(--black)}}
+.dev-credit .dc-text .dc-name .star-icon{width:15px;height:15px;color:var(--black);
+  animation:starPulse 2s ease-in-out infinite}
+@keyframes starPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.85}}
+.dev-credit .dc-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:11.5px;
+  color:var(--muted);font-weight:500;opacity:0;animation:fadeInRight .6s ease-out 1.5s forwards}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+.dev-credit .dc-right strong{color:var(--text);font-weight:700}
+.dev-credit .dc-dot{width:4px;height:4px;border-radius:50%;background:var(--border-2);display:inline-block;margin:0 2px}
 @media(max-width:1080px){.search-box input{width:200px}}
 @media(max-width:900px){
   .sidebar{transform:translateX(-100%)}
@@ -337,60 +382,14 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
   .pagination{flex-direction:column;align-items:stretch}
   .pagination .pg-info{text-align:center}
   .pagination .pg-controls{justify-content:center}
-}
-@media(max-width:400px){
-  .cards{grid-template-columns:1fr}
-  .report-stats{grid-template-columns:1fr}
-}
-.hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
-.hint.warn{color:#b45309;font-weight:600}
-.hint a{color:var(--black);text-decoration:underline}
-.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
-.site-footer{margin-top:auto;padding:0 26px 26px}
-.dev-credit{padding:22px 26px;background:var(--card);border:1px solid var(--border);border-radius:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
-  box-shadow:var(--shadow-xs);position:relative;overflow:hidden}
-.dev-credit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(180deg,#0a0a0a 0%,#525252 50%,#0a0a0a 100%);background-size:100% 200%;
-  animation:creditBarShine 3s ease-in-out infinite;border-radius:14px 0 0 14px}
-@keyframes creditBarShine{0%,100%{background-position:0% 0%}50%{background-position:0% 100%}}
-.dev-credit .dc-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
-.dev-credit .dc-badge{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:var(--black);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.4px;
-  box-shadow:0 4px 14px rgba(10,10,10,.32);animation:badgePop .6s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes badgePop{from{transform:scale(0) rotate(-45deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-.dev-credit .dc-text{min-width:0;overflow:hidden}
-.dev-credit .dc-text .dc-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;
-  color:var(--muted);font-weight:700;margin-bottom:4px;opacity:0;animation:fadeInLabel .5s ease-out .4s forwards}
-@keyframes fadeInLabel{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.dev-credit .dc-text .dc-name{font-size:16px;color:var(--text);font-weight:800;
-  letter-spacing:-.2px;line-height:1.2;display:flex;align-items:center;gap:6px}
-/* TYPEWRITER — continuous loop: type → hold → delete → repeat */
-.dev-credit .dc-text .dc-name .typewriter{display:inline-block;overflow:hidden;white-space:nowrap;width:0;
-  border-right:2px solid var(--black);vertical-align:bottom;
-  animation:
-    typewriterLoop 22s linear 0s infinite,
-    blinkCaret .75s step-end 0s infinite}
-@keyframes typewriterLoop{
-  0%   { width: 0; animation-timing-function: steps(10, end); }
-  7%   { width: 10.5ch; animation-timing-function: linear; }
-  93%  { width: 10.5ch; animation-timing-function: steps(10, end); }
-  100% { width: 0; }
-}
-@keyframes blinkCaret{0%,100%{border-color:transparent}50%{border-color:var(--black)}}
-.dev-credit .dc-text .dc-name .star-icon{width:15px;height:15px;color:var(--black);
-  animation:starPulse 2s ease-in-out infinite}
-@keyframes starPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.85}}
-.dev-credit .dc-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:11.5px;
-  color:var(--muted);font-weight:500;opacity:0;animation:fadeInRight .6s ease-out 1.5s forwards}
-@keyframes fadeInRight{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
-.dev-credit .dc-right strong{color:var(--text);font-weight:700}
-.dev-credit .dc-dot{width:4px;height:4px;border-radius:50%;background:var(--border-2);display:inline-block;margin:0 2px}
-@media(max-width:600px){
   .dev-credit{padding:18px 16px;gap:14px}
   .dev-credit .dc-badge{width:38px;height:38px;flex:0 0 38px;font-size:13px;border-radius:10px}
   .dev-credit .dc-text .dc-name{font-size:14px}
   .dev-credit .dc-right{font-size:10.5px;gap:10px}
+}
+@media(max-width:400px){
+  .cards{grid-template-columns:1fr}
+  .report-stats{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   .dev-credit::before,.dev-credit .dc-badge,.dev-credit .dc-text .dc-label,
@@ -473,7 +472,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
               <div class="field"><label>DR Number *</label><input type="text" id="drNumber" placeholder="e.g. DR-586-0445878" autocomplete="off"></div>
               <div class="field"><label>Vehicle Number *</label><input type="text" id="vehicleNumber" placeholder="e.g. SMA-112" autocomplete="off"></div>
               <div class="field"><label>Site *</label><input type="text" id="site" placeholder="e.g. 7" autocomplete="off"></div>
-              <div class="field"><label>Date *</label><input type="date" id="date"></div>
+              <div class="field"><label>DR Date *</label><input type="date" id="date"></div>
               <div class="field"><label>Stuffing *</label><select id="palletized"><option value="PALLETIZED">Palletized</option><option value="NON-PALLETIZED">Non-Palletized</option></select></div>
               <div class="field"><label>Remarks</label><input type="text" id="remarks" placeholder="e.g. WMS-TRF-1062" autocomplete="off"></div>
               <div class="field"><label>DBMS</label>
@@ -481,10 +480,13 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
                   <label class="switch"><input type="checkbox" id="dbms"><span class="slider"></span></label>
                 </div>
               </div>
+              <div class="field"><label>Date In</label><input type="date" id="dateIn"></div>
               <div class="field"><label>Time In (PKT)</label><div class="input-row"><input type="time" id="timeIn"><button type="button" class="btn btn-ghost btn-sm" data-action="now-in">Now</button></div></div>
+              <div class="field"><label>Date Out</label><input type="date" id="dateOut"></div>
               <div class="field"><label>Time Out (PKT)</label><div class="input-row"><input type="time" id="timeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="now-out">Now</button></div></div>
             </div>
             <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT • Time In only → PENDING OFFLOADING • Time In + Time Out (Partial) → PARTIALLY CLOSED (needs final close) • Time In + Time Out (Received/Not Received) → CLOSED</div>
+            <div class="hint"><strong>Date In / Date Out</strong> capture the actual arrival and release dates (may differ from DR date — useful for overnight offloading). If left blank, they fall back to the DR date.</div>
             <div class="form-actions">
               <button class="btn btn-primary" data-action="save-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save DR</button>
               <button class="btn btn-outline" data-action="update-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Update / Close DR</button>
@@ -535,8 +537,8 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
           </div>
           <div class="report-stats" id="reportStats"></div>
         </div>
-        <div class="panel"><div class="panel-head"><h3>Daily Receiving Performance</h3></div><div class="table-wrap" id="dailyTable"></div></div>
-        <div class="panel"><div class="panel-head"><h3>Date-wise Vehicle Receiving History</h3></div><div class="table-wrap" id="historyTable"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Daily Receiving Performance</h3><span class="subtle-tag">Grouped by arrival date</span></div><div class="table-wrap" id="dailyTable"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Date-wise Vehicle Receiving History</h3><span class="subtle-tag">Includes In + Out datetimes</span></div><div class="table-wrap" id="historyTable"></div></div>
 
         <div class="panel">
           <div class="panel-head">
@@ -618,9 +620,12 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 <div class="modal-backdrop" id="closeModal">
   <div class="modal">
     <h3>Close DR</h3>
-    <div class="sub">Enter completion time, receiving status and optional notes</div>
+    <div class="sub">Enter completion date/time, receiving status and optional notes</div>
     <div class="modal-info" id="modalInfo"></div>
-    <div class="field"><label>Time Out (PKT) *</label><div class="input-row"><input type="time" id="modalTimeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="modal-now">Now</button></div></div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>Date Out *</label><input type="date" id="modalDateOut"></div>
+      <div class="field"><label>Time Out (PKT) *</label><div class="input-row"><input type="time" id="modalTimeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="modal-now">Now</button></div></div>
+    </div>
     <div class="field mt-4"><label>Discrepancy?</label><div class="toggle-row">
       <label class="radio-pill"><input type="radio" name="disc" value="NO" checked> No</label>
       <label class="radio-pill"><input type="radio" name="disc" value="YES"> Yes</label>
@@ -653,7 +658,10 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
     <h3>🔒 Final Close DR</h3>
     <div class="sub">This DR was partially closed. Confirm the final receiving status to complete it.</div>
     <div class="modal-info" id="finalCloseInfo"></div>
-    <div class="field"><label>Final Time Out (PKT) *</label><div class="input-row"><input type="time" id="finalCloseTimeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="final-now">Now</button></div></div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>Final Date Out *</label><input type="date" id="finalCloseDateOut"></div>
+      <div class="field"><label>Final Time Out (PKT) *</label><div class="input-row"><input type="time" id="finalCloseTimeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="final-now">Now</button></div></div>
+    </div>
     <div class="field mt-4"><label>Final Receive Status *</label>
       <select id="finalCloseReceive">
         <option value="RECEIVED">Received (Full)</option>
@@ -678,11 +686,11 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
     <h3>Record Time In</h3>
     <div class="sub">Vehicle arrival at the receiving gate — aging starts now</div>
     <div class="modal-info" id="timeInInfo"></div>
-    <div class="form-grid" style="grid-template-columns:1fr 1fr">
-      <div class="field"><label>Date</label><input type="date" id="tiDate"></div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>Date In *</label><input type="date" id="tiDate"></div>
       <div class="field"><label>Time In (PKT) *</label><div class="input-row"><input type="time" id="tiTime"><button type="button" class="btn btn-ghost btn-sm" data-action="ti-now">Now</button></div></div>
     </div>
-    <div class="hint" id="tiHint"></div>
+    <div class="hint" id="tiHint">Date In defaults to the DR date. Change it if the vehicle arrived on a different day.</div>
     <div class="modal-actions">
       <button class="btn btn-ghost" data-action="ti-cancel">Cancel</button>
       <button class="btn btn-primary" data-action="ti-save">Save Time In</button>
@@ -754,7 +762,9 @@ create table if not exists public.dr_records (
   remarks             text not null default '',
   dbms                text not null default 'NO'
                       check (dbms in ('YES','NO')),
+  date_in             date,
   time_in             text not null default '',
+  date_out            date,
   time_out            text not null default '',
   discrepancy         text not null default ''
                       check (discrepancy in ('','YES','NO')),
@@ -767,10 +777,23 @@ create table if not exists public.dr_records (
   updated_at          timestamptz not null default now()
 );
 
+-- Migration for existing installs (safe to re-run)
+alter table public.dr_records add column if not exists date_in  date;
+alter table public.dr_records add column if not exists date_out date;
+
+update public.dr_records
+   set date_in = date
+ where date_in is null and time_in <> '';
+
+update public.dr_records
+   set date_out = coalesce(date_in, date)
+ where date_out is null and time_out <> '';
+
 create index if not exists idx_dr_records_dr_number  on public.dr_records (dr_number);
 create index if not exists idx_dr_records_plan_id    on public.dr_records (plan_id);
 create index if not exists idx_dr_records_vehicle    on public.dr_records (vehicle_number);
 create index if not exists idx_dr_records_date       on public.dr_records (date);
+create index if not exists idx_dr_records_date_in    on public.dr_records (date_in);
 create index if not exists idx_dr_records_updated_at on public.dr_records (updated_at desc);
 
 create or replace function public.set_updated_at()
@@ -807,7 +830,6 @@ const SVG_PATHS = {
   check:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>',
   checkSm:'<path d="M20 6L9 17l-5-5"/>',
   file:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
-  mapPin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>',
   timer:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   alert:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   x:'<path d="M18 6L6 18M6 6l12 12"/>',
@@ -819,7 +841,7 @@ const SVG_PATHS = {
 function ic(name, size=16){ return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG_PATHS[name]||''}</svg>`; }
 
 /* ============================================================
-   CONSTANTS
+   CONSTANTS / STATE
    ============================================================ */
 const TABLE = 'dr_records';
 const ADMIN_PASSWORD = '17477';
@@ -829,9 +851,6 @@ const CONFIG_URL_KEY = 'dr_sb_url';
 const CONFIG_KEY_KEY = 'dr_sb_key';
 const RECENT_PAGE_SIZE = 20;
 
-/* ============================================================
-   STATE
-   ============================================================ */
 let supabase = null;
 let createClient = null;
 let records = [];
@@ -844,7 +863,6 @@ let editingId = null;
 let reportPreset = 'all';
 let recentPage = 1;
 let filters = { search:'', date:'', status:'', site:'', pallet:'', vehicle:'' };
-let reportRange = { from:'', to:'' };
 const authorizedEdits = new Set();
 
 const $ = (s,c=document)=>c.querySelector(s);
@@ -856,12 +874,30 @@ function esc(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
    PKT UTILITIES
    ============================================================ */
 const pktFormatter = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-function pktNow(){ const parts={}; pktFormatter.formatToParts(new Date()).forEach(p=>{parts[p.type]=p.value;}); let h=parts.hour==='24'?'00':parts.hour;
-  return { date:`${parts.year}-${parts.month}-${parts.day}`, time:`${h}:${parts.minute}`, timeSec:`${h}:${parts.minute}:${parts.second}` }; }
-function pktToMs(dateStr,timeStr){ if(!dateStr) return null; const [y,m,d]=dateStr.split('-').map(Number); const [hh,mm]=(timeStr||'00:00').split(':').map(Number); return Date.UTC(y,m-1,d,hh||0,mm||0,0)-PKT_OFFSET_MS; }
-function addDays(dateStr,n){ const [y,m,d]=dateStr.split('-').map(Number); const t=new Date(Date.UTC(y,m-1,d)+n*86400000); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`; }
+function pktNow(){
+  const parts={}; pktFormatter.formatToParts(new Date()).forEach(p=>{parts[p.type]=p.value;});
+  let h=parts.hour==='24'?'00':parts.hour;
+  return { date:`${parts.year}-${parts.month}-${parts.day}`, time:`${h}:${parts.minute}`, timeSec:`${h}:${parts.minute}:${parts.second}` };
+}
+function pktToMs(dateStr,timeStr){
+  if(!dateStr) return null;
+  const [y,m,d]=dateStr.split('-').map(Number);
+  const [hh,mm]=(timeStr||'00:00').split(':').map(Number);
+  return Date.UTC(y,m-1,d,hh||0,mm||0,0)-PKT_OFFSET_MS;
+}
+function addDays(dateStr,n){
+  const [y,m,d]=dateStr.split('-').map(Number);
+  const t=new Date(Date.UTC(y,m-1,d)+n*86400000);
+  return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`;
+}
 function formatDateDisplay(d){ if(!d) return '—'; const [y,m,dd]=d.split('-'); return `${dd} ${MONTHS[Number(m)-1]||''} ${y}`; }
 function formatTimeDisplay(t){ if(!t) return '—'; const [h,m]=t.split(':').map(Number); if(isNaN(h)||isNaN(m)) return t; const period=h>=12?'PM':'AM'; const hour12=h%12||12; return `${hour12}:${pad(m)} ${period}`; }
+function formatDateTimeDisplay(dateStr, timeStr){
+  const d = dateStr ? formatDateDisplay(dateStr) : '';
+  const t = timeStr ? formatTimeDisplay(timeStr) : '';
+  if(!d && !t) return '—';
+  return [d, t].filter(Boolean).join(' · ');
+}
 function fmtDuration(ms){ if(ms===null||ms===undefined||isNaN(ms)) return '—'; if(ms<0) ms=0; const tm=Math.floor(ms/60000); const d=Math.floor(tm/1440),h=Math.floor((tm%1440)/60),m=tm%60; if(d>0) return `${d}d ${h}h ${m}m`; if(h>0) return `${h}h ${m}m`; return `${m}m`; }
 
 /* ============================================================
@@ -871,16 +907,23 @@ function mapToDb(r){
   return {
     plan_id: r.planId||'', dr_number: r.drNumber||'', vehicle_number: r.vehicleNumber||'',
     site: r.site||'', date: r.date||null, palletized: r.palletized||'PALLETIZED',
-    remarks: r.remarks||'', dbms: r.dbms||'NO', time_in: r.timeIn||'', time_out: r.timeOut||'',
+    remarks: r.remarks||'', dbms: r.dbms||'NO',
+    date_in: r.dateIn||null,   time_in: r.timeIn||'',
+    date_out: r.dateOut||null, time_out: r.timeOut||'',
     discrepancy: r.discrepancy||'', discrepancy_detail: r.discrepancyDetail||'',
-    receive: r.receive||'', wms: r.wms||'NO', updated_at: new Date().toISOString()
+    receive: r.receive||'', wms: r.wms||'NO',
+    updated_at: new Date().toISOString()
   };
 }
 function mapFromDb(r){
   return {
     id: r.id, planId: r.plan_id||'', drNumber: r.dr_number||'', vehicleNumber: r.vehicle_number||'',
     site: r.site||'', date: r.date||'', palletized: r.palletized||'PALLETIZED',
-    remarks: r.remarks||'', dbms: r.dbms||'NO', timeIn: r.time_in||'', timeOut: r.time_out||'',
+    remarks: r.remarks||'', dbms: r.dbms||'NO',
+    dateIn:  r.date_in  || r.date || '',
+    timeIn:  r.time_in  || '',
+    dateOut: r.date_out || r.date_in || r.date || '',
+    timeOut: r.time_out || '',
     discrepancy: r.discrepancy||'', discrepancyDetail: r.discrepancy_detail||'',
     receive: r.receive||'', wms: r.wms||'NO',
     createdAt: r.created_at||'', updatedAt: r.updated_at||''
@@ -934,7 +977,7 @@ function finishAuth(ok){ $('#authModal').classList.remove('show'); const r=authR
 function submitAuth(){ if($('#authPassword').value===ADMIN_PASSWORD) finishAuth(true); else { $('#authError').textContent='Incorrect password. Try again.'; $('#authPassword').value=''; $('#authPassword').focus(); } }
 
 /* ============================================================
-   DERIVED — Status includes PARTIALLY CLOSED
+   STATUS + BADGES
    ============================================================ */
 function getStatus(r){
   if(!r.timeIn) return 'IN TRANSIT';
@@ -953,29 +996,35 @@ function wmsBadge(v){ return v==='YES'?`<span class="badge dark">${ic('checkSm',
 function discrepancyBadge(r){ if(r.discrepancy==='YES') return `<span class="badge red" title="${esc(r.discrepancyDetail||'')}">${ic('alert',11)} YES</span>`; if(r.discrepancy==='NO') return `<span class="badge green">${ic('checkSm',11)} NO</span>`; return `<span class="badge grey">—</span>`; }
 function receiveBadge(v){ if(v==='RECEIVED') return `<span class="badge dark">RECEIVED</span>`; if(v==='PARTIAL') return `<span class="badge partial">PARTIAL</span>`; if(v==='NOT RECEIVED') return `<span class="badge red">NOT RECEIVED</span>`; return `<span class="badge grey">—</span>`; }
 
-/* Aging — only PENDING OFFLOADING actively ages */
+/* Stacked date / time cells used in tables */
+function inCell(r){
+  if(!r.timeIn) return '<span class="badge ghost">—</span>';
+  return `<div class="dt-date">${formatDateDisplay(r.dateIn||r.date)}</div><div class="dt-time">${formatTimeDisplay(r.timeIn)}</div>`;
+}
+function outCell(r){
+  if(!r.timeOut) return '<span class="badge ghost">—</span>';
+  return `<div class="dt-date">${formatDateDisplay(r.dateOut||r.dateIn||r.date)}</div><div class="dt-time">${formatTimeDisplay(r.timeOut)}</div>`;
+}
+
+/* ============================================================
+   AGING (uses Date In + Time In)
+   ============================================================ */
 function pendingWaitMs(r){
   if(!r.timeIn) return null;
-  const t = pktToMs(r.date, r.timeIn);
+  const t = pktToMs(r.dateIn || r.date, r.timeIn);
   if(t === null) return null;
   return Math.max(0, Date.now() - t);
 }
 function offloadMs(r){
-  if(!r.timeIn||!r.timeOut) return null;
-  const inMs=pktToMs(r.date,r.timeIn);
-  let outMs=pktToMs(r.date,r.timeOut);
-  if(inMs===null||outMs===null) return null;
-  if(outMs<inMs) outMs+=86400000;
-  return outMs-inMs;
-}
-function recordAgeMs(r){
-  if(getStatus(r) !== 'PENDING OFFLOADING') return null;
-  return pendingWaitMs(r);
+  if(!r.timeIn || !r.timeOut) return null;
+  const inMs  = pktToMs(r.dateIn  || r.date, r.timeIn);
+  const outMs = pktToMs(r.dateOut || r.dateIn || r.date, r.timeOut);
+  if(inMs === null || outMs === null) return null;
+  return Math.max(0, outMs - inMs);
 }
 function agingBucket(ms){ const h=ms/3600000; if(h<=2) return {cls:'green',label:'0–2 Hrs'}; if(h<=4) return {cls:'yellow',label:'2–4 Hrs'}; if(h<=6) return {cls:'orange',label:'4–6 Hrs'}; return {cls:'red',label:'6+ Hrs'}; }
 function agingBadge(ms){ const b=agingBucket(ms); return `<span class="badge ${b.cls}">${b.label}</span>`; }
 
-/* Aging cell renderer for mixed tables */
 function agingCellFor(r){
   const st = getStatus(r);
   if(st === 'PENDING OFFLOADING'){
@@ -984,16 +1033,11 @@ function agingCellFor(r){
     const b = agingBucket(age);
     return `<span class="badge ${b.cls}" title="${b.label}">${fmtDuration(age)}</span>`;
   }
-  if(st === 'PARTIALLY CLOSED'){
-    return `<span class="badge partial" title="Awaiting final close">Awaiting final</span>`;
-  }
-  if(st === 'IN TRANSIT'){
-    return `<span class="badge ghost">Not arrived</span>`;
-  }
+  if(st === 'PARTIALLY CLOSED') return `<span class="badge partial" title="Awaiting final close">Awaiting final</span>`;
+  if(st === 'IN TRANSIT')       return `<span class="badge ghost">Not arrived</span>`;
   return `<span class="badge ghost">Completed</span>`;
 }
 
-/* Sort: Pending (longest wait) → Partial (newest first) → In Transit (newest) → Closed (newest) */
 function compareRecords(a, b){
   const sa = getStatus(a), sb = getStatus(b);
   const rank = s => s === 'PENDING OFFLOADING' ? 0 : s === 'PARTIALLY CLOSED' ? 1 : s === 'IN TRANSIT' ? 2 : 3;
@@ -1024,15 +1068,6 @@ function navigate(view){
   const meta=VIEW_META[view]||VIEW_META.dashboard;
   $('#pageTitle').textContent=meta.title;
   $('#pageSub').textContent=meta.sub;
-  const filterBar=$('#filterBar'), statusField=$('#fStatusField');
-  if(filterBar){
-    if(view==='transit'||view==='pending'||view==='closed'){
-      const slot=$('#'+view+'FilterSlot');
-      if(slot && filterBar.parentElement!==slot) slot.appendChild(filterBar);
-      filterBar.style.display='flex';
-      if(statusField) statusField.style.display=(view==='closed'||view==='pending')?'block':'none';
-    } else filterBar.style.display='none';
-  }
   if(view==='add'){ setDefaultDate(); renderEditList(); }
   if(view==='reports') renderReports();
   if(view==='backup') renderBackupStats();
@@ -1071,7 +1106,7 @@ function matchesFilters(r){
 }
 
 /* ============================================================
-   DASHBOARD — All DRs with Pagination
+   DASHBOARD
    ============================================================ */
 function renderDashboard(){
   const total=records.length;
@@ -1117,7 +1152,7 @@ function renderDashboard(){
   $('#recentTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Time In</th><th>Status</th><th>Aging</th><th>Action</th>
+      <th>DR Date</th><th>Date / Time In</th><th>Status</th><th>Aging</th><th>Action</th>
     </tr></thead><tbody>
       ${pageRows.map((r,i)=>{
         const st = getStatus(r);
@@ -1139,7 +1174,7 @@ function renderDashboard(){
           <td>${esc(r.vehicleNumber)}</td>
           <td>${esc(r.site||'—')}</td>
           <td>${formatDateDisplay(r.date)}</td>
-          <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
+          <td>${inCell(r)}</td>
           <td>${statusBadge(st)}</td>
           <td>${agingCellFor(r)}</td>
           <td>${actionBtn}</td>
@@ -1205,7 +1240,7 @@ function renderEditList(){
     return `<div class="edit-item ${editingId===r.id?'active':''}" data-edit-id="${r.id}">
       <div class="ei-top"><strong>${esc(r.drNumber)}</strong><span class="badge ${stCls}" style="font-size:9px;padding:2px 7px">${st}</span></div>
       <div class="ei-sub">Plan ${esc(r.planId||'—')} · ${esc(r.vehicleNumber||'—')} · Site ${esc(r.site||'—')}</div>
-      <div class="ei-sub">${formatDateDisplay(r.date)}${r.timeIn?' · '+formatTimeDisplay(r.timeIn):''}</div>
+      <div class="ei-sub">${formatDateDisplay(r.date)}${r.timeIn?' · '+formatDateTimeDisplay(r.dateIn||r.date, r.timeIn):''}</div>
     </div>`;
   }).join('');
 }
@@ -1217,7 +1252,7 @@ async function selectRecordForEdit(id){
 }
 
 /* ============================================================
-   IN TRANSIT — NO AGING
+   IN TRANSIT
    ============================================================ */
 function renderTransit(){
   const list=records.filter(r=>getStatus(r)==='IN TRANSIT').filter(matchesFilters).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -1226,7 +1261,7 @@ function renderTransit(){
   $('#transitTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Stuffing</th><th>Remarks</th><th>Status</th><th>Action</th>
+      <th>DR Date</th><th>Stuffing</th><th>Remarks</th><th>Status</th><th>Action</th>
     </tr></thead><tbody>
       ${list.map((r,i)=>`<tr>
         <td class="num">${i+1}</td>
@@ -1247,7 +1282,7 @@ function renderTransit(){
 }
 
 /* ============================================================
-   PENDING — includes PENDING + PARTIALLY CLOSED
+   PENDING — PENDING + PARTIALLY CLOSED
    ============================================================ */
 function renderPending(){
   const list=records.filter(r=>{
@@ -1259,7 +1294,7 @@ function renderPending(){
   $('#pendingTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Time In</th><th>Time Out</th><th>Stuffing</th>
+      <th>DR Date</th><th>Date / Time In</th><th>Date / Time Out</th><th>Stuffing</th>
       <th>Waiting</th><th>Aging</th><th>Status</th><th>Action</th>
     </tr></thead><tbody>
       ${list.map((r,i)=>{
@@ -1267,13 +1302,12 @@ function renderPending(){
         const isPartial = st === 'PARTIALLY CLOSED';
         const w = isPartial ? null : pendingWaitMs(r);
         const rowClass = isPartial ? 'partial-row' : '';
-        const timeOutCell = isPartial ? formatTimeDisplay(r.timeOut) : '—';
         const waitingCell = isPartial
           ? `<span class="badge ghost">Awaiting final</span>`
-          : `<span class="mono" data-live="pending" data-date="${r.date}" data-timein="${r.timeIn}">${fmtDuration(w||0)}</span>`;
+          : `<span class="mono" data-live="pending" data-date="${r.dateIn||r.date}" data-timein="${r.timeIn}">${fmtDuration(w||0)}</span>`;
         const agingCell = isPartial
           ? `<span class="badge partial">Partial</span>`
-          : `<span data-live="aging" data-date="${r.date}" data-timein="${r.timeIn}">${agingBadge(w||0)}</span>`;
+          : `<span data-live="aging" data-date="${r.dateIn||r.date}" data-timein="${r.timeIn}">${agingBadge(w||0)}</span>`;
         const actionBtns = isPartial
           ? `<button class="btn btn-purple btn-xs" data-action="final-close-dr" data-id="${r.id}">${ic('checkSm',12)} Final Close</button>
              <button class="btn btn-ghost btn-xs btn-icon" data-action="edit-dr" data-id="${r.id}" title="Edit">${ic('edit',12)}</button>
@@ -1288,8 +1322,8 @@ function renderPending(){
           <td>${esc(r.vehicleNumber)}</td>
           <td>${esc(r.site||'—')}</td>
           <td>${formatDateDisplay(r.date)}</td>
-          <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
-          <td class="mono">${timeOutCell}</td>
+          <td>${inCell(r)}</td>
+          <td>${isPartial ? outCell(r) : '<span class="badge ghost">—</span>'}</td>
           <td>${palletBadge(r.palletized)}</td>
           <td>${waitingCell}</td>
           <td>${agingCell}</td>
@@ -1301,17 +1335,17 @@ function renderPending(){
 }
 
 /* ============================================================
-   CLOSED — fully closed only, with Edit button
+   CLOSED
    ============================================================ */
 function renderClosed(){
   const list=records.filter(r=>getStatus(r)==='CLOSED').filter(matchesFilters)
-    .sort((a,b)=>pktToMs(b.date,b.timeOut)-pktToMs(a.date,a.timeOut));
+    .sort((a,b)=>pktToMs(b.dateOut||b.dateIn||b.date,b.timeOut)-pktToMs(a.dateOut||a.dateIn||a.date,a.timeOut));
   $('#closedCount').textContent=list.length;
   if(!list.length){ $('#closedTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="18">No fully closed DRs yet.</td></tr></tbody></table>`; return; }
   $('#closedTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>In</th><th>Out</th><th>Duration</th>
+      <th>DR Date</th><th>Date / Time In</th><th>Date / Time Out</th><th>Duration</th>
       <th>Stuffing</th><th>Remarks</th><th>DBMS</th><th>WMS</th><th>Disc.</th><th>Receive</th><th>Status</th><th>Action</th>
     </tr></thead><tbody>
       ${list.map((r,i)=>`<tr>
@@ -1321,8 +1355,8 @@ function renderClosed(){
         <td>${esc(r.vehicleNumber)}</td>
         <td>${esc(r.site||'—')}</td>
         <td>${formatDateDisplay(r.date)}</td>
-        <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
-        <td class="mono">${formatTimeDisplay(r.timeOut)}</td>
+        <td>${inCell(r)}</td>
+        <td>${outCell(r)}</td>
         <td class="mono">${fmtDuration(offloadMs(r))}</td>
         <td>${palletBadge(r.palletized)}</td>
         <td>${esc(r.remarks||'—')}</td>
@@ -1375,6 +1409,13 @@ function validateAllRecords(){
     if(!r.vehicleNumber) issues.push(`DR ${r.drNumber}: missing Vehicle`);
     if(!r.date) issues.push(`DR ${r.drNumber}: missing Date`);
     if(r.timeOut && !r.timeIn) issues.push(`DR ${r.drNumber}: Time Out without Time In`);
+    if(r.timeIn && r.timeOut){
+      const inMs  = pktToMs(r.dateIn||r.date, r.timeIn);
+      const outMs = pktToMs(r.dateOut||r.dateIn||r.date, r.timeOut);
+      if(inMs !== null && outMs !== null && outMs < inMs){
+        issues.push(`DR ${r.drNumber}: Time Out precedes Time In`);
+      }
+    }
     const key=String(r.drNumber).toLowerCase();
     if(seen.has(key)) issues.push(`DR ${r.drNumber}: duplicate DR number`);
     seen.add(key);
@@ -1387,12 +1428,16 @@ function validateAllRecords(){
    ============================================================ */
 function setDefaultDate(){ const d=$('#date'); if(d&&!d.value) d.value=pktNow().date; }
 function readForm(){
+  const recDate = $('#date').value || pktNow().date;
   return {
     planId: $('#planId').value.trim(), drNumber: $('#drNumber').value.trim(),
     vehicleNumber: $('#vehicleNumber').value.trim(), site: $('#site').value.trim(),
-    date: $('#date').value, palletized: $('#palletized').value||'PALLETIZED',
+    date: recDate, palletized: $('#palletized').value||'PALLETIZED',
     remarks: $('#remarks').value.trim(), dbms: $('#dbms').checked?'YES':'NO',
-    timeIn: $('#timeIn').value, timeOut: $('#timeOut').value
+    dateIn:  $('#dateIn').value  || ( $('#timeIn').value  ? recDate : '' ),
+    timeIn:  $('#timeIn').value,
+    dateOut: $('#dateOut').value || ( $('#timeOut').value ? ($('#dateIn').value || recDate) : '' ),
+    timeOut: $('#timeOut').value
   };
 }
 function fillForm(r){
@@ -1400,26 +1445,43 @@ function fillForm(r){
   $('#vehicleNumber').value=r.vehicleNumber||''; $('#site').value=r.site||'';
   $('#date').value=r.date||pktNow().date; $('#palletized').value=r.palletized||'PALLETIZED';
   $('#remarks').value=r.remarks||''; $('#dbms').checked=r.dbms==='YES';
-  $('#timeIn').value=r.timeIn||''; $('#timeOut').value=r.timeOut||'';
+  $('#dateIn').value  = r.dateIn  || '';
+  $('#timeIn').value  = r.timeIn  || '';
+  $('#dateOut').value = r.dateOut || '';
+  $('#timeOut').value = r.timeOut || '';
   $('#formTitle').textContent='Editing DR '+r.drNumber;
   $('#formModeBadge').textContent='EDITING'; $('#formModeBadge').className='badge pending';
 }
 function clearForm(){
   editingId=null;
-  ['planId','drNumber','vehicleNumber','site','remarks','timeIn','timeOut'].forEach(id=>{ const e=$('#'+id); if(e) e.value=''; });
+  ['planId','drNumber','vehicleNumber','site','remarks','dateIn','timeIn','dateOut','timeOut'].forEach(id=>{ const e=$('#'+id); if(e) e.value=''; });
   $('#date').value=pktNow().date; $('#palletized').value='PALLETIZED'; $('#dbms').checked=false;
   $('#formTitle').textContent='New DR Entry'; $('#formModeBadge').textContent='NEW RECORD';
   $('#formModeBadge').className='badge grey'; renderEditList();
   setTimeout(()=>$('#planId').focus(),30);
 }
 function validateForm(d){
-  if(!d.planId||!d.drNumber||!d.vehicleNumber||!d.date){ toast('Plan ID, DR Number, Vehicle Number and Date are required','error'); return false; }
-  if(d.timeOut && !d.timeIn){ toast('Time In is required before entering Time Out','error'); return false; }
+  if(!d.planId||!d.drNumber||!d.vehicleNumber||!d.date){
+    toast('Plan ID, DR Number, Vehicle Number and Date are required','error'); return false;
+  }
+  if(d.timeOut && !d.timeIn){
+    toast('Time In is required before entering Time Out','error'); return false;
+  }
+  if(d.timeIn && d.dateIn){
+    const inMs = pktToMs(d.dateIn, d.timeIn);
+    if(inMs === null){ toast('Date In is invalid','error'); return false; }
+    if(d.timeOut){
+      if(!d.dateOut){ toast('Date Out is required when Time Out is set','error'); return false; }
+      const outMs = pktToMs(d.dateOut, d.timeOut);
+      if(outMs === null){ toast('Date Out is invalid','error'); return false; }
+      if(outMs < inMs){ toast('Time Out cannot be earlier than Time In','error'); return false; }
+    }
+  }
   return true;
 }
 
 /* ============================================================
-   SAVE (create or update)
+   SAVE
    ============================================================ */
 async function handleSave(){
   if(!supabase){ toast('Not connected','error'); return; }
@@ -1436,13 +1498,15 @@ async function handleSave(){
         const dup=records.find(x=>x.id!==rec.id && x.drNumber.toLowerCase()===data.drNumber.toLowerCase());
         if(dup){ toast(`DR "${data.drNumber}" already exists on another record`,'error'); setDbState('connected','Live'); return; }
       }
-      /* If user entered a NEW timeOut on a record without one → open close modal to capture receive/discrepancy */
+      /* New Time Out on a record that had none → route via close modal */
       if(data.timeOut && !rec.timeOut){
-        Object.assign(rec,{planId:data.planId,drNumber:data.drNumber,vehicleNumber:data.vehicleNumber,site:data.site,date:data.date,palletized:data.palletized,remarks:data.remarks,dbms:data.dbms,timeIn:data.timeIn});
-        openCloseModal(rec.id,data.timeOut); setDbState('connected','Live'); return;
+        Object.assign(rec,{planId:data.planId,drNumber:data.drNumber,vehicleNumber:data.vehicleNumber,
+          site:data.site,date:data.date,palletized:data.palletized,remarks:data.remarks,
+          dbms:data.dbms,dateIn:data.dateIn,timeIn:data.timeIn});
+        openCloseModal(rec.id, data.dateOut, data.timeOut); setDbState('connected','Live'); return;
       }
-      /* Preserve existing timeOut and receive/discrepancy/wms fields if not supplied */
-      if(rec.timeOut && !data.timeOut) data.timeOut=rec.timeOut;
+      /* Preserve existing timeOut/dateOut if not supplied */
+      if(rec.timeOut && !data.timeOut){ data.timeOut=rec.timeOut; data.dateOut=rec.dateOut; }
       const updated=await dbUpdate(rec.id,{...rec,...data});
       const idx=records.findIndex(x=>x.id===rec.id); if(idx>=0) records[idx]=updated;
       toast(`DR ${updated.drNumber} updated`);
@@ -1460,11 +1524,11 @@ async function handleSave(){
 }
 
 /* ============================================================
-   TIME IN
+   TIME IN MODAL
    ============================================================ */
 function openTimeInModal(id){
   const r=records.find(x=>x.id===id); if(!r) return;
-  if(r.timeIn){ toast('Time In already recorded','info'); return; }
+  if(r.timeIn){ toast('Time In already recorded — edit via the form','info'); return; }
   timeInId=id;
   $('#timeInInfo').innerHTML=`
     <div class="row"><span>Plan ID</span><span>${esc(r.planId)}</span></div>
@@ -1472,913 +1536,691 @@ function openTimeInModal(id){
     <div class="row"><span>Vehicle</span><span>${esc(r.vehicleNumber)}</span></div>
     <div class="row"><span>Site</span><span>${esc(r.site||'—')}</span></div>
     <div class="row"><span>Stuffing</span><span>${esc(r.palletized||'PALLETIZED')}</span></div>`;
-  $('#tiDate').value=r.date||pktNow().date; $('#tiTime').value=pktNow().time;
-  $('#tiHint').textContent=''; $('#tiHint').className='hint';
-  $('#timeInModal').classList.add('show'); setTimeout(()=>$('#tiTime').focus(),60);
+  const n = pktNow();
+  $('#tiDate').value = r.dateIn || r.date || n.date;
+  $('#tiTime').value = n.time;
+  $('#tiHint').innerHTML = `Aging starts from <strong>${formatDateTimeDisplay(r.dateIn||r.date||n.date, n.time)}</strong>. Change Date In if the vehicle arrived on a different day than the DR.`;
+  $('#timeInModal').classList.add('show');
+  setTimeout(()=>$('#tiTime').focus(), 60);
 }
-function closeTimeInModal(){ $('#timeInModal').classList.remove('show'); timeInId=null; }
 async function saveTimeIn(){
-  const r=records.find(x=>x.id===timeInId); if(!r){ closeTimeInModal(); return; }
-  const d=$('#tiDate').value, t=$('#tiTime').value;
-  if(!t){ $('#tiHint').textContent='Please enter a valid Time In.'; $('#tiHint').className='hint warn'; return; }
-  if(!d){ $('#tiHint').textContent='Please select a date.'; $('#tiHint').className='hint warn'; return; }
+  const r = records.find(x => x.id === timeInId);
+  if(!r) return;
+  const dateIn = $('#tiDate').value;
+  const timeIn = $('#tiTime').value;
+  if(!dateIn || !timeIn){ toast('Date In and Time In are required','error'); return; }
   try {
     setDbState('syncing','Saving…');
-    const updated=await dbUpdate(r.id,{...r,date:d,timeIn:t});
-    const idx=records.findIndex(x=>x.id===r.id); if(idx>=0) records[idx]=updated;
-    closeTimeInModal(); toast(`Time In recorded for ${updated.drNumber} — aging has started`);
-    renderActiveView(); setDbState('connected','Live');
-  } catch(e){ $('#tiHint').textContent='Save failed: '+e.message; $('#tiHint').className='hint warn'; setDbState('error','Error'); }
+    const updated = await dbUpdate(r.id, { ...r, dateIn, timeIn });
+    const idx = records.findIndex(x => x.id === r.id);
+    if(idx >= 0) records[idx] = updated;
+    $('#timeInModal').classList.remove('show');
+    timeInId = null;
+    toast(`Time In recorded for DR ${r.drNumber} — status: ${getStatus(updated)}`);
+    updateFootCount(); renderActiveView(); setDbState('connected','Live');
+  } catch(e){ setDbState('error','Error'); toast('Save failed: '+(e.message||e),'error'); }
 }
 
 /* ============================================================
-   CLOSE DR (initial close — pending → closed or partially closed)
+   CLOSE DR MODAL
    ============================================================ */
-function setDiscrepancy(v){
-  $$('input[name="disc"]').forEach(i=>{ i.checked=(i.value===v); });
-  $('#discDetailWrap').style.display=(v==='YES')?'block':'none';
-  $('#receiveWrap').style.display=(v==='YES')?'none':'block';
-}
-function currentDiscrepancy(){ const c=$$('input[name="disc"]').find(i=>i.checked); return c?c.value:'NO'; }
-function openCloseModal(id,prefillTimeOut){
-  const r=records.find(x=>x.id===id); if(!r) return;
-  if(!r.timeIn){ toast('Cannot close a DR without Time In','error'); return; }
-  if(r.timeOut){ toast('This DR is already closed','info'); return; }
-  closingId=id;
-  $('#modalInfo').innerHTML=`
+function openCloseModal(id, presetDate, presetTime){
+  const r = records.find(x => x.id === id);
+  if(!r) return;
+  closingId = id;
+  const n = pktNow();
+  $('#modalDateOut').value = presetDate || r.dateOut || n.date;
+  $('#modalTimeOut').value = presetTime || r.timeOut || n.time;
+  $('#modalInfo').innerHTML = `
     <div class="row"><span>Plan ID</span><span>${esc(r.planId)}</span></div>
     <div class="row"><span>DR Number</span><span>${esc(r.drNumber)}</span></div>
     <div class="row"><span>Vehicle</span><span>${esc(r.vehicleNumber)}</span></div>
-    <div class="row"><span>Site</span><span>${esc(r.site||'—')}</span></div>
-    <div class="row"><span>Date</span><span>${formatDateDisplay(r.date)}</span></div>
-    <div class="row"><span>Time In</span><span>${formatTimeDisplay(r.timeIn)}</span></div>
-    <div class="row"><span>Stuffing</span><span>${esc(r.palletized||'PALLETIZED')}</span></div>
-    <div class="row"><span>Remarks</span><span>${esc(r.remarks||'—')}</span></div>`;
-  $('#modalTimeOut').value=prefillTimeOut||pktNow().time;
-  $('#modalDiscDetail').value=''; $('#modalReceive').value='RECEIVED'; $('#modalWMS').checked=false;
-  $('#modalHint').textContent=''; $('#modalHint').className='hint';
-  setDiscrepancy('NO'); $('#closeModal').classList.add('show');
-  setTimeout(()=>$('#modalTimeOut').focus(),60);
+    <div class="row"><span>Date In</span><span>${formatDateTimeDisplay(r.dateIn||r.date, r.timeIn)}</span></div>`;
+  $('#modalHint').innerHTML = `Time Out must be later than <strong>${formatDateTimeDisplay(r.dateIn||r.date, r.timeIn)}</strong>.`;
+  $('#discDetailWrap').style.display = 'none';
+  $('#modalDiscDetail').value = r.discrepancyDetail || '';
+  $('#modalWMS').checked = r.wms === 'YES';
+  document.querySelectorAll('input[name="disc"]').forEach(el => { el.checked = el.value === (r.discrepancy || 'NO'); });
+  $('#modalReceive').value = 'RECEIVED';
+  $('#closeModal').classList.add('show');
+  setTimeout(()=>$('#modalTimeOut').focus(), 60);
 }
-function closeModal(){ $('#closeModal').classList.remove('show'); closingId=null; }
 async function saveClose(){
-  const r=records.find(x=>x.id===closingId); if(!r){ closeModal(); return; }
-  const t=$('#modalTimeOut').value, disc=currentDiscrepancy(), detail=$('#modalDiscDetail').value.trim(),
-    recv=$('#modalReceive').value, wms=$('#modalWMS').checked?'YES':'NO';
-  if(!t){ $('#modalHint').textContent='Please enter a valid Time Out.'; $('#modalHint').className='hint warn'; return; }
-  if(disc==='YES'&&!detail){ $('#modalHint').textContent='Discrepancy detail is required.'; $('#modalHint').className='hint warn'; return; }
-  if(disc==='NO'&&!recv){ $('#modalHint').textContent='Please select a receive status.'; $('#modalHint').className='hint warn'; return; }
-  const btn=document.querySelector('[data-action="modal-save"]'); if(btn) btn.disabled=true;
-  setDbState('syncing','Closing…');
+  const r = records.find(x => x.id === closingId);
+  if(!r) return;
+  const dateOut = $('#modalDateOut').value;
+  const timeOut = $('#modalTimeOut').value;
+  if(!dateOut || !timeOut){ toast('Date Out and Time Out are required','error'); return; }
+  const outMs = pktToMs(dateOut, timeOut);
+  const inMs  = pktToMs(r.dateIn||r.date, r.timeIn);
+  if(inMs !== null && outMs !== null && outMs < inMs){
+    toast('Time Out cannot be earlier than Time In','error'); return;
+  }
+  const discrepancy = document.querySelector('input[name="disc"]:checked')?.value || 'NO';
+  const discDetail  = discrepancy === 'YES' ? $('#modalDiscDetail').value.trim() : '';
+  if(discrepancy === 'YES' && !discDetail){
+    toast('Please enter a discrepancy detail','error'); return;
+  }
+  const receive = $('#modalReceive').value;
+  const wms     = $('#modalWMS').checked ? 'YES' : 'NO';
   try {
-    const payload = {
-      ...r,
-      timeOut:t,
-      discrepancy:disc,
-      discrepancyDetail:(disc==='YES')?detail:'',
-      receive:(disc==='YES')?'':recv,
-      wms
-    };
-    const updated=await dbUpdate(r.id,payload);
-    const idx=records.findIndex(x=>x.id===r.id); if(idx>=0) records[idx]=updated;
-    const dur=offloadMs(updated);
-    const newStatus = getStatus(updated);
-    const durMsg = disc==='YES' ? 'Discrepancy recorded' : recv;
-    const finalMsg = newStatus === 'PARTIALLY CLOSED' ? ' — PARTIALLY CLOSED, needs Final Close' : '';
-    closeModal(); toast(`DR ${updated.drNumber} · ${fmtDuration(dur)} · ${durMsg}${finalMsg}`, newStatus==='PARTIALLY CLOSED'?'info':'success');
-    renderActiveView(); setDbState('connected','Live');
-  } catch(e){ $('#modalHint').textContent='Save failed: '+e.message; $('#modalHint').className='hint warn'; setDbState('error','Error'); }
-  finally { if(btn) btn.disabled=false; }
+    setDbState('syncing','Saving…');
+    const updated = await dbUpdate(r.id, { ...r, dateOut, timeOut, discrepancy, discrepancyDetail: discDetail, receive, wms });
+    const idx = records.findIndex(x => x.id === r.id);
+    if(idx >= 0) records[idx] = updated;
+    $('#closeModal').classList.remove('show');
+    closingId = null;
+    toast(`DR ${updated.drNumber} ${receive === 'PARTIAL' ? 'partially closed' : 'closed'}`);
+    updateFootCount(); renderActiveView(); renderEditList(); setDbState('connected','Live');
+  } catch(e){ setDbState('error','Error'); toast('Close failed: '+(e.message||e),'error'); }
 }
 
 /* ============================================================
-   FINAL CLOSE (for PARTIALLY CLOSED records)
+   FINAL CLOSE MODAL
    ============================================================ */
 function openFinalCloseModal(id){
-  const r=records.find(x=>x.id===id); if(!r) return;
-  if(getStatus(r) !== 'PARTIALLY CLOSED'){ toast('This DR is not partially closed','info'); return; }
-  finalClosingId=id;
-  $('#finalCloseInfo').innerHTML=`
+  const r = records.find(x => x.id === id);
+  if(!r) return;
+  finalClosingId = id;
+  const n = pktNow();
+  $('#finalCloseDateOut').value = r.dateOut || n.date;
+  $('#finalCloseTimeOut').value = r.timeOut || n.time;
+  $('#finalCloseInfo').innerHTML = `
     <div class="row"><span>Plan ID</span><span>${esc(r.planId)}</span></div>
     <div class="row"><span>DR Number</span><span>${esc(r.drNumber)}</span></div>
     <div class="row"><span>Vehicle</span><span>${esc(r.vehicleNumber)}</span></div>
-    <div class="row"><span>Site</span><span>${esc(r.site||'—')}</span></div>
-    <div class="row"><span>Date</span><span>${formatDateDisplay(r.date)}</span></div>
-    <div class="row"><span>Time In</span><span>${formatTimeDisplay(r.timeIn)}</span></div>
-    <div class="row"><span>Original Time Out</span><span>${formatTimeDisplay(r.timeOut)}</span></div>
-    <div class="row"><span>Original Receive</span><span><span class="badge partial">PARTIAL</span></span></div>`;
-  $('#finalCloseTimeOut').value = r.timeOut || pktNow().time;
-  $('#finalCloseReceive').value = 'RECEIVED';
+    <div class="row"><span>Previous Date/Time Out</span><span>${formatDateTimeDisplay(r.dateOut, r.timeOut)}</span></div>
+    <div class="row"><span>Current Discrepancy</span><span>${esc(r.discrepancyDetail || r.discrepancy || '—')}</span></div>`;
   $('#finalCloseDiscDetail').value = '';
-  $('#finalCloseHint').textContent = '';
-  $('#finalCloseHint').className = 'hint';
+  $('#finalCloseReceive').value = 'RECEIVED';
+  $('#finalCloseHint').innerHTML = `After saving, this DR becomes fully CLOSED.`;
   $('#finalCloseModal').classList.add('show');
-  setTimeout(()=>$('#finalCloseTimeOut').focus(),60);
+  setTimeout(()=>$('#finalCloseTimeOut').focus(), 60);
 }
-function closeFinalCloseModal(){ $('#finalCloseModal').classList.remove('show'); finalClosingId=null; }
 async function saveFinalClose(){
-  const r=records.find(x=>x.id===finalClosingId);
-  if(!r){ closeFinalCloseModal(); return; }
-  const t = $('#finalCloseTimeOut').value;
-  const recv = $('#finalCloseReceive').value;
-  const detail = $('#finalCloseDiscDetail').value.trim();
-  if(!t){ $('#finalCloseHint').textContent='Please enter a final Time Out.'; $('#finalCloseHint').className='hint warn'; return; }
-  if(!recv){ $('#finalCloseHint').textContent='Please select a final receive status.'; $('#finalCloseHint').className='hint warn'; return; }
-  const btn=document.querySelector('[data-action="final-save"]'); if(btn) btn.disabled=true;
-  setDbState('syncing','Final closing…');
+  const r = records.find(x => x.id === finalClosingId);
+  if(!r) return;
+  const dateOut = $('#finalCloseDateOut').value;
+  const timeOut = $('#finalCloseTimeOut').value;
+  if(!dateOut || !timeOut){ toast('Date Out and Time Out are required','error'); return; }
+  const inMs  = pktToMs(r.dateIn||r.date, r.timeIn);
+  const outMs = pktToMs(dateOut, timeOut);
+  if(inMs !== null && outMs !== null && outMs < inMs){
+    toast('Time Out cannot be earlier than Time In','error'); return;
+  }
+  const finalReceive = $('#finalCloseReceive').value;
+  const discDetail   = $('#finalCloseDiscDetail').value.trim();
   try {
-    const payload = {
-      ...r,
-      timeOut: t,
-      receive: recv,
-      discrepancyDetail: detail || r.discrepancyDetail || '',
-      updatedAt: new Date().toISOString()
-    };
-    const updated = await dbUpdate(r.id, payload);
-    const idx = records.findIndex(x=>x.id===r.id);
-    if(idx>=0) records[idx]=updated;
-    const dur = offloadMs(updated);
-    closeFinalCloseModal();
-    toast(`DR ${updated.drNumber} FINALLY CLOSED · ${fmtDuration(dur)} · ${recv}`);
-    renderActiveView();
-    setDbState('connected','Live');
-  } catch(e){
-    $('#finalCloseHint').textContent='Save failed: '+e.message;
-    $('#finalCloseHint').className='hint warn';
-    setDbState('error','Error');
-  } finally { if(btn) btn.disabled=false; }
+    setDbState('syncing','Saving…');
+    const updated = await dbUpdate(r.id, {
+      ...r, dateOut, timeOut, receive: finalReceive,
+      discrepancyDetail: discDetail || r.discrepancyDetail
+    });
+    const idx = records.findIndex(x => x.id === r.id);
+    if(idx >= 0) records[idx] = updated;
+    $('#finalCloseModal').classList.remove('show');
+    finalClosingId = null;
+    toast(`DR ${updated.drNumber} fully CLOSED`);
+    updateFootCount(); renderActiveView(); renderEditList(); setDbState('connected','Live');
+  } catch(e){ setDbState('error','Error'); toast('Final close failed: '+(e.message||e),'error'); }
 }
 
 /* ============================================================
    DELETE
    ============================================================ */
 async function deleteRecord(id){
-  const r=records.find(x=>x.id===id); if(!r) return;
-  const ok=await requirePassword(`Delete DR ${r.drNumber}`); if(!ok) return;
-  if(!confirm(`Delete DR "${r.drNumber}" (${r.vehicleNumber})?\n\nThis cannot be undone.`)) return;
-  setDbState('syncing','Deleting…');
+  const r = records.find(x => x.id === id);
+  if(!r) return;
+  const ok = await requirePassword(`Delete DR ${r.drNumber}`);
+  if(!ok) return;
   try {
-    await dbDelete(r.id);
-    records=records.filter(x=>x.id!==id); authorizedEdits.delete(id);
-    if(editingId===id){ editingId=null; clearForm(); }
-    toast(`DR ${r.drNumber} deleted`); updateFootCount(); renderActiveView(); setDbState('connected','Live');
-  } catch(e){ toast('Delete failed: '+e.message,'error'); setDbState('error','Error'); }
+    setDbState('syncing','Deleting…');
+    await dbDelete(id);
+    records = records.filter(x => x.id !== id);
+    authorizedEdits.delete(id);
+    toast(`DR ${r.drNumber} deleted`);
+    updateFootCount(); renderActiveView(); renderEditList(); setDbState('connected','Live');
+  } catch(e){ setDbState('error','Error'); toast('Delete failed: '+(e.message||e),'error'); }
 }
-
-/* ============================================================
-   BULK IMPORT
-   ============================================================ */
-function parseImportDate(str){
-  if(!str) return ''; str=String(str).trim(); let m;
-  if((m=str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
-  if((m=str.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/))){ let y=m[3].length===2?'20'+m[3]:m[3]; return `${y}-${pad(m[2])}-${pad(m[1])}`; }
-  return '';
-}
-function parseImportTime(str){
-  if(!str) return ''; str=String(str).trim().toUpperCase().replace(/\s+/g,' '); let m;
-  if((m=str.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/))){ let h=parseInt(m[1]); const min=m[2],ampm=m[3]; if(ampm==='PM'&&h!==12) h+=12; if(ampm==='AM'&&h===12) h=0; return `${pad(h)}:${min}`; }
-  if((m=str.match(/^(\d{1,2}):(\d{2})$/))) return `${pad(m[1])}:${m[2]}`;
-  return '';
-}
-function parseImportStuffing(str){ if(!str) return 'PALLETIZED'; const s=String(str).trim().toUpperCase(); return s.includes('NON')?'NON-PALLETIZED':'PALLETIZED'; }
-function parseBulkText(text){
-  if(!text||!text.trim()) throw new Error('No data provided');
-  const lines=text.replace(/\r/g,'').split('\n').filter(l=>l.trim());
-  if(!lines.length) throw new Error('No data rows found');
-  const firstCols=lines[0].split('\t').map(c=>c.trim().toUpperCase());
-  const headerRe=/^(S\.?\s*NO\.?|PLAN|DR|VEHICLE|SITE|DATE|TIME\s*IN|STATUS|REMARKS|STUFFING|SERIAL)$/;
-  const hasHeader=firstCols.some(c=>headerRe.test(c));
-  const dataLines=hasHeader?lines.slice(1):lines;
-  const parsed=[], errors=[];
-  dataLines.forEach((line,idx)=>{
-    const rowNum=idx+(hasHeader?2:1);
-    const cols=line.split('\t').map(c=>c.trim()); while(cols.length<10) cols.push('');
-    const [sno,planId,drNumber,vehicle,site,rawDate,rawTimeIn,rawStatus,remarks,stuffing]=cols;
-    if(!drNumber){ errors.push(`Row ${rowNum}: missing DR number`); return; }
-    const date=parseImportDate(rawDate); if(!date){ errors.push(`Row ${rowNum}: invalid date "${rawDate}"`); return; }
-    const timeIn=parseImportTime(rawTimeIn);
-    if(rawTimeIn&&!timeIn) errors.push(`Row ${rowNum}: time "${rawTimeIn}" not parsed — treating as IN TRANSIT`);
-    parsed.push({_row:rowNum,planId:planId||'',drNumber,vehicleNumber:vehicle||'',site:site||'',date,palletized:parseImportStuffing(stuffing),remarks:remarks||'',timeIn:timeIn||''});
-  });
-  return {parsed,errors,headerDetected:hasHeader,totalRows:dataLines.length};
-}
-let bulkPreview=null;
-function bulkPreviewNow(){
-  const text=$('#bulkImportText').value;
-  if(!text.trim()){ toast('Paste or upload some data first','error'); return; }
-  try { const result=parseBulkText(text); bulkPreview=result; renderBulkPreview(result); toast(`Parsed ${result.parsed.length} row(s) — review then click Import`,'info'); }
-  catch(e){ toast('Parse error: '+e.message,'error'); $('#bulkPreviewArea').innerHTML=''; bulkPreview=null; }
-}
-function renderBulkPreview(result){
-  const el=$('#bulkPreviewArea');
-  const known=new Set(records.map(r=>r.drNumber.toLowerCase()));
-  const dupes=result.parsed.filter(r=>known.has(r.drNumber.toLowerCase())).length;
-  const updateExisting=$('#bulkUpdateExisting').checked;
-  let html=`<div class="import-preview">
-    <div class="ip-head">
-      <strong>Preview</strong>
-      <span class="tag ok">${result.parsed.length} valid</span>
-      ${result.errors.length?`<span class="tag err">${result.errors.length} error(s)</span>`:''}
-      ${dupes?`<span class="tag warn">${dupes} duplicate${dupes>1?'s':''}</span>`:''}
-      ${result.headerDetected?`<span class="tag">header skipped</span>`:''}
-      <span style="margin-left:auto;font-size:11px;color:var(--muted);font-weight:500">${updateExisting?'Mode: UPDATE existing':'Mode: SKIP duplicates'}</span>
-    </div>`;
-  if(result.parsed.length){
-    html+=`<div class="ip-body"><table><thead><tr>
-      <th>#</th><th>Plan ID</th><th>DR</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Time In</th><th>Status</th><th>Remarks</th><th>Stuffing</th>
-      </tr></thead><tbody>
-      ${result.parsed.slice(0,200).map((r,i)=>{
-        const st=!r.timeIn?'IN TRANSIT':'PENDING OFFLOADING';
-        const dup=known.has(r.drNumber.toLowerCase());
-        return `<tr style="${dup?'background:#fff7ed':''}">
-          <td class="num">${i+1}</td><td>${esc(r.planId)}</td>
-          <td><strong>${esc(r.drNumber)}</strong>${dup?' <span class="badge orange" style="font-size:9px">EXISTS</span>':''}</td>
-          <td>${esc(r.vehicleNumber)}</td><td>${esc(r.site||'—')}</td>
-          <td>${formatDateDisplay(r.date)}</td>
-          <td class="mono">${r.timeIn?formatTimeDisplay(r.timeIn):'—'}</td>
-          <td>${statusBadge(st)}</td>
-          <td>${esc(r.remarks||'—')}</td>
-          <td>${palletBadge(r.palletized)}</td>
-        </tr>`;
-      }).join('')}
-      </tbody></table>`;
-    if(result.parsed.length>200) html+=`<div style="padding:8px;text-align:center;font-size:11px;color:var(--muted)">…${result.parsed.length-200} more rows not shown</div>`;
-    html+=`</div>`;
-  }
-  if(result.errors.length) html+=`<div class="import-errors">${result.errors.slice(0,20).map(e=>`<div>⚠ ${esc(e)}</div>`).join('')}${result.errors.length>20?`<div>…${result.errors.length-20} more</div>`:''}</div>`;
-  html+=`</div>`;
-  el.innerHTML=html;
-}
-async function bulkImportNow(){
-  if(!supabase){ toast('Not connected','error'); return; }
-  if(!bulkPreview){ bulkPreviewNow(); if(!bulkPreview) return; }
-  const updateExisting=$('#bulkUpdateExisting').checked;
-  const existingMap=new Map(records.map(r=>[r.drNumber.toLowerCase(),r]));
-  setDbState('syncing','Importing…');
-  const btn=document.querySelector('[data-action="bulk-import"]'); if(btn) btn.disabled=true;
-  try {
-    let added=0,updated=0,skipped=0;
-    if(updateExisting){
-      const payload=[];
-      bulkPreview.parsed.forEach(row=>{
-        const key=row.drNumber.toLowerCase();
-        const existing=existingMap.get(key);
-        if(existing){ payload.push({...existing,...row}); updated++; }
-        else { payload.push(row); added++; }
-      });
-      const result=await dbUpsert(payload);
-      result.forEach(rec=>{ const idx=records.findIndex(x=>x.id===rec.id); if(idx>=0) records[idx]=rec; else records.unshift(rec); });
-    } else {
-      const toInsert=[];
-      bulkPreview.parsed.forEach(row=>{
-        if(existingMap.has(row.drNumber.toLowerCase())) skipped++;
-        else { toInsert.push(row); added++; }
-      });
-      if(toInsert.length){
-        const created=await dbBulkInsert(toInsert);
-        created.forEach(rec=>{ records.unshift(rec); existingMap.set(rec.drNumber.toLowerCase(),rec); });
-      }
-    }
-    toast(`Import complete — ${added} added, ${updated} updated, ${skipped} skipped`);
-    $('#bulkImportText').value=''; $('#bulkPreviewArea').innerHTML=''; bulkPreview=null;
-    updateFootCount(); renderActiveView(); renderBackupStats(); setDbState('connected','Live');
-  } catch(e){ toast('Import failed: '+e.message,'error'); setDbState('error','Error'); }
-  finally { if(btn) btn.disabled=false; }
-}
-function bulkClear(){ $('#bulkImportText').value=''; $('#bulkPreviewArea').innerHTML=''; bulkPreview=null; toast('Import panel cleared','info'); }
 
 /* ============================================================
    REPORTS
    ============================================================ */
-function setPreset(preset){
-  reportPreset=preset; const today=pktNow().date;
-  $$('.chip[data-preset]').forEach(c=>c.classList.toggle('active',c.dataset.preset===preset));
-  $('#customRange').classList.toggle('show',preset==='custom');
-  if(preset==='today') reportRange={from:today,to:today};
-  else if(preset==='yesterday'){ const y=addDays(today,-1); reportRange={from:y,to:y}; }
-  else if(preset==='7') reportRange={from:addDays(today,-6),to:today};
-  else if(preset==='30') reportRange={from:addDays(today,-29),to:today};
-  else if(preset==='all') reportRange={from:'',to:''};
-  else if(preset==='custom'){ reportRange={from:$('#rFrom').value||addDays(today,-6),to:$('#rTo').value||today}; $('#rFrom').value=reportRange.from; $('#rTo').value=reportRange.to; }
-  renderReports();
-}
-function getReportRecords(){
-  return records.filter(r=>{
-    if(reportRange.from && r.date<reportRange.from) return false;
-    if(reportRange.to && r.date>reportRange.to) return false;
-    return matchesSearch(r);
+function getReportFiltered(){
+  let from = '', to = '';
+  if(reportPreset === '7'){ from = addDays(pktNow().date, -7); to = pktNow().date; }
+  else if(reportPreset === '30'){ from = addDays(pktNow().date, -30); to = pktNow().date; }
+  else if(reportPreset === 'custom'){ from = $('#rFrom').value; to = $('#rTo').value; }
+  return records.filter(r => {
+    if(!from && !to) return true;
+    const d = r.dateIn || r.date;
+    if(from && d < from) return false;
+    if(to && d > to) return false;
+    return true;
   });
-}
-function computeReportStats(rows){
-  const transit=rows.filter(r=>getStatus(r)==='IN TRANSIT');
-  const pending=rows.filter(r=>getStatus(r)==='PENDING OFFLOADING');
-  const partial=rows.filter(r=>getStatus(r)==='PARTIALLY CLOSED');
-  const closed=rows.filter(r=>getStatus(r)==='CLOSED');
-  const durations=closed.map(offloadMs).filter(v=>v!==null);
-  const avg=durations.length?durations.reduce((a,b)=>a+b,0)/durations.length:null;
-  const max=durations.length?Math.max(...durations):null;
-  const now=Date.now();
-  const over4=pending.filter(r=>{const s=pktToMs(r.date,r.timeIn); return s!==null&&(now-s)>4*3600000;}).length;
-  const over6=pending.filter(r=>{const s=pktToMs(r.date,r.timeIn); return s!==null&&(now-s)>6*3600000;}).length;
-  const palletized=rows.filter(r=>(r.palletized||'PALLETIZED')==='PALLETIZED').length;
-  const nonPalletized=rows.filter(r=>r.palletized==='NON-PALLETIZED').length;
-  const discrepancies=rows.filter(r=>r.discrepancy==='YES').length;
-  const dbmsCount=rows.filter(r=>r.dbms==='YES').length;
-  const wmsCount=rows.filter(r=>r.wms==='YES').length;
-  const sites=new Set(rows.map(r=>r.site).filter(Boolean)).size;
-  return {total:rows.length,transit:transit.length,pending:pending.length,partial:partial.length,closed:closed.length,
-    avg,max,over4,over6,palletized,nonPalletized,discrepancies,dbmsCount,wmsCount,sites};
 }
 function renderReports(){
-  if(reportPreset!=='all' && !reportRange.from && !reportRange.to) reportRange={from:pktNow().date,to:pktNow().date};
-  const rows=getReportRecords(), stats=computeReportStats(rows);
-  $('#rangeLabel').textContent=reportPreset==='all'?`All records (${rows.length})`:`${formatDateDisplay(reportRange.from)} → ${formatDateDisplay(reportRange.to)}`;
-  const cards=[
-    {l:'Total DRs Received',v:stats.total},{l:'Vehicles In Transit',v:stats.transit},
-    {l:'Pending Offloading',v:stats.pending},{l:'Partially Closed',v:stats.partial},
-    {l:'Fully Closed DRs',v:stats.closed},
-    {l:'Avg Offloading Duration',v:stats.avg===null?'—':fmtDuration(stats.avg)},
-    {l:'Max Offloading Duration',v:stats.max===null?'—':fmtDuration(stats.max)},
-    {l:'Pending > 4 Hours',v:stats.over4},{l:'Pending > 6 Hours',v:stats.over6},
-    {l:'Palletized DRs',v:stats.palletized},{l:'Non-Palletized DRs',v:stats.nonPalletized},
-    {l:'DBMS Received',v:stats.dbmsCount},{l:'WMS Completed',v:stats.wmsCount},
-    {l:'Discrepancies',v:stats.discrepancies},{l:'Distinct Sites',v:stats.sites}
-  ];
-  $('#reportStats').innerHTML=cards.map(s=>`<div class="rstat"><div class="l">${s.l}</div><div class="v">${typeof s.v==='number'?s.v:esc(s.v)}</div></div>`).join('');
-  const byDate={};
-  rows.forEach(r=>{
-    if(!byDate[r.date]) byDate[r.date]={date:r.date,received:0,closed:0,durations:[]};
-    byDate[r.date].received++;
-    if(getStatus(r)==='CLOSED'){ byDate[r.date].closed++; const d=offloadMs(r); if(d!==null) byDate[r.date].durations.push(d); }
-  });
-  const dailyRows=Object.values(byDate).sort((a,b)=>b.date.localeCompare(a.date));
-  if(!dailyRows.length){ $('#dailyTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="5">No data for the selected period.</td></tr></tbody></table>`; }
-  else {
-    $('#dailyTable').innerHTML=`<table><thead><tr><th>Date</th><th>DRs Received</th><th>DRs Closed</th><th>Avg Offloading Time</th><th>Completion Rate</th></tr></thead><tbody>
-      ${dailyRows.map(d=>{
-        const avg=d.durations.length?d.durations.reduce((a,b)=>a+b,0)/d.durations.length:null;
-        const rate=d.received?Math.round((d.closed/d.received)*100):0;
-        const cls=rate>=80?'green':rate>=50?'yellow':'red';
-        return `<tr><td><strong>${formatDateDisplay(d.date)}</strong></td><td class="mono">${d.received}</td><td class="mono">${d.closed}</td><td class="mono">${avg===null?'—':fmtDuration(avg)}</td><td><span class="badge ${cls}">${rate}%</span></td></tr>`;
-      }).join('')}
-    </tbody></table>`;
-  }
-  const history=[...rows].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.drNumber).localeCompare(String(a.drNumber)));
-  if(!history.length){ $('#historyTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="16">No records found for the selected period.</td></tr></tbody></table>`; }
-  else {
-    $('#historyTable').innerHTML=`<table><thead><tr>
-      <th>S.No</th><th>Date</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Stuffing</th><th>In</th><th>Out</th><th>Duration</th><th>Remarks</th><th>DBMS</th><th>WMS</th><th>Disc.</th><th>Receive</th><th>Status</th>
-      </tr></thead><tbody>
-      ${history.map((r,i)=>`<tr>
-        <td class="num">${i+1}</td><td>${formatDateDisplay(r.date)}</td><td>${esc(r.planId)}</td>
-        <td><strong>${esc(r.drNumber)}</strong></td><td>${esc(r.vehicleNumber)}</td><td>${esc(r.site||'—')}</td>
-        <td>${palletBadge(r.palletized)}</td>
-        <td class="mono">${formatTimeDisplay(r.timeIn)}</td><td class="mono">${formatTimeDisplay(r.timeOut)}</td>
-        <td class="mono">${getStatus(r)==='CLOSED'?fmtDuration(offloadMs(r)):'—'}</td>
-        <td>${esc(r.remarks||'—')}</td><td>${boolBadge(r.dbms)}</td><td>${wmsBadge(r.wms)}</td>
-        <td>${discrepancyBadge(r)}</td><td>${receiveBadge(r.receive)}</td><td>${statusBadge(getStatus(r))}</td>
-      </tr>`).join('')}
-    </tbody></table>`;
-  }
-  renderActiveReport();
-}
+  let from = '', to = '';
+  if(reportPreset === '7'){ from = addDays(pktNow().date, -7); to = pktNow().date; }
+  else if(reportPreset === '30'){ from = addDays(pktNow().date, -30); to = pktNow().date; }
+  else if(reportPreset === 'custom'){ from = $('#rFrom').value; to = $('#rTo').value; }
+  $('#rangeLabel').textContent = from ? `${formatDateDisplay(from)} → ${formatDateDisplay(to||'—')}` : 'All DRs';
 
-/* ============================================================
-   ACTIVE VEHICLES REPORT — PENDING + IN TRANSIT
-   ============================================================ */
-function getActiveRecords(){
-  return records.filter(r=>{
-    const st = getStatus(r);
-    if(st !== 'PENDING OFFLOADING' && st !== 'IN TRANSIT') return false;
-    if(reportRange.from && r.date < reportRange.from) return false;
-    if(reportRange.to   && r.date > reportRange.to)   return false;
-    return matchesSearch(r);
+  const filtered = getReportFiltered();
+  const total = filtered.length;
+  const closedRecs = filtered.filter(r => getStatus(r) === 'CLOSED');
+  const pending = filtered.filter(r => getStatus(r) === 'PENDING OFFLOADING');
+  const transit = filtered.filter(r => getStatus(r) === 'IN TRANSIT');
+  const partial = filtered.filter(r => getStatus(r) === 'PARTIALLY CLOSED');
+  const durations = closedRecs.map(offloadMs).filter(v => v !== null);
+  const avg = durations.length ? durations.reduce((a,b)=>a+b,0)/durations.length : null;
+
+  $('#reportStats').innerHTML = `
+    <div class="rstat"><div class="l">Total DRs</div><div class="v">${total}</div></div>
+    <div class="rstat"><div class="l">In Transit</div><div class="v">${transit.length}</div></div>
+    <div class="rstat"><div class="l">Pending</div><div class="v">${pending.length}</div></div>
+    <div class="rstat"><div class="l">Partially Closed</div><div class="v">${partial.length}</div></div>
+    <div class="rstat"><div class="l">Closed</div><div class="v">${closedRecs.length}</div></div>
+    <div class="rstat"><div class="l">Avg Offload</div><div class="v" style="font-size:18px">${avg === null ? '—' : fmtDuration(avg)}</div></div>
+  `;
+
+  // Daily receiving performance (group by Date In)
+  const byDate = {};
+  filtered.forEach(r => {
+    const d = r.dateIn || r.date || 'Unknown';
+    if(!byDate[d]) byDate[d] = { count: 0, durations: [], pending: 0 };
+    byDate[d].count++;
+    const dur = offloadMs(r);
+    if(dur !== null) byDate[d].durations.push(dur);
+    if(getStatus(r) === 'PENDING OFFLOADING') byDate[d].pending++;
   });
-}
-function renderActiveReport(){
-  const el = $('#agingTable');
-  if(!el) return;
-  const rows = getActiveRecords()
-    .map(r => ({ ...r, _age: pendingWaitMs(r), _status: getStatus(r) }))
-    .sort(compareRecords);
-  $('#agingCount').textContent = rows.length;
-  if(!rows.length){
-    el.innerHTML = `<table><tbody><tr><td class="empty" colspan="8">No active vehicles (Pending + In Transit) in this period.</td></tr></tbody></table>`;
-    return;
-  }
-  el.innerHTML = `
-    <table>
-      <thead><tr>
-        <th>S.No</th><th>Date</th><th>Plan ID</th><th>Vehicle</th>
-        <th>Time In</th><th>Status</th><th>Aging Time</th><th>Aging Level</th>
-      </tr></thead>
-      <tbody>
-        ${rows.map((r,i)=>{
-          const st = r._status;
-          const tin = r.timeIn ? formatTimeDisplay(r.timeIn) : '—';
-          if(st === 'PENDING OFFLOADING' && r._age !== null){
-            const b = agingBucket(r._age);
-            return `<tr>
-              <td class="num">${i+1}</td>
-              <td>${formatDateDisplay(r.date)}</td>
-              <td>${esc(r.planId||'—')}</td>
-              <td><strong>${esc(r.vehicleNumber)}</strong></td>
-              <td class="mono">${tin}</td>
-              <td>${statusBadge(st)}</td>
-              <td class="mono"><strong>${fmtDuration(r._age)}</strong></td>
-              <td><span class="badge ${b.cls}">${b.label}</span></td>
-            </tr>`;
-          }
-          return `<tr>
-            <td class="num">${i+1}</td>
-            <td>${formatDateDisplay(r.date)}</td>
-            <td>${esc(r.planId||'—')}</td>
-            <td><strong>${esc(r.vehicleNumber)}</strong></td>
-            <td class="mono">${tin}</td>
-            <td>${statusBadge(st)}</td>
-            <td class="mono" style="color:var(--muted-2)">—</td>
-            <td><span class="badge ghost">Not arrived</span></td>
-          </tr>`;
-        }).join('')}
-      </tbody>
-    </table>`;
-}
-function buildActivePrintableReport(){
-  const rows = getActiveRecords()
-    .map(r => ({ ...r, _age: pendingWaitMs(r), _status: getStatus(r) }))
-    .sort(compareRecords);
-  const now = pktNow();
-  const rangeLabel = reportPreset === 'all' ? 'All Records' : `${formatDateDisplay(reportRange.from)} → ${formatDateDisplay(reportRange.to)}`;
-  const total = rows.length;
-  const pending = rows.filter(r=>r._status==='PENDING OFFLOADING').length;
-  const transit = rows.filter(r=>r._status==='IN TRANSIT').length;
-  const over4 = rows.filter(r=>r._status==='PENDING OFFLOADING' && r._age!==null && r._age > 4*3600000).length;
-  const over6 = rows.filter(r=>r._status==='PENDING OFFLOADING' && r._age!==null && r._age > 6*3600000).length;
-  const pendingRows = rows.filter(r=>r._status==='PENDING OFFLOADING' && r._age!==null);
-  const oldest = pendingRows.length ? Math.max(...pendingRows.map(r=>r._age)) : 0;
-  const tableRows = rows.map((r,i)=>{
-    const st = r._status;
-    const tin = r.timeIn ? formatTimeDisplay(r.timeIn) : '—';
-    if(st === 'PENDING OFFLOADING' && r._age !== null){
-      const b = agingBucket(r._age);
-      return `<tr>
-        <td class="num">${i+1}</td>
-        <td>${esc(formatDateDisplay(r.date))}</td>
-        <td>${esc(r.planId||'—')}</td>
-        <td><strong>${esc(r.vehicleNumber)}</strong></td>
-        <td class="mono">${tin}</td>
-        <td>PENDING OFFLOADING</td>
-        <td class="mono"><strong>${fmtDuration(r._age)}</strong></td>
-        <td><span class="pill ${b.cls}">${b.label}</span></td>
-      </tr>`;
-    }
+  const dailyRows = Object.entries(byDate).sort(([a],[b]) => b.localeCompare(a)).map(([d, v]) => {
+    const avgD = v.durations.length ? v.durations.reduce((a,b)=>a+b,0)/v.durations.length : null;
     return `<tr>
-      <td class="num">${i+1}</td>
-      <td>${esc(formatDateDisplay(r.date))}</td>
-      <td>${esc(r.planId||'—')}</td>
-      <td><strong>${esc(r.vehicleNumber)}</strong></td>
-      <td class="mono">${tin}</td>
-      <td>IN TRANSIT</td>
-      <td class="mono" style="color:#a3a3a3">—</td>
-      <td><span class="pill ghost">Not arrived</span></td>
+      <td>${formatDateDisplay(d)}</td>
+      <td class="mono">${v.count}</td>
+      <td class="mono">${v.pending}</td>
+      <td class="mono">${avgD === null ? '—' : fmtDuration(avgD)}</td>
     </tr>`;
   }).join('');
-  return `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Active Vehicles Report — ${esc(now.date)}</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;color:#0a0a0a;padding:34px 40px;font-size:11px;line-height:1.5;background:#fff}
-  .header{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:2px solid #0a0a0a;padding-bottom:14px;margin-bottom:20px;gap:20px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand .logo{width:42px;height:42px;border-radius:10px;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.5px}
-  .brand h1{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
-  .brand p{font-size:10px;color:#737373;margin-top:2px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
-  .meta{text-align:right;font-size:10px;color:#737373;line-height:1.7}
-  .meta strong{color:#0a0a0a;font-weight:700}
-  h2{font-size:14px;font-weight:800;letter-spacing:-.1px;margin:0 0 6px}
-  .subtitle{font-size:10.5px;color:#737373;margin-bottom:16px}
-  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-  .stat{border:1px solid #e5e5e5;border-left:3px solid #0a0a0a;border-radius:7px;padding:9px 13px;min-width:118px;background:#fafafa}
-  .stat .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:#737373;font-weight:700}
-  .stat .v{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.3px}
-  .stat.warn{border-left-color:#f97316}
-  .stat.danger{border-left-color:#dc2626}
-  table{width:100%;border-collapse:collapse;font-size:10px}
-  thead th{background:#0a0a0a;color:#fff;text-align:left;padding:8px 10px;font-weight:700;font-size:8.5px;text-transform:uppercase;letter-spacing:.6px}
-  tbody td{padding:7px 10px;border-bottom:1px solid #ededed;vertical-align:middle}
-  tbody tr:nth-child(even) td{background:#fafafa}
-  td.num{color:#737373;font-weight:600;width:38px}
-  td.mono{font-variant-numeric:tabular-nums;font-weight:600}
-  .pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:8.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
-  .pill.green{background:#dcfce7;color:#166534}
-  .pill.yellow{background:#fef9c3;color:#854d0e}
-  .pill.orange{background:#ffedd5;color:#9a3412}
-  .pill.red{background:#fee2e2;color:#991b1b}
-  .pill.ghost{background:transparent;color:#a3a3a3;border:1px dashed #d4d4d4}
-  .footer{margin-top:24px;padding-top:16px;border-top:1px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;color:#a3a3a3;flex-wrap:wrap;gap:14px}
-  .footer .foot-left{line-height:1.6}
-  .footer .foot-left strong{color:#737373;font-weight:600}
-  .footer .foot-right{text-align:right}
-  .footer .foot-right .lbl{font-size:8px;text-transform:uppercase;letter-spacing:1.2px;color:#a3a3a3;font-weight:700;display:block;margin-bottom:3px}
-  .footer .foot-right .name{color:#0a0a0a;font-size:11px;letter-spacing:-.1px;font-weight:800;position:relative;display:inline-block}
-  .footer .foot-right .name::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:100%;background:#0a0a0a;opacity:.15;border-radius:2px}
-  @media print{
-    body{padding:0}
-    @page{size:A4;margin:14mm}
-    .stat{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    thead th,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
-</style></head><body>
-  <div class="header">
-    <div class="brand">
-      <div class="logo">DR</div>
-      <div><h1>DR Tracking System</h1><p>Active Vehicles Report</p></div>
-    </div>
-    <div class="meta">
-      <div>Period: <strong>${esc(rangeLabel)}</strong></div>
-      <div>Generated: <strong>${now.date} · ${now.timeSec} PKT</strong></div>
-      <div>Records: <strong>${total}</strong></div>
-    </div>
-  </div>
-  <h2>Active Vehicles — Pending Offloading &amp; In Transit</h2>
-  <div class="subtitle">Pending vehicles first (sorted by longest wait), followed by In Transit vehicles. Aging only applies to Pending (starts at Time In).</div>
-  <div class="stats">
-    <div class="stat"><div class="l">Total Active</div><div class="v">${total}</div></div>
-    <div class="stat"><div class="l">Pending Offloading</div><div class="v">${pending}</div></div>
-    <div class="stat"><div class="l">In Transit</div><div class="v">${transit}</div></div>
-    <div class="stat warn"><div class="l">Pending &gt; 4h</div><div class="v">${over4}</div></div>
-    <div class="stat danger"><div class="l">Pending &gt; 6h</div><div class="v">${over6}</div></div>
-    <div class="stat"><div class="l">Oldest Aging</div><div class="v">${fmtDuration(oldest)}</div></div>
-  </div>
-  <table>
-    <thead><tr><th>#</th><th>Date</th><th>Plan ID</th><th>Vehicle</th><th>Time In</th><th>Status</th><th>Aging Time</th><th>Aging Level</th></tr></thead>
-    <tbody>${tableRows || `<tr><td colspan="8" style="text-align:center;padding:24px;color:#a3a3a3;font-style:italic">No active vehicles in this period</td></tr>`}</tbody>
-  </table>
-  <div class="footer">
-    <div class="foot-left">
-      DR Tracking &amp; Vehicle Receiving Management System<br>
-      <span style="font-size:8.5px">All times shown in <strong>Pakistan Standard Time (Asia/Karachi)</strong></span>
-    </div>
-    <div class="foot-right">
-      <span class="lbl">Developed by</span>
-      <span class="name">Aoun Ahmed</span>
-    </div>
-  </div>
-</body></html>`;
-}
-function printAgingReport(){
-  const html = buildActivePrintableReport();
-  const w = window.open('', '_blank');
-  if(!w){ toast('Please allow pop-ups to print','error'); return; }
-  w.document.open(); w.document.write(html); w.document.close(); w.focus();
-  setTimeout(()=>{ try{ w.print(); }catch(e){} }, 450);
-}
+  $('#dailyTable').innerHTML = `<table><thead><tr>
+    <th>Date In</th><th>Vehicles</th><th>Pending</th><th>Avg Offload</th>
+  </tr></thead><tbody>${dailyRows || '<tr><td colspan="4" class="empty">No data in range</td></tr>'}</tbody></table>`;
 
-/* ============================================================
-   EXPORTS
-   ============================================================ */
-function download(filename,content,mime){
-  const blob=new Blob([content],{type:mime||'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob); const a=document.createElement('a');
-  a.href=url; a.download=filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url),1200);
+  // Date-wise history
+  const historyRows = filtered.slice().sort((a,b) => {
+    const da = pktToMs(a.dateIn||a.date, a.timeIn) || 0;
+    const db = pktToMs(b.dateIn||b.date, b.timeIn) || 0;
+    return db - da;
+  }).map((r, i) => `
+    <tr>
+      <td class="num">${i+1}</td>
+      <td>${esc(r.planId)}</td>
+      <td><strong>${esc(r.drNumber)}</strong></td>
+      <td>${esc(r.vehicleNumber)}</td>
+      <td>${inCell(r)}</td>
+      <td>${outCell(r)}</td>
+      <td class="mono">${fmtDuration(offloadMs(r))}</td>
+      <td>${statusBadge(getStatus(r))}</td>
+    </tr>
+  `).join('');
+  $('#historyTable').innerHTML = `<table><thead><tr>
+    <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th>
+    <th>Date / Time In</th><th>Date / Time Out</th><th>Duration</th><th>Status</th>
+  </tr></thead><tbody>${historyRows || '<tr><td colspan="8" class="empty">No records in range</td></tr>'}</tbody></table>`;
+
+  // Active vehicles (aging)
+  const active = records.filter(r => {
+    const st = getStatus(r);
+    return st === 'PENDING OFFLOADING' || st === 'IN TRANSIT';
+  }).sort(compareRecords);
+  $('#agingCount').textContent = active.length;
+  const agingRows = active.map((r, i) => `<tr>
+    <td class="num">${i+1}</td>
+    <td>${esc(r.planId)}</td>
+    <td><strong>${esc(r.drNumber)}</strong></td>
+    <td>${esc(r.vehicleNumber)}</td>
+    <td>${esc(r.site||'—')}</td>
+    <td>${inCell(r)}</td>
+    <td>${statusBadge(getStatus(r))}</td>
+    <td>${agingCellFor(r)}</td>
+  </tr>`).join('');
+  $('#agingTable').innerHTML = `<table><thead><tr>
+    <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
+    <th>Date / Time In</th><th>Status</th><th>Aging</th>
+  </tr></thead><tbody>${agingRows || '<tr><td colspan="8" class="empty">No active vehicles</td></tr>'}</tbody></table>`;
 }
-function csvCell(v){ const s=String(v??''); return /[",\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; }
-function exportCSV(){
-  const rows=getReportRecords().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  if(!rows.length){ toast('No records to export','error'); return; }
-  const header=['S.No','Plan ID','DR Number','Vehicle Number','Site','Date','Stuffing','Remarks','DBMS','Time In','Time Out','Status','Offloading Duration (mins)','Offloading Duration (readable)','WMS','Discrepancy','Discrepancy Detail','Receive'];
-  const body=rows.map((r,i)=>{
-    const st=getStatus(r); const dur=(st==='CLOSED'||st==='PARTIALLY CLOSED')?offloadMs(r):null;
-    return [i+1,r.planId,r.drNumber,r.vehicleNumber,r.site||'',r.date,(r.palletized||'PALLETIZED'),r.remarks||'',r.dbms||'NO',
-      r.timeIn?formatTimeDisplay(r.timeIn):'',r.timeOut?formatTimeDisplay(r.timeOut):'',st,
-      dur===null?'':Math.round(dur/60000),dur===null?'':fmtDuration(dur),
-      r.wms||'NO',r.discrepancy||'',r.discrepancyDetail||'',r.receive||''];
-  });
-  const csv=[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
-  const label=reportPreset==='all'?'AllRecords':`${reportRange.from}_to_${reportRange.to}`;
-  download(`DR_Report_${label}.csv`,'\uFEFF'+csv,'text/csv;charset=utf-8;'); toast('CSV report exported');
-}
-function buildPrintableReport(){
-  const rows=getReportRecords().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  const stats=computeReportStats(rows); const now=pktNow();
-  const statLines=[['Total DRs',stats.total],['In Transit',stats.transit],['Pending',stats.pending],['Partially Closed',stats.partial],['Closed',stats.closed],
-    ['Avg Offloading',stats.avg===null?'—':fmtDuration(stats.avg)],['Max Offloading',stats.max===null?'—':fmtDuration(stats.max)],
-    ['Pending > 4h',stats.over4],['Pending > 6h',stats.over6],['Palletized',stats.palletized],['Non-Palletized',stats.nonPalletized],
-    ['DBMS',stats.dbmsCount],['WMS',stats.wmsCount],['Discrepancies',stats.discrepancies],['Sites',stats.sites]];
-  const tableRows=rows.map((r,i)=>{
-    const st=getStatus(r); const dur=(st==='CLOSED'||st==='PARTIALLY CLOSED')?fmtDuration(offloadMs(r)):'—';
-    return `<tr><td>${i+1}</td><td>${esc(r.date)}</td><td>${esc(r.planId)}</td><td>${esc(r.drNumber)}</td><td>${esc(r.vehicleNumber)}</td><td>${esc(r.site||'—')}</td><td>${esc(r.palletized||'PALLETIZED')}</td><td>${r.timeIn?formatTimeDisplay(r.timeIn):'—'}</td><td>${r.timeOut?formatTimeDisplay(r.timeOut):'—'}</td><td>${dur}</td><td>${esc(r.remarks||'—')}</td><td>${esc(r.dbms||'—')}</td><td>${esc(r.wms||'—')}</td><td>${esc(r.discrepancy||'—')}${r.discrepancyDetail?' ('+esc(r.discrepancyDetail)+')':''}</td><td>${esc(r.receive||'—')}</td><td>${st}</td></tr>`;
-  }).join('');
-  const rangeLabel=reportPreset==='all'?'All Records':`${esc(formatDateDisplay(reportRange.from))} → ${esc(formatDateDisplay(reportRange.to))}`;
-  return `<html><head><meta charset="utf-8"><title>DR Receiving Report</title>
-  <style>
-    body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;color:#0a0a0a;padding:26px;font-size:11px}
-    h1{font-size:19px;margin:0 0 4px}
-    .meta{color:#737373;font-size:10.5px;margin-bottom:16px}
-    .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-    .stat{border:1px solid #e5e5e5;border-left:3px solid #0a0a0a;border-radius:6px;padding:7px 12px;min-width:130px;background:#fafafa}
-    .stat .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:#737373;font-weight:700}
-    .stat .v{font-size:14px;font-weight:800;margin-top:2px}
-    table{width:100%;border-collapse:collapse;font-size:9px}
-    th{background:#0a0a0a;color:#fff;text-align:left;padding:6px 7px;font-size:8px;text-transform:uppercase}
-    td{padding:5px 7px;border-bottom:1px solid #e5e5e5}
-    tr:nth-child(even) td{background:#fafafa}
-    .foot{margin-top:20px;padding-top:12px;border-top:1px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-end;font-size:9px;color:#a3a3a3;flex-wrap:wrap;gap:12px}
-    .foot .fl{line-height:1.6}
-    .foot .fr{text-align:right}
-    .foot .fr .lbl{font-size:7.5px;text-transform:uppercase;letter-spacing:1.2px;color:#a3a3a3;font-weight:700;display:block;margin-bottom:2px}
-    .foot .fr .nm{color:#0a0a0a;font-size:10px;letter-spacing:-.1px;font-weight:800}
-    @media print{body{padding:0}@page{size:landscape;margin:12mm}}
-  </style></head><body>
-  <h1>DR Tracking &amp; Vehicle Receiving Report</h1>
-  <div class="meta">Period: <strong>${rangeLabel}</strong> · Generated: ${now.date} ${now.timeSec} (PKT) · Records: ${rows.length}</div>
-  <div class="stats">${statLines.map(([l,v])=>`<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div>
-  <table><thead><tr><th>#</th><th>Date</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th><th>Stuffing</th><th>In</th><th>Out</th><th>Duration</th><th>Remarks</th><th>DBMS</th><th>WMS</th><th>Discrepancy</th><th>Receive</th><th>Status</th></tr></thead><tbody>${tableRows||'<tr><td colspan="16" style="text-align:center;padding:20px;color:#a3a3a3">No records</td></tr>'}</tbody></table>
-  <div class="foot">
-    <div class="fl">DR Tracking System · PKT (Asia/Karachi)</div>
-    <div class="fr"><span class="lbl">Developed by</span><span class="nm">Aoun Ahmed</span></div>
-  </div></body></html>`;
-}
-function printReport(){ const html=buildPrintableReport(); const w=window.open('','_blank'); if(!w){toast('Please allow pop-ups','error'); return;} w.document.open(); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch(e){}},450); }
-function exportPDF(){ const html=buildPrintableReport(); const w=window.open('','_blank'); if(!w){toast('Please allow pop-ups','error'); return;} w.document.open(); w.document.write(html); w.document.close(); w.focus(); setTimeout(()=>{try{w.print();}catch(e){} toast('Choose "Save as PDF" in the print dialog','info');},450); }
 
 /* ============================================================
    BACKUP
    ============================================================ */
 function renderBackupStats(){
-  const el=$('#backupStats'); if(!el) return;
-  const transit=records.filter(r=>getStatus(r)==='IN TRANSIT').length;
-  const pending=records.filter(r=>getStatus(r)==='PENDING OFFLOADING').length;
-  const partial=records.filter(r=>getStatus(r)==='PARTIALLY CLOSED').length;
-  const closed=records.filter(r=>getStatus(r)==='CLOSED').length;
-  const disc=records.filter(r=>r.discrepancy==='YES').length;
-  el.innerHTML=`
-    <div class="rstat"><div class="l">Total</div><div class="v">${records.length}</div></div>
-    <div class="rstat"><div class="l">In Transit</div><div class="v">${transit}</div></div>
-    <div class="rstat"><div class="l">Pending</div><div class="v">${pending}</div></div>
-    <div class="rstat"><div class="l">Partial</div><div class="v">${partial}</div></div>
-    <div class="rstat"><div class="l">Closed</div><div class="v">${closed}</div></div>
-    <div class="rstat"><div class="l">Discrepancies</div><div class="v">${disc}</div></div>
-    <div class="rstat"><div class="l">Status</div><div class="v" style="font-size:14px;margin-top:8px">${dbState==='connected'?'🟢 Live':dbState==='error'?'🔴 Error':'🟡 '+dbState}</div></div>`;
-  const infoEl=$('#dbInfo');
-  if(infoEl){
-    const url=localStorage.getItem(CONFIG_URL_KEY)||DEFAULT_URL;
-    const shortUrl=url.replace(/^https?:\/\//,'').replace(/\/$/,'');
-    infoEl.innerHTML=`
-      <div class="rstat"><div class="l">Status</div><div class="v" style="font-size:14px;margin-top:8px">${dbState==='connected'?'🟢 Connected':dbState==='error'?'🔴 Error':'🟡 '+dbState}</div></div>
-      <div class="rstat"><div class="l">Project</div><div class="v" style="font-size:13px;margin-top:8px;font-family:ui-monospace,monospace">${esc(shortUrl)}</div></div>
-      <div class="rstat"><div class="l">Table</div><div class="v" style="font-size:13px;margin-top:8px;font-family:ui-monospace,monospace">${TABLE}</div></div>
-      <div class="rstat"><div class="l">Records</div><div class="v">${records.length}</div></div>`;
-    const badge=$('#dbStatusBadge');
-    if(badge){ badge.textContent=dbState==='connected'?'CONNECTED':dbState==='error'?'ERROR':dbState.toUpperCase(); badge.className='badge '+(dbState==='connected'?'green':dbState==='error'?'red':'yellow'); }
-  }
-}
-function exportJSON(){
-  if(!records.length){ toast('No records to back up','error'); return; }
-  const payload={app:'DR Tracking System',version:15,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
-  download(`DR_Backup_${pktNow().date}.json`,JSON.stringify(payload,null,2),'application/json'); toast('Backup file downloaded');
-}
-async function importJSON(file){
-  if(!supabase){ toast('Not connected','error'); return; }
-  const reader=new FileReader();
-  reader.onload=async e=>{
-    try {
-      const parsed=JSON.parse(e.target.result);
-      const incoming=Array.isArray(parsed)?parsed:parsed.records;
-      if(!Array.isArray(incoming)) throw new Error('Invalid backup format');
-      const clean=incoming.filter(r=>r&&r.drNumber).map(r=>({
-        planId:r.planId||'',drNumber:r.drNumber||'',vehicleNumber:r.vehicleNumber||'',site:r.site||'',date:r.date||'',
-        palletized:r.palletized||'PALLETIZED',remarks:r.remarks||'',dbms:r.dbms||'NO',timeIn:r.timeIn||'',timeOut:r.timeOut||'',
-        discrepancy:r.discrepancy||'',discrepancyDetail:r.discrepancyDetail||'',receive:r.receive||'',wms:r.wms||'NO'
-      }));
-      if(!clean.length) throw new Error('No valid records');
-      const replace=records.length?confirm(`Found ${clean.length} record(s).\n\nOK = REPLACE all data\nCancel = MERGE with existing`):true;
-      setDbState('syncing','Restoring…');
-      if(replace){ await dbDeleteAll(); records=[]; await dbBulkInsert(clean); }
-      else { const existing=new Set(records.map(r=>r.drNumber.toLowerCase())); const toInsert=clean.filter(r=>!existing.has(r.drNumber.toLowerCase())); if(toInsert.length) await dbBulkInsert(toInsert); }
-      await loadAllRecords();
-      toast('Backup restored successfully'); updateFootCount(); renderActiveView(); renderBackupStats(); setDbState('connected','Live');
-    } catch(err){ toast('Restore failed: '+err.message,'error'); setDbState('error','Error'); }
-  };
-  reader.readAsText(file);
-}
-async function clearAllData(){
-  if(!supabase){ toast('Not connected','error'); return; }
-  if(!records.length){ toast('Nothing to delete','info'); return; }
-  const ok=await requirePassword('Delete ALL records'); if(!ok) return;
-  if(!confirm(`Delete ALL ${records.length} DR record(s)?\n\nThis cannot be undone.`)) return;
-  if(!confirm('Final confirmation — permanently delete all records?')) return;
-  setDbState('syncing','Deleting…');
-  try {
-    await dbDeleteAll(); records=[]; authorizedEdits.clear(); editingId=null; clearForm();
-    updateFootCount(); renderActiveView(); renderBackupStats(); toast('All records deleted'); setDbState('connected','Live');
-  } catch(e){ toast('Delete failed: '+e.message,'error'); setDbState('error','Error'); }
+  const total = records.length;
+  const size = new Blob([JSON.stringify(records)]).size;
+  const oldest = records.reduce((a, r) => (!a || (r.date < a) ? r.date : a), null);
+  const newest = records.reduce((a, r) => (!a || (r.date > a) ? r.date : a), null);
+  $('#backupStats').innerHTML = `
+    <div class="rstat"><div class="l">Records</div><div class="v">${total}</div></div>
+    <div class="rstat"><div class="l">Approx Size</div><div class="v" style="font-size:18px">${(size/1024).toFixed(1)} KB</div></div>
+    <div class="rstat"><div class="l">Oldest DR Date</div><div class="v" style="font-size:14px">${formatDateDisplay(oldest)||'—'}</div></div>
+    <div class="rstat"><div class="l">Newest DR Date</div><div class="v" style="font-size:14px">${formatDateDisplay(newest)||'—'}</div></div>
+  `;
+  const url = (localStorage.getItem(CONFIG_URL_KEY) || DEFAULT_URL);
+  const project = url.replace('https://','').split('.')[0];
+  $('#dbInfo').innerHTML = `
+    <div class="rstat"><div class="l">Status</div><div class="v" style="font-size:14px">${dbState === 'connected' ? 'Connected' : dbState}</div></div>
+    <div class="rstat"><div class="l">Project</div><div class="v" style="font-size:12px;word-break:break-all">${esc(project)}</div></div>
+  `;
+  const badge = $('#dbStatusBadge');
+  badge.textContent = dbState.toUpperCase();
+  badge.className = `badge ${dbState === 'connected' ? 'green' : dbState === 'error' ? 'red' : 'yellow'}`;
 }
 
 /* ============================================================
-   CONFIG
+   EXPORT / IMPORT / PRINT
    ============================================================ */
-function showConfigModal(error){
-  $('#cfgUrl').value=localStorage.getItem(CONFIG_URL_KEY)||DEFAULT_URL;
-  $('#cfgKey').value=localStorage.getItem(CONFIG_KEY_KEY)||DEFAULT_KEY;
-  $('#configError').textContent=error||'';
-  $('#configCancelBtn').style.display=records.length?'block':'none';
+function downloadFile(name, content, type){
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportCSV(){
+  const rows = getReportFiltered();
+  const headers = ['Plan ID','DR Number','Vehicle','Site','DR Date','Date In','Time In','Date Out','Time Out','Duration','Stuffing','Remarks','DBMS','WMS','Discrepancy','Disc Detail','Receive','Status'];
+  const lines = [headers.join(',')];
+  rows.forEach(r => {
+    const dur = offloadMs(r);
+    const vals = [
+      r.planId, r.drNumber, r.vehicleNumber, r.site, r.date,
+      r.dateIn, r.timeIn, r.dateOut, r.timeOut, dur === null ? '' : fmtDuration(dur),
+      r.palletized, r.remarks, r.dbms, r.wms, r.discrepancy, r.discrepancyDetail, r.receive, getStatus(r)
+    ];
+    lines.push(vals.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+  });
+  downloadFile(`DR_Report_${pktNow().date}.csv`, lines.join('\n'), 'text/csv');
+  toast('CSV exported');
+}
+function buildPrintTable(rows){
+  return `<table><thead><tr>
+    <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
+    <th>Date In</th><th>Time In</th><th>Date Out</th><th>Time Out</th><th>Duration</th><th>Status</th>
+  </tr></thead><tbody>${rows.map((r,i)=>{
+    const dur = offloadMs(r);
+    return `<tr>
+      <td>${i+1}</td><td>${esc(r.planId)}</td><td>${esc(r.drNumber)}</td><td>${esc(r.vehicleNumber)}</td>
+      <td>${esc(r.site||'—')}</td>
+      <td>${formatDateDisplay(r.dateIn||r.date)}</td><td>${formatTimeDisplay(r.timeIn)}</td>
+      <td>${formatDateDisplay(r.dateOut||'—')}</td><td>${formatTimeDisplay(r.timeOut)}</td>
+      <td>${dur === null ? '—' : fmtDuration(dur)}</td>
+      <td>${getStatus(r)}</td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+function printHTML(title, html){
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>${esc(title)}</title>
+    <style>
+      body { font-family: -apple-system, system-ui, sans-serif; font-size: 11px; padding: 20px; color: #0a0a0a; }
+      h1 { font-size: 17px; margin-bottom: 14px; }
+      .meta { font-size: 11px; color: #666; margin-bottom: 12px; }
+      table { width: 100%; border-collapse: collapse; }
+      th { background: #0a0a0a; color: #fff; padding: 7px 8px; text-align: left; font-size: 9px; text-transform: uppercase; }
+      td { padding: 6px 8px; border-bottom: 1px solid #e5e5e5; }
+      @media print { body { padding: 0; } }
+    </style></head><body><h1>${esc(title)}</h1><div class="meta">Generated: ${formatDateTimeDisplay(pktNow().date, pktNow().time)} PKT</div>${html}</body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(() => { w.print(); w.close(); }, 250);
+}
+function exportPDF(){ printHTML('DR Report', buildPrintTable(getReportFiltered())); }
+function printReport(){ printHTML('DR Report', buildPrintTable(getReportFiltered())); }
+function printAging(){
+  const rows = records.filter(r => {
+    const s = getStatus(r);
+    return s === 'PENDING OFFLOADING' || s === 'IN TRANSIT';
+  }).sort(compareRecords);
+  printHTML('Active Vehicles Report', buildPrintTable(rows));
+}
+function exportJSON(){
+  downloadFile(`DR_backup_${pktNow().date}.json`, JSON.stringify(records, null, 2), 'application/json');
+  toast('JSON backup downloaded');
+}
+async function importJSONFile(file){
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if(!Array.isArray(data)) throw new Error('Invalid backup format — expected array');
+    const ok = await requirePassword(`Import ${data.length} record(s)`);
+    if(!ok) return;
+    setDbState('syncing','Importing…');
+    const clean = data.filter(r => r && r.drNumber);
+    const result = await dbUpsert(clean);
+    toast(`Imported / updated ${result.length} records`);
+    await loadAllRecords(); updateFootCount(); renderActiveView(); setDbState('connected','Live');
+  } catch(e){
+    setDbState('error','Error');
+    toast('Import failed: ' + (e.message||e), 'error');
+  }
+}
+
+/* ============================================================
+   BULK IMPORT
+   ============================================================ */
+function parseBulkText(text){
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  const rows = [];
+  const errors = [];
+  lines.forEach((line, idx) => {
+    const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+    if(idx === 0 && /plan\s*id|^sn?o?$/i.test((cols[1]||'').trim())) return; // skip header
+    const [sno, planId, drNum, vehicle, site, date, timeIn, status, remarks, stuffing] = cols.map(c => (c||'').trim());
+    if(!planId && !drNum && !vehicle) return;
+    if(!planId || !drNum || !vehicle){
+      errors.push(`Row ${idx + 1}: missing Plan ID / DR / Vehicle`);
+      return;
+    }
+    rows.push({
+      planId, drNumber: drNum, vehicleNumber: vehicle, site, date,
+      dateIn: timeIn ? date : '',
+      timeIn: timeIn || '',
+      palletized: (/non/i.test(stuffing) ? 'NON-PALLETIZED' : 'PALLETIZED'),
+      remarks: remarks || '',
+      dbms: 'NO', dateOut: '', timeOut: '',
+      discrepancy: '', discrepancyDetail: '', receive: '', wms: 'NO'
+    });
+  });
+  return { rows, errors };
+}
+function renderBulkPreview(parsed){
+  const area = $('#bulkPreviewArea');
+  const { rows, errors } = parsed;
+  if(!rows.length && !errors.length){ area.innerHTML = ''; return; }
+  const existing = new Set(records.map(r => String(r.drNumber).toLowerCase()));
+  const updateExisting = $('#bulkUpdateExisting')?.checked;
+  const preview = rows.slice(0, 100).map(r => {
+    const isDup = existing.has(String(r.drNumber).toLowerCase());
+    return `<tr class="${isDup && !updateExisting ? 'partial-row' : ''}">
+      <td>${esc(r.planId)}</td><td>${esc(r.drNumber)}</td><td>${esc(r.vehicleNumber)}</td>
+      <td>${esc(r.site||'—')}</td><td>${esc(r.date||'—')}</td>
+      <td>${esc(r.timeIn||'—')}</td>
+      <td>${isDup ? `<span class="badge ${updateExisting?'green':'yellow'}">${updateExisting?'UPDATE':'SKIP (exists)'}</span>` : '<span class="badge green">NEW</span>'}</td>
+    </tr>`;
+  }).join('');
+  area.innerHTML = `
+    <div class="import-preview">
+      <div class="ip-head">
+        <strong>Preview</strong>
+        <span class="tag ok">${rows.length} valid</span>
+        ${errors.length ? `<span class="tag err">${errors.length} error(s)</span>` : ''}
+        ${rows.length > 100 ? `<span class="tag warn">Showing first 100</span>` : ''}
+      </div>
+      <div class="ip-body">
+        <table><thead><tr>
+          <th>Plan</th><th>DR</th><th>Vehicle</th><th>Site</th><th>Date</th><th>Time In</th><th>Action</th>
+        </tr></thead><tbody>${preview}</tbody></table>
+      </div>
+      ${errors.length ? `<div class="import-errors">${errors.map(e => `<div>${esc(e)}</div>`).join('')}</div>` : ''}
+    </div>`;
+}
+async function bulkImport(){
+  const text = $('#bulkImportText').value;
+  if(!text.trim()){ toast('Nothing to import','error'); return; }
+  const parsed = parseBulkText(text);
+  if(!parsed.rows.length){ toast('No valid rows found','error'); renderBulkPreview(parsed); return; }
+  const updateExisting = $('#bulkUpdateExisting')?.checked;
+  const ok = await requirePassword(`Import ${parsed.rows.length} record(s)`);
+  if(!ok) return;
+  setDbState('syncing','Importing…');
+  try {
+    let result;
+    if(updateExisting){
+      result = await dbUpsert(parsed.rows);
+    } else {
+      const existing = new Set(records.map(r => String(r.drNumber).toLowerCase()));
+      const fresh = parsed.rows.filter(r => !existing.has(String(r.drNumber).toLowerCase()));
+      result = await dbBulkInsert(fresh);
+    }
+    toast(`Imported ${result.length} record(s)`);
+    await loadAllRecords(); updateFootCount(); renderActiveView(); renderBulkPreview(parseBulkText(text));
+    setDbState('connected','Live');
+  } catch(e){ setDbState('error','Error'); toast('Import failed: '+(e.message||e),'error'); }
+}
+
+/* ============================================================
+   SCHEMA MODAL
+   ============================================================ */
+function showSchemaModal(){
+  $('#schemaSqlView').textContent = SCHEMA_SQL;
+  $('#schemaModal').classList.add('show');
+}
+
+/* ============================================================
+   CONFIG MODAL
+   ============================================================ */
+function openConfigModal(isFirst = false){
+  $('#cfgUrl').value = localStorage.getItem(CONFIG_URL_KEY) || DEFAULT_URL;
+  $('#cfgKey').value = localStorage.getItem(CONFIG_KEY_KEY) || DEFAULT_KEY;
+  $('#configError').textContent = '';
+  $('#configCancelBtn').style.display = isFirst ? 'none' : 'inline-flex';
+  $('#configConnectBtn').textContent = isFirst ? 'Connect' : 'Save & Reconnect';
   $('#configModal').classList.add('show');
-  setTimeout(()=>$('#cfgUrl').focus(),60);
+  $('#configModal').dataset.first = isFirst ? '1' : '0';
+  setTimeout(()=>$('#cfgUrl').focus(), 60);
 }
-function hideConfigModal(){ $('#configModal').classList.remove('show'); }
-async function doConnect(){
-  const url=$('#cfgUrl').value.trim().replace(/\/$/,'');
-  const key=$('#cfgKey').value.trim();
-  if(!url||!key){ $('#configError').textContent='Both URL and key are required.'; return; }
-  const btn=$('#configConnectBtn'); btn.disabled=true; btn.textContent='Connecting…';
+async function connectFromConfig(){
+  const url = $('#cfgUrl').value.trim();
+  const key = $('#cfgKey').value.trim();
+  if(!url || !key){ $('#configError').textContent = 'Both URL and key are required'; return; }
+  $('#configError').textContent = '';
   setDbState('connecting','Connecting…');
-  const result=await connectDb(url,key);
-  if(result===true){
-    localStorage.setItem(CONFIG_URL_KEY,url); localStorage.setItem(CONFIG_KEY_KEY,key);
-    try {
-      await loadAllRecords(); updateFootCount(); hideConfigModal(); setDbState('connected','Live');
-      toast(`Connected — loaded ${records.length} record(s)`); renderActiveView(); renderBackupStats();
-    } catch(e){ $('#configError').textContent='Connected but failed to load: '+e.message; btn.disabled=false; btn.textContent='Connect'; setDbState('error','Error'); }
-  } else { $('#configError').textContent='Connection failed: '+result.error; btn.disabled=false; btn.textContent='Connect'; setDbState('error','Error'); }
+  const res = await connectDb(url, key);
+  if(res === true){
+    localStorage.setItem(CONFIG_URL_KEY, url);
+    localStorage.setItem(CONFIG_KEY_KEY, key);
+    $('#configModal').classList.remove('show');
+    await loadAllRecords();
+    updateFootCount(); renderActiveView();
+    setDbState('connected','Live');
+    toast('Connected to Supabase');
+  } else {
+    setDbState('error','Error');
+    $('#configError').textContent = res.error || 'Connection failed';
+  }
 }
-function showSchemaModal(){ $('#schemaSqlView').textContent=SCHEMA_SQL; $('#schemaModal').classList.add('show'); }
-async function copySql(){ try{ await navigator.clipboard.writeText(SCHEMA_SQL); toast('SQL copied to clipboard'); } catch(e){ toast('Copy failed — select manually','error'); } }
 
 /* ============================================================
    EVENT DELEGATION
    ============================================================ */
-document.addEventListener('click', e=>{
-  /* Pagination */
-  const pg = e.target.closest('.pg-btn[data-page]');
-  if(pg){
-    if(pg.disabled) return;
-    const p = parseInt(pg.dataset.page, 10);
-    if(!isNaN(p)) goToPage(p);
+document.addEventListener('click', async (e) => {
+  const navBtn = e.target.closest('#nav button');
+  if(navBtn){ navigate(navBtn.dataset.view); return; }
+
+  const pageBtn = e.target.closest('.pg-btn');
+  if(pageBtn && !pageBtn.disabled && pageBtn.dataset.page){
+    const p = Number(pageBtn.dataset.page);
+    if(Number.isFinite(p) && p >= 1) goToPage(p);
     return;
   }
-  const el=e.target.closest('[data-action],[data-view],[data-preset],[data-edit-id]');
-  if(!el) return;
-  if(el.dataset.view){ navigate(el.dataset.view); return; }
-  if(el.dataset.preset){ setPreset(el.dataset.preset); return; }
-  if(el.dataset.editId){ selectRecordForEdit(el.dataset.editId); return; }
-  const action=el.dataset.action, id=el.dataset.id;
+
+  const chip = e.target.closest('.chip[data-preset]');
+  if(chip){
+    $$('.chip[data-preset]').forEach(x => x.classList.remove('active'));
+    chip.classList.add('active');
+    reportPreset = chip.dataset.preset;
+    const cr = $('#customRange');
+    if(cr) cr.classList.toggle('show', reportPreset === 'custom');
+    if(reportPreset === 'custom'){
+      if(!$('#rFrom').value) $('#rFrom').value = addDays(pktNow().date, -30);
+      if(!$('#rTo').value) $('#rTo').value = pktNow().date;
+    }
+    renderReports();
+    return;
+  }
+
+  const editItem = e.target.closest('[data-edit-id]');
+  if(editItem){ selectRecordForEdit(editItem.dataset.editId); return; }
+
+  const actionEl = e.target.closest('[data-action]');
+  if(!actionEl) return;
+  const action = actionEl.dataset.action;
+
   switch(action){
-    case 'save-dr': handleSave(); break;
-    case 'update-dr': handleSave(); break;
-    case 'clear-form': clearForm(); break;
-    case 'now-in': $('#timeIn').value=pktNow().time; break;
-    case 'now-out': $('#timeOut').value=pktNow().time; break;
-    case 'goto-add': navigate('add'); break;
-    case 'set-timein': openTimeInModal(id); break;
-    case 'close-dr': openCloseModal(id); break;
-    case 'final-close-dr': openFinalCloseModal(id); break;
-    case 'edit-dr': navigate('add'); selectRecordForEdit(id); break;
-    case 'delete-dr': deleteRecord(id); break;
-    case 'modal-cancel': closeModal(); break;
-    case 'modal-save': saveClose(); break;
-    case 'modal-now': $('#modalTimeOut').value=pktNow().time; break;
-    case 'final-cancel': closeFinalCloseModal(); break;
-    case 'final-save': saveFinalClose(); break;
-    case 'final-now': $('#finalCloseTimeOut').value=pktNow().time; break;
-    case 'ti-cancel': closeTimeInModal(); break;
-    case 'ti-save': saveTimeIn(); break;
-    case 'ti-now': $('#tiTime').value=pktNow().time; break;
-    case 'auth-submit': submitAuth(); break;
-    case 'auth-cancel': finishAuth(false); break;
-    case 'export-csv': exportCSV(); break;
-    case 'export-pdf': exportPDF(); break;
-    case 'print-report': printReport(); break;
-    case 'print-aging': printAgingReport(); break;
-    case 'export-json': exportJSON(); break;
-    case 'import-json': $('#importFile').click(); break;
-    case 'clear-all': clearAllData(); break;
-    case 'clear-filters': clearFilters(); break;
-    case 'bulk-preview': bulkPreviewNow(); break;
-    case 'bulk-import': bulkImportNow(); break;
-    case 'bulk-upload': $('#bulkImportFile').click(); break;
-    case 'bulk-clear': bulkClear(); break;
-    case 'config-connect': doConnect(); break;
-    case 'config-cancel': hideConfigModal(); break;
-    case 'copy-sql': copySql(); break;
-    case 'show-schema': showSchemaModal(); break;
-    case 'schema-close': $('#schemaModal').classList.remove('show'); break;
-    case 'reconfigure': showConfigModal(); break;
+    case 'goto-add': navigate('add'); return;
+    case 'clear-form': clearForm(); return;
+    case 'save-dr':
+    case 'update-dr': await handleSave(); return;
+    case 'now-in': { const n = pktNow(); $('#dateIn').value = n.date; $('#timeIn').value = n.time; return; }
+    case 'now-out': { const n = pktNow(); $('#dateOut').value = n.date; $('#timeOut').value = n.time; return; }
+    case 'set-timein': openTimeInModal(actionEl.dataset.id); return;
+    case 'close-dr': openCloseModal(actionEl.dataset.id); return;
+    case 'final-close-dr': openFinalCloseModal(actionEl.dataset.id); return;
+    case 'edit-dr': await selectRecordForEdit(actionEl.dataset.id); return;
+    case 'delete-dr': await deleteRecord(actionEl.dataset.id); return;
+
+    case 'modal-cancel': $('#closeModal').classList.remove('show'); closingId = null; return;
+    case 'modal-save': await saveClose(); return;
+    case 'modal-now': { const n = pktNow(); $('#modalDateOut').value = n.date; $('#modalTimeOut').value = n.time; return; }
+
+    case 'final-cancel': $('#finalCloseModal').classList.remove('show'); finalClosingId = null; return;
+    case 'final-save': await saveFinalClose(); return;
+    case 'final-now': { const n = pktNow(); $('#finalCloseDateOut').value = n.date; $('#finalCloseTimeOut').value = n.time; return; }
+
+    case 'ti-cancel': $('#timeInModal').classList.remove('show'); timeInId = null; return;
+    case 'ti-save': await saveTimeIn(); return;
+    case 'ti-now': { const n = pktNow(); $('#tiDate').value = n.date; $('#tiTime').value = n.time; return; }
+
+    case 'auth-cancel': finishAuth(false); return;
+    case 'auth-submit': submitAuth(); return;
+
+    case 'reconfigure': openConfigModal(false); return;
+    case 'show-schema': showSchemaModal(); return;
+    case 'config-cancel': {
+      const wasFirst = $('#configModal').dataset.first === '1';
+      if(!wasFirst) $('#configModal').classList.remove('show');
+      return;
+    }
+    case 'config-connect': await connectFromConfig(); return;
+    case 'schema-close': $('#schemaModal').classList.remove('show'); return;
+    case 'copy-sql': {
+      navigator.clipboard.writeText(SCHEMA_SQL).then(() => toast('SQL copied'), () => toast('Copy failed','error'));
+      return;
+    }
+
+    case 'export-json': exportJSON(); return;
+    case 'import-json': $('#importFile').click(); return;
+    case 'clear-all': {
+      if(!records.length){ toast('No records to clear','info'); return; }
+      const ok = await requirePassword(`Delete all ${records.length} records`);
+      if(!ok) return;
+      try {
+        setDbState('syncing','Deleting…');
+        await dbDeleteAll();
+        records = [];
+        toast('All records deleted');
+        updateFootCount(); renderActiveView(); setDbState('connected','Live');
+      } catch(err){ setDbState('error','Error'); toast('Delete failed: '+(err.message||err),'error'); }
+      return;
+    }
+
+    case 'export-csv': exportCSV(); return;
+    case 'export-pdf': exportPDF(); return;
+    case 'print-report': printReport(); return;
+    case 'print-aging': printAging(); return;
+
+    case 'bulk-preview': {
+      const parsed = parseBulkText($('#bulkImportText').value);
+      renderBulkPreview(parsed);
+      return;
+    }
+    case 'bulk-import': await bulkImport(); return;
+    case 'bulk-upload': $('#bulkImportFile').click(); return;
+    case 'bulk-clear': {
+      $('#bulkImportText').value = '';
+      $('#bulkPreviewArea').innerHTML = '';
+      return;
+    }
   }
 });
 
 /* ============================================================
-   FILTER BAR
+   OTHER EVENT LISTENERS
    ============================================================ */
-function buildFilterBar(){
-  const bar=document.createElement('div');
-  bar.id='filterBar'; bar.className='filter-bar'; bar.style.display='none';
-  bar.innerHTML=`
-    <div class="field"><label>Date</label><input type="date" id="fDate"></div>
-    <div class="field" id="fStatusField"><label>Status</label>
-      <select id="fStatus">
-        <option value="">All Statuses</option>
-        <option value="IN TRANSIT">In Transit</option>
-        <option value="PENDING OFFLOADING">Pending Offloading</option>
-        <option value="PARTIALLY CLOSED">Partially Closed</option>
-        <option value="CLOSED">Closed</option>
-      </select>
-    </div>
-    <div class="field"><label>Site</label><input type="text" id="fSite" placeholder="e.g. 7"></div>
-    <div class="field"><label>Stuffing</label>
-      <select id="fPallet"><option value="">All</option><option value="PALLETIZED">Palletized</option><option value="NON-PALLETIZED">Non-Palletized</option></select>
-    </div>
-    <div class="field"><label>Vehicle</label><input type="text" id="fVehicle" placeholder="e.g. SMA-112"></div>
-    <button class="btn btn-ghost btn-sm" data-action="clear-filters">${ic('x',13)} Clear</button>`;
-  document.body.appendChild(bar);
-  $('#fDate').addEventListener('change',e=>{filters.date=e.target.value; recentPage=1; renderActiveView();});
-  $('#fStatus').addEventListener('change',e=>{filters.status=e.target.value; renderActiveView();});
-  $('#fSite').addEventListener('input',e=>{filters.site=e.target.value; recentPage=1; renderActiveView();});
-  $('#fPallet').addEventListener('change',e=>{filters.pallet=e.target.value; recentPage=1; renderActiveView();});
-  $('#fVehicle').addEventListener('input',e=>{filters.vehicle=e.target.value; recentPage=1; renderActiveView();});
-}
-function clearFilters(){
-  filters={search:'',date:'',status:'',site:'',pallet:'',vehicle:''};
-  recentPage=1;
-  ['fDate','fStatus','fSite','fPallet','fVehicle','globalSearch'].forEach(id=>{const e=$('#'+id); if(e) e.value='';});
-  renderActiveView(); toast('Filters cleared','info');
-}
+$('#hamburger')?.addEventListener('click', openSidebar);
+$('#overlay')?.addEventListener('click', closeSidebar);
+$('#refreshBtn')?.addEventListener('click', refreshData);
+$('#dbStatusBtn')?.addEventListener('click', () => openConfigModal(false));
+$('#globalSearch')?.addEventListener('input', (e) => {
+  filters.search = e.target.value;
+  recentPage = 1;
+  renderActiveView();
+});
+$('#editListSearch')?.addEventListener('input', renderEditList);
+
+['rFrom','rTo'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('change', () => { if(reportPreset === 'custom') renderReports(); });
+});
+
+document.querySelectorAll('input[name="disc"]').forEach(el => {
+  el.addEventListener('change', () => {
+    const isYes = document.querySelector('input[name="disc"]:checked')?.value === 'YES';
+    $('#discDetailWrap').style.display = isYes ? 'block' : 'none';
+  });
+});
+
+$('#bulkImportFile')?.addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const text = await f.text();
+  $('#bulkImportText').value = text;
+  renderBulkPreview(parseBulkText(text));
+  e.target.value = '';
+});
+
+$('#importFile')?.addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if(!f) return;
+  await importJSONFile(f);
+  e.target.value = '';
+});
+
+$('#authPassword')?.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); submitAuth(); }
+});
 
 /* ============================================================
-   INIT
+   BOOT
    ============================================================ */
-async function init(){
-  buildFilterBar();
-  $('#hamburger').addEventListener('click',openSidebar);
-  $('#overlay').addEventListener('click',closeSidebar);
-  $('#globalSearch').addEventListener('input',e=>{filters.search=e.target.value; recentPage=1; renderActiveView();});
-  $('#refreshBtn').addEventListener('click',refreshData);
-  $('#editListSearch').addEventListener('input',renderEditList);
-  $('#dbStatusBtn').addEventListener('click',()=>navigate('backup'));
-  ['planId','drNumber','vehicleNumber','site','remarks','date','timeIn','timeOut'].forEach(id=>{
-    const el=$('#'+id); if(el) el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); handleSave();}});
-  });
-  $$('input[name="disc"]').forEach(inp=>inp.addEventListener('change',e=>setDiscrepancy(e.target.value)));
-  $('#rFrom').addEventListener('change',()=>{reportRange.from=$('#rFrom').value; reportPreset='custom'; $$('.chip[data-preset]').forEach(c=>c.classList.toggle('active',c.dataset.preset==='custom')); $('#customRange').classList.add('show'); renderReports();});
-  $('#rTo').addEventListener('change',()=>{reportRange.to=$('#rTo').value; reportPreset='custom'; $$('.chip[data-preset]').forEach(c=>c.classList.toggle('active',c.dataset.preset==='custom')); $('#customRange').classList.add('show'); renderReports();});
-  $('#closeModal').addEventListener('click',e=>{if(e.target.id==='closeModal') closeModal();});
-  $('#finalCloseModal').addEventListener('click',e=>{if(e.target.id==='finalCloseModal') closeFinalCloseModal();});
-  $('#timeInModal').addEventListener('click',e=>{if(e.target.id==='timeInModal') closeTimeInModal();});
-  $('#authModal').addEventListener('click',e=>{if(e.target.id==='authModal') finishAuth(false);});
-  $('#schemaModal').addEventListener('click',e=>{if(e.target.id==='schemaModal') $('#schemaModal').classList.remove('show');});
-  document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape') return;
-    if($('#closeModal').classList.contains('show')) closeModal();
-    else if($('#finalCloseModal').classList.contains('show')) closeFinalCloseModal();
-    else if($('#timeInModal').classList.contains('show')) closeTimeInModal();
-    else if($('#authModal').classList.contains('show')) finishAuth(false);
-    else if($('#schemaModal').classList.contains('show')) $('#schemaModal').classList.remove('show');
-  });
-  $('#modalTimeOut').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); saveClose();}});
-  $('#finalCloseTimeOut').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); saveFinalClose();}});
-  $('#tiTime').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); saveTimeIn();}});
-  $('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); submitAuth();}});
-  $('#importFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; if(f) importJSON(f); e.target.value='';});
-  $('#bulkImportFile').addEventListener('change',e=>{
-    const f=e.target.files&&e.target.files[0];
-    if(f){ const reader=new FileReader(); reader.onload=ev=>{$('#bulkImportText').value=ev.target.result; bulkPreviewNow();}; reader.readAsText(f); }
-    e.target.value='';
-  });
-  $('#bulkUpdateExisting').addEventListener('change',()=>{if(bulkPreview) renderBulkPreview(bulkPreview);});
-  $('#rFrom').value=addDays(pktNow().date,-6);
-  $('#rTo').value=pktNow().date;
-  setPreset('all');
-  setDefaultDate();
-  updateFootCount(); updateClock(); navigate('dashboard');
-
-  let url=localStorage.getItem(CONFIG_URL_KEY)||DEFAULT_URL;
-  let key=localStorage.getItem(CONFIG_KEY_KEY)||DEFAULT_KEY;
-  if(!localStorage.getItem(CONFIG_URL_KEY)) localStorage.setItem(CONFIG_URL_KEY,url);
-  if(!localStorage.getItem(CONFIG_KEY_KEY)) localStorage.setItem(CONFIG_KEY_KEY,key);
-
+async function boot(){
   setDbState('connecting','Connecting…');
-  const result=await connectDb(url,key);
-  if(result===true){
-    try {
-      await loadAllRecords(); updateFootCount(); setDbState('connected','Live'); renderActiveView();
-      toast(`Connected — loaded ${records.length} record(s)`,'info');
-    } catch(e){
-      setDbState('error','Error');
-      showConfigModal('Connected but failed to load records. Ensure the schema has been run: '+e.message);
-    }
+  updateClock(); updateFootCount();
+  renderDashboard();
+
+  const url = localStorage.getItem(CONFIG_URL_KEY) || DEFAULT_URL;
+  const key = localStorage.getItem(CONFIG_KEY_KEY) || DEFAULT_KEY;
+
+  const res = await connectDb(url, key);
+  if(res === true){
+    setDbState('connected','Live');
+    try { await loadAllRecords(); }
+    catch(e){ console.error(e); setDbState('error','Error'); toast('Load failed: '+(e.message||e),'error'); }
+    updateFootCount(); renderActiveView();
   } else {
     setDbState('error','Error');
-    showConfigModal('Could not connect: '+(result.error||'Unknown error'));
+    openConfigModal(true);
+    $('#configError').textContent = res.error || 'Connection failed';
   }
 
-  setInterval(()=>{ updateClock(); updateLiveCells(); if(currentView==='dashboard') renderDashboard(); },1000);
+  setInterval(updateClock, 1000);
+  setInterval(updateLiveCells, 30000);
+  setInterval(() => { if(dbState === 'connected') refreshData().catch(()=>{}); }, 120000);
 }
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
-else init();
+
+boot();
 </script>
 </body>
 </html>
