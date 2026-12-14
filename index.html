@@ -18,6 +18,7 @@
   --yellow:#eab308; --yellow-bg:#fef9c3; --yellow-tx:#854d0e;
   --orange:#f97316; --orange-bg:#ffedd5; --orange-tx:#9a3412;
   --red:#dc2626; --red-bg:#fee2e2; --red-tx:#991b1b;
+  --purple:#7c3aed; --purple-bg:#ede9fe; --purple-tx:#5b21b6;
 }
 html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;
@@ -164,6 +165,8 @@ code{background:var(--hover);padding:2px 6px;border-radius:4px;font-size:12px;fo
 .btn-danger:hover{background:#b91c1c}
 .btn-danger-outline{background:var(--card);border:1px solid var(--red);color:var(--red)}
 .btn-danger-outline:hover{background:var(--red);color:#fff}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-purple:hover{background:#6d28d9}
 .btn-sm{padding:7px 13px;font-size:12px;border-radius:9px;min-height:34px}
 .btn-sm svg{width:13px;height:13px}
 .btn-xs{padding:5px 10px;font-size:11.5px;border-radius:8px;min-height:28px;font-weight:600}
@@ -188,6 +191,8 @@ tbody td{padding:11px 12px;border-bottom:1px solid var(--border);white-space:now
 tbody tr:nth-child(even){background:#fcfcfc}
 tbody tr:hover{background:var(--hover)}
 tbody tr:last-child td{border-bottom:0}
+tbody tr.partial-row{background:var(--purple-bg)!important}
+tbody tr.partial-row:hover{background:#ddd6fe!important}
 td.num{color:var(--muted);font-weight:600}
 td.mono{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text)}
 td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:italic;background:var(--card)!important}
@@ -197,6 +202,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .badge svg{width:11px;height:11px}
 .badge.transit{background:var(--hover-2);color:var(--text);border:1px solid var(--border-2)}
 .badge.pending{background:var(--black);color:#fff}
+.badge.partial{background:var(--purple);color:#fff}
 .badge.closed{background:var(--card);color:var(--text);border:1.5px solid var(--black)}
 .badge.green{background:var(--green-bg);color:var(--green-tx)}
 .badge.yellow{background:var(--yellow-bg);color:var(--yellow-tx)}
@@ -219,8 +225,6 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .rstat .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
 .rstat .v{font-size:22px;font-weight:800;color:var(--text);margin-top:5px;
   font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-
-/* Pagination */
 .pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding:14px 16px;border-top:1px solid var(--border);background:var(--card);border-radius:0 0 12px 12px;margin-top:-1px}
 .pagination .pg-info{font-size:12px;color:var(--muted);font-weight:500}
@@ -234,7 +238,6 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 .pagination .pg-btn:disabled{opacity:.4;cursor:not-allowed}
 .pagination .pg-btn svg{width:12px;height:12px}
 .pagination .pg-ellipsis{padding:0 6px;color:var(--muted-2);font-weight:700}
-
 .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,.55);display:none;align-items:center;
   justify-content:center;z-index:200;padding:16px;backdrop-filter:blur(3px);overflow-y:auto}
 .modal-backdrop.show{display:flex}
@@ -362,16 +365,24 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 @keyframes fadeInLabel{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 .dev-credit .dc-text .dc-name{font-size:16px;color:var(--text);font-weight:800;
   letter-spacing:-.2px;line-height:1.2;display:flex;align-items:center;gap:6px}
+/* TYPEWRITER — continuous loop: type → hold → delete → repeat */
 .dev-credit .dc-text .dc-name .typewriter{display:inline-block;overflow:hidden;white-space:nowrap;width:0;
   border-right:2px solid var(--black);vertical-align:bottom;
-  animation:typewrite 2s steps(10, end) .8s forwards, blinkCaret .75s step-end .8s infinite}
-@keyframes typewrite{from{width:0}to{width:10.5ch}}
+  animation:
+    typewriterLoop 22s linear 0s infinite,
+    blinkCaret .75s step-end 0s infinite}
+@keyframes typewriterLoop{
+  0%   { width: 0; animation-timing-function: steps(10, end); }
+  7%   { width: 10.5ch; animation-timing-function: linear; }
+  93%  { width: 10.5ch; animation-timing-function: steps(10, end); }
+  100% { width: 0; }
+}
 @keyframes blinkCaret{0%,100%{border-color:transparent}50%{border-color:var(--black)}}
-.dev-credit .dc-text .dc-name .star-icon{width:15px;height:15px;color:var(--black);opacity:0;
-  animation:starSpin .8s cubic-bezier(.34,1.56,.64,1) 3.1s forwards}
-@keyframes starSpin{from{opacity:0;transform:rotate(-180deg) scale(0)}to{opacity:1;transform:rotate(0) scale(1)}}
+.dev-credit .dc-text .dc-name .star-icon{width:15px;height:15px;color:var(--black);
+  animation:starPulse 2s ease-in-out infinite}
+@keyframes starPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.85}}
 .dev-credit .dc-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:11.5px;
-  color:var(--muted);font-weight:500;opacity:0;animation:fadeInRight .6s ease-out 3.3s forwards}
+  color:var(--muted);font-weight:500;opacity:0;animation:fadeInRight .6s ease-out 1.5s forwards}
 @keyframes fadeInRight{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
 .dev-credit .dc-right strong{color:var(--text);font-weight:700}
 .dev-credit .dc-dot{width:4px;height:4px;border-radius:50%;background:var(--border-2);display:inline-block;margin:0 2px}
@@ -379,7 +390,6 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
   .dev-credit{padding:18px 16px;gap:14px}
   .dev-credit .dc-badge{width:38px;height:38px;flex:0 0 38px;font-size:13px;border-radius:10px}
   .dev-credit .dc-text .dc-name{font-size:14px}
-  .dev-credit .dc-text .dc-name .typewriter{animation:typewrite 1.6s steps(10,end) .6s forwards,blinkCaret .75s step-end .6s infinite}
   .dev-credit .dc-right{font-size:10.5px;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -436,7 +446,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
             <h3>All DRs</h3>
             <span class="count-pill" id="recentTotalCount">0</span>
             <span class="spacer"></span>
-            <span class="subtle-tag">Pending by longest aging · Transit &amp; Closed after</span>
+            <span class="subtle-tag">Pending (longest aging) → Partially Closed → In Transit → Closed</span>
             <button class="btn btn-outline btn-sm" data-action="goto-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New DR</button>
           </div>
           <div class="table-wrap" id="recentTable"></div>
@@ -474,7 +484,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
               <div class="field"><label>Time In (PKT)</label><div class="input-row"><input type="time" id="timeIn"><button type="button" class="btn btn-ghost btn-sm" data-action="now-in">Now</button></div></div>
               <div class="field"><label>Time Out (PKT)</label><div class="input-row"><input type="time" id="timeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="now-out">Now</button></div></div>
             </div>
-            <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT (no aging) • Time In only → PENDING OFFLOADING (aging starts now) • Time In + Time Out → CLOSED</div>
+            <div class="hint mt-4"><strong>Status rules:</strong> No Time In → IN TRANSIT • Time In only → PENDING OFFLOADING • Time In + Time Out (Partial) → PARTIALLY CLOSED (needs final close) • Time In + Time Out (Received/Not Received) → CLOSED</div>
             <div class="form-actions">
               <button class="btn btn-primary" data-action="save-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save DR</button>
               <button class="btn btn-outline" data-action="update-dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Update / Close DR</button>
@@ -494,7 +504,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 
       <section class="view" id="view-pending">
         <div class="panel">
-          <div class="panel-head"><h3>Pending Offloading</h3><span class="count-pill" id="pendingCount">0</span><span class="spacer"></span><span class="subtle-tag">Aging starts at Time In</span></div>
+          <div class="panel-head"><h3>Pending Offloading</h3><span class="count-pill" id="pendingCount">0</span><span class="spacer"></span><span class="subtle-tag">Pending waiting · Partially Closed needs final close</span></div>
           <div id="pendingFilterSlot"></div>
           <div class="table-wrap" id="pendingTable"></div>
         </div>
@@ -502,7 +512,7 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
 
       <section class="view" id="view-closed">
         <div class="panel">
-          <div class="panel-head"><h3>Closed DRs</h3><span class="count-pill" id="closedCount">0</span></div>
+          <div class="panel-head"><h3>Closed DRs</h3><span class="count-pill" id="closedCount">0</span><span class="spacer"></span><span class="subtle-tag">Fully closed records · editable</span></div>
           <div id="closedFilterSlot"></div>
           <div class="table-wrap" id="closedTable"></div>
         </div>
@@ -528,13 +538,12 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
         <div class="panel"><div class="panel-head"><h3>Daily Receiving Performance</h3></div><div class="table-wrap" id="dailyTable"></div></div>
         <div class="panel"><div class="panel-head"><h3>Date-wise Vehicle Receiving History</h3></div><div class="table-wrap" id="historyTable"></div></div>
 
-        <!-- ACTIVE VEHICLES REPORT (Pending + In Transit combined) -->
         <div class="panel">
           <div class="panel-head">
             <h3>Active Vehicles Report</h3>
             <span class="count-pill" id="agingCount">0</span>
             <span class="spacer"></span>
-            <span class="subtle-tag">Pending Offloading + In Transit · pending sorted by longest wait</span>
+            <span class="subtle-tag">Pending Offloading + In Transit · pending by longest wait</span>
             <button class="btn btn-primary btn-sm" data-action="print-aging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Active Report</button>
           </div>
           <div class="table-wrap" id="agingTable"></div>
@@ -618,7 +627,12 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
     </div></div>
     <div id="discDetailWrap" style="display:none;margin-top:14px"><div class="field"><label>Discrepancy Detail *</label><textarea id="modalDiscDetail" rows="3" placeholder="Describe the discrepancy…"></textarea></div></div>
     <div id="receiveWrap" style="margin-top:14px"><div class="field"><label>Receive *</label>
-      <select id="modalReceive"><option value="RECEIVED">Received (Full)</option><option value="PARTIAL">Received (Partial)</option><option value="NOT RECEIVED">Not Received</option></select>
+      <select id="modalReceive">
+        <option value="RECEIVED">Received (Full)</option>
+        <option value="PARTIAL">Received (Partial) — will need final close</option>
+        <option value="NOT RECEIVED">Not Received</option>
+      </select>
+      <div class="hint">Selecting <strong>Received (Partial)</strong> will mark this as PARTIALLY CLOSED — one more Final Close is required.</div>
     </div></div>
     <div class="field mt-4"><label>WMS</label>
       <div class="switch-field"><span class="sf-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-6.22-8.56"/><path d="M22 4L12 14.01l-3-3"/></svg>WMS entry completed</span>
@@ -629,6 +643,31 @@ td.empty{text-align:center;padding:40px 12px;color:var(--muted-2);font-style:ita
     <div class="modal-actions">
       <button class="btn btn-ghost" data-action="modal-cancel">Cancel</button>
       <button class="btn btn-primary" data-action="modal-save">Save &amp; Close DR</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CLOSE MODAL (for PARTIALLY CLOSED records) -->
+<div class="modal-backdrop" id="finalCloseModal">
+  <div class="modal">
+    <h3>🔒 Final Close DR</h3>
+    <div class="sub">This DR was partially closed. Confirm the final receiving status to complete it.</div>
+    <div class="modal-info" id="finalCloseInfo"></div>
+    <div class="field"><label>Final Time Out (PKT) *</label><div class="input-row"><input type="time" id="finalCloseTimeOut"><button type="button" class="btn btn-ghost btn-sm" data-action="final-now">Now</button></div></div>
+    <div class="field mt-4"><label>Final Receive Status *</label>
+      <select id="finalCloseReceive">
+        <option value="RECEIVED">Received (Full)</option>
+        <option value="NOT RECEIVED">Not Received</option>
+      </select>
+      <div class="hint">Once saved, the record will be fully CLOSED and removed from Pending.</div>
+    </div>
+    <div class="field mt-4"><label>Update Discrepancy Detail (optional)</label>
+      <textarea id="finalCloseDiscDetail" rows="2" placeholder="Leave blank to keep existing detail…"></textarea>
+    </div>
+    <div class="hint" id="finalCloseHint"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-action="final-cancel">Cancel</button>
+      <button class="btn btn-purple" data-action="final-save">✓ Complete &amp; Final Close</button>
     </div>
   </div>
 </div>
@@ -773,7 +812,9 @@ const SVG_PATHS = {
   alert:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
   x:'<path d="M18 6L6 18M6 6l12 12"/>',
   chevL:'<path d="M15 18l-6-6 6-6"/>',
-  chevR:'<path d="M9 18l6-6-6-6"/>'
+  chevR:'<path d="M9 18l6-6-6-6"/>',
+  edit:'<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  purple:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/>'
 };
 function ic(name, size=16){ return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG_PATHS[name]||''}</svg>`; }
 
@@ -797,6 +838,7 @@ let records = [];
 let dbState = 'connecting';
 let currentView = 'dashboard';
 let closingId = null;
+let finalClosingId = null;
 let timeInId = null;
 let editingId = null;
 let reportPreset = 'all';
@@ -892,20 +934,26 @@ function finishAuth(ok){ $('#authModal').classList.remove('show'); const r=authR
 function submitAuth(){ if($('#authPassword').value===ADMIN_PASSWORD) finishAuth(true); else { $('#authError').textContent='Incorrect password. Try again.'; $('#authPassword').value=''; $('#authPassword').focus(); } }
 
 /* ============================================================
-   DERIVED
+   DERIVED — Status includes PARTIALLY CLOSED
    ============================================================ */
-function getStatus(r){ if(!r.timeIn) return 'IN TRANSIT'; if(!r.timeOut) return 'PENDING OFFLOADING'; return 'CLOSED'; }
-function statusBadge(s){ const map={'IN TRANSIT':'transit','PENDING OFFLOADING':'pending','CLOSED':'closed'}; const icons={'IN TRANSIT':'truck','PENDING OFFLOADING':'clock','CLOSED':'check'}; return `<span class="badge ${map[s]}">${ic(icons[s],11)} ${s}</span>`; }
+function getStatus(r){
+  if(!r.timeIn) return 'IN TRANSIT';
+  if(!r.timeOut) return 'PENDING OFFLOADING';
+  if(r.receive === 'PARTIAL') return 'PARTIALLY CLOSED';
+  return 'CLOSED';
+}
+function statusBadge(s){
+  const map={'IN TRANSIT':'transit','PENDING OFFLOADING':'pending','PARTIALLY CLOSED':'partial','CLOSED':'closed'};
+  const icons={'IN TRANSIT':'truck','PENDING OFFLOADING':'clock','PARTIALLY CLOSED':'purple','CLOSED':'check'};
+  return `<span class="badge ${map[s]}">${ic(icons[s],11)} ${s}</span>`;
+}
 function palletBadge(v){ if(v==='NON-PALLETIZED') return `<span class="badge grey">NON-PALLETIZED</span>`; return `<span class="badge blue">PALLETIZED</span>`; }
 function boolBadge(v){ return v==='YES'?`<span class="badge dark">${ic('checkSm',11)} YES</span>`:`<span class="badge grey">NO</span>`; }
 function wmsBadge(v){ return v==='YES'?`<span class="badge dark">${ic('checkSm',11)} DONE</span>`:`<span class="badge grey">—</span>`; }
 function discrepancyBadge(r){ if(r.discrepancy==='YES') return `<span class="badge red" title="${esc(r.discrepancyDetail||'')}">${ic('alert',11)} YES</span>`; if(r.discrepancy==='NO') return `<span class="badge green">${ic('checkSm',11)} NO</span>`; return `<span class="badge grey">—</span>`; }
-function receiveBadge(v){ if(v==='RECEIVED') return `<span class="badge dark">RECEIVED</span>`; if(v==='PARTIAL') return `<span class="badge yellow">PARTIAL</span>`; if(v==='NOT RECEIVED') return `<span class="badge red">NOT RECEIVED</span>`; return `<span class="badge grey">—</span>`; }
+function receiveBadge(v){ if(v==='RECEIVED') return `<span class="badge dark">RECEIVED</span>`; if(v==='PARTIAL') return `<span class="badge partial">PARTIAL</span>`; if(v==='NOT RECEIVED') return `<span class="badge red">NOT RECEIVED</span>`; return `<span class="badge grey">—</span>`; }
 
-/* ---------- Aging: ONLY for PENDING OFFLOADING ----------
-   IN TRANSIT → returns null (aging has not started — no Time In yet)
-   PENDING    → ms since Time In (aging active)
-   CLOSED     → returns null (aging ended — use offloadMs for duration) */
+/* Aging — only PENDING OFFLOADING actively ages */
 function pendingWaitMs(r){
   if(!r.timeIn) return null;
   const t = pktToMs(r.date, r.timeIn);
@@ -936,19 +984,19 @@ function agingCellFor(r){
     const b = agingBucket(age);
     return `<span class="badge ${b.cls}" title="${b.label}">${fmtDuration(age)}</span>`;
   }
+  if(st === 'PARTIALLY CLOSED'){
+    return `<span class="badge partial" title="Awaiting final close">Awaiting final</span>`;
+  }
   if(st === 'IN TRANSIT'){
     return `<span class="badge ghost">Not arrived</span>`;
   }
   return `<span class="badge ghost">Completed</span>`;
 }
 
-/* Sort comparator for combined active lists & dashboard:
-   Group 1: PENDING (longest wait first)
-   Group 2: IN TRANSIT (newest updated first)
-   Group 3: CLOSED (newest updated first) */
+/* Sort: Pending (longest wait) → Partial (newest first) → In Transit (newest) → Closed (newest) */
 function compareRecords(a, b){
   const sa = getStatus(a), sb = getStatus(b);
-  const rank = s => s === 'PENDING OFFLOADING' ? 0 : s === 'IN TRANSIT' ? 1 : 2;
+  const rank = s => s === 'PENDING OFFLOADING' ? 0 : s === 'PARTIALLY CLOSED' ? 1 : s === 'IN TRANSIT' ? 2 : 3;
   const ra = rank(sa), rb = rank(sb);
   if(ra !== rb) return ra - rb;
   if(sa === 'PENDING OFFLOADING'){
@@ -964,8 +1012,8 @@ const VIEW_META = {
   dashboard:{title:'Dashboard',sub:'Live overview of vehicle receiving'},
   add:{title:'Add / Edit DR',sub:'Browse existing records or create a new DR'},
   transit:{title:'In Transit',sub:'Vehicles without Time In — aging not started'},
-  pending:{title:'Pending Offloading',sub:'Vehicles at receiving waiting to be offloaded'},
-  closed:{title:'Closed DRs',sub:'Completed receiving records'},
+  pending:{title:'Pending Offloading',sub:'Pending waiting · Partial needs final close'},
+  closed:{title:'Closed DRs',sub:'Fully closed records'},
   reports:{title:'Reports & Analytics',sub:'Performance insights and exports'},
   backup:{title:'Data Backup',sub:'Backup, restore and manage stored data'}
 };
@@ -982,8 +1030,7 @@ function navigate(view){
       const slot=$('#'+view+'FilterSlot');
       if(slot && filterBar.parentElement!==slot) slot.appendChild(filterBar);
       filterBar.style.display='flex';
-      if(statusField) statusField.style.display=(view==='closed')?'block':'none';
-      if(view!=='closed'){ filters.status=''; const sel=$('#fStatus'); if(sel) sel.value=''; }
+      if(statusField) statusField.style.display=(view==='closed'||view==='pending')?'block':'none';
     } else filterBar.style.display='none';
   }
   if(view==='add'){ setDefaultDate(); renderEditList(); }
@@ -1025,24 +1072,23 @@ function matchesFilters(r){
 
 /* ============================================================
    DASHBOARD — All DRs with Pagination
-   Sort: Pending (longest wait first) → In Transit → Closed
    ============================================================ */
 function renderDashboard(){
   const total=records.length;
   const transit=records.filter(r=>getStatus(r)==='IN TRANSIT').length;
   const pending=records.filter(r=>getStatus(r)==='PENDING OFFLOADING').length;
+  const partial=records.filter(r=>getStatus(r)==='PARTIALLY CLOSED').length;
   const closedRecs=records.filter(r=>getStatus(r)==='CLOSED');
   const closed=closedRecs.length;
   const durations=closedRecs.map(offloadMs).filter(v=>v!==null);
   const avg=durations.length?durations.reduce((a,b)=>a+b,0)/durations.length:null;
-  const sites=new Set(records.map(r=>r.site).filter(Boolean)).size;
   const cards=[
     {label:'Total DRs',value:total,sub:'All records',icon:'file',emphasis:true},
-    {label:'In Transit',value:transit,sub:'No Time In · not aging',icon:'truck'},
+    {label:'In Transit',value:transit,sub:'No Time In',icon:'truck'},
     {label:'Pending Offloading',value:pending,sub:'Aging active',icon:'clock'},
-    {label:'Closed DRs',value:closed,sub:'Completed',icon:'check'},
-    {label:'Active Sites',value:sites,sub:'Distinct sites',icon:'mapPin'},
-    {label:'Avg Offloading',value:avg===null?'—':fmtDuration(avg),sub:'Across closed',icon:'timer'}
+    {label:'Partially Closed',value:partial,sub:'Needs final close',icon:'purple'},
+    {label:'Closed DRs',value:closed,sub:'Fully closed',icon:'check'},
+    {label:'Avg Offloading',value:avg===null?'—':fmtDuration(avg),sub:'Across fully closed',icon:'timer'}
   ];
   $('#dashCards').innerHTML=cards.map(c=>`
     <div class="card ${c.emphasis?'emphasis':''}">
@@ -1071,11 +1117,22 @@ function renderDashboard(){
   $('#recentTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Time In</th><th>Status</th><th>Aging</th>
+      <th>Date</th><th>Time In</th><th>Status</th><th>Aging</th><th>Action</th>
     </tr></thead><tbody>
       ${pageRows.map((r,i)=>{
         const st = getStatus(r);
-        return `<tr>
+        const rowClass = st === 'PARTIALLY CLOSED' ? 'partial-row' : '';
+        let actionBtn = '';
+        if(st === 'IN TRANSIT'){
+          actionBtn = `<button class="btn btn-primary btn-xs" data-action="set-timein" data-id="${r.id}">${ic('clock',12)} Time In</button>`;
+        } else if(st === 'PENDING OFFLOADING'){
+          actionBtn = `<button class="btn btn-primary btn-xs" data-action="close-dr" data-id="${r.id}">${ic('checkSm',12)} Close</button>`;
+        } else if(st === 'PARTIALLY CLOSED'){
+          actionBtn = `<button class="btn btn-purple btn-xs" data-action="final-close-dr" data-id="${r.id}">${ic('checkSm',12)} Final Close</button>`;
+        } else {
+          actionBtn = `<button class="btn btn-ghost btn-xs" data-action="edit-dr" data-id="${r.id}">${ic('edit',12)} Edit</button>`;
+        }
+        return `<tr class="${rowClass}">
           <td class="num">${start + i + 1}</td>
           <td>${esc(r.planId)}</td>
           <td><strong>${esc(r.drNumber)}</strong></td>
@@ -1085,6 +1142,7 @@ function renderDashboard(){
           <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
           <td>${statusBadge(st)}</td>
           <td>${agingCellFor(r)}</td>
+          <td>${actionBtn}</td>
         </tr>`;
       }).join('')}
     </tbody></table>`;
@@ -1099,7 +1157,6 @@ function buildPaginationHTML(current, totalPages, startIdx, endIdx, totalCount){
       <div></div>
     </div>`;
   }
-  /* Build page buttons: first, prev, ±2 around current, next, last */
   const buttons = [];
   const addBtn = (p, label, active, disabled) => {
     buttons.push(`<button class="pg-btn ${active?'active':''}" ${disabled?'disabled':''} data-page="${p}">${label}</button>`);
@@ -1126,7 +1183,6 @@ function buildPaginationHTML(current, totalPages, startIdx, endIdx, totalCount){
 function goToPage(p){
   recentPage = p;
   renderDashboard();
-  /* Scroll the recent table into view */
   const el = $('#recentTable');
   if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -1145,7 +1201,7 @@ function renderEditList(){
   if(!list.length){ listEl.innerHTML=`<div class="empty-list">${q?'No records match your search':'No records yet'}</div>`; return; }
   listEl.innerHTML=list.map(r=>{
     const st=getStatus(r);
-    const stCls={'IN TRANSIT':'transit','PENDING OFFLOADING':'pending','CLOSED':'closed'}[st];
+    const stCls={'IN TRANSIT':'transit','PENDING OFFLOADING':'pending','PARTIALLY CLOSED':'partial','CLOSED':'closed'}[st];
     return `<div class="edit-item ${editingId===r.id?'active':''}" data-edit-id="${r.id}">
       <div class="ei-top"><strong>${esc(r.drNumber)}</strong><span class="badge ${stCls}" style="font-size:9px;padding:2px 7px">${st}</span></div>
       <div class="ei-sub">Plan ${esc(r.planId||'—')} · ${esc(r.vehicleNumber||'—')} · Site ${esc(r.site||'—')}</div>
@@ -1161,7 +1217,7 @@ async function selectRecordForEdit(id){
 }
 
 /* ============================================================
-   IN TRANSIT — NO AGING COLUMN
+   IN TRANSIT — NO AGING
    ============================================================ */
 function renderTransit(){
   const list=records.filter(r=>getStatus(r)==='IN TRANSIT').filter(matchesFilters).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -1191,51 +1247,72 @@ function renderTransit(){
 }
 
 /* ============================================================
-   PENDING — AGING ACTIVE
+   PENDING — includes PENDING + PARTIALLY CLOSED
    ============================================================ */
 function renderPending(){
-  const list=records.filter(r=>getStatus(r)==='PENDING OFFLOADING').filter(matchesFilters).sort((a,b)=>pktToMs(a.date,a.timeIn)-pktToMs(b.date,b.timeIn));
+  const list=records.filter(r=>{
+    const st = getStatus(r);
+    return st === 'PENDING OFFLOADING' || st === 'PARTIALLY CLOSED';
+  }).filter(matchesFilters).sort(compareRecords);
   $('#pendingCount').textContent=list.length;
-  if(!list.length){ $('#pendingTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="12">No vehicles pending offloading.</td></tr></tbody></table>`; return; }
+  if(!list.length){ $('#pendingTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="13">No pending or partially closed vehicles.</td></tr></tbody></table>`; return; }
   $('#pendingTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
-      <th>Date</th><th>Time In</th><th>Stuffing</th><th>Remarks</th>
-      <th>Waiting</th><th>Aging</th><th>Action</th>
+      <th>Date</th><th>Time In</th><th>Time Out</th><th>Stuffing</th>
+      <th>Waiting</th><th>Aging</th><th>Status</th><th>Action</th>
     </tr></thead><tbody>
-      ${list.map((r,i)=>{ const w=pendingWaitMs(r)||0; return `<tr>
-        <td class="num">${i+1}</td>
-        <td>${esc(r.planId)}</td>
-        <td><strong>${esc(r.drNumber)}</strong></td>
-        <td>${esc(r.vehicleNumber)}</td>
-        <td>${esc(r.site||'—')}</td>
-        <td>${formatDateDisplay(r.date)}</td>
-        <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
-        <td>${palletBadge(r.palletized)}</td>
-        <td>${esc(r.remarks||'—')}</td>
-        <td class="mono" data-live="pending" data-date="${r.date}" data-timein="${r.timeIn}">${fmtDuration(w)}</td>
-        <td data-live="aging" data-date="${r.date}" data-timein="${r.timeIn}">${agingBadge(w)}</td>
-        <td><div class="tbl-actions">
-          <button class="btn btn-primary btn-xs" data-action="close-dr" data-id="${r.id}">${ic('checkSm',12)} Close</button>
-          <button class="btn btn-ghost btn-xs btn-icon" data-action="delete-dr" data-id="${r.id}" title="Delete">${ic('x',12)}</button>
-        </div></td>
-      </tr>`; }).join('')}
+      ${list.map((r,i)=>{
+        const st = getStatus(r);
+        const isPartial = st === 'PARTIALLY CLOSED';
+        const w = isPartial ? null : pendingWaitMs(r);
+        const rowClass = isPartial ? 'partial-row' : '';
+        const timeOutCell = isPartial ? formatTimeDisplay(r.timeOut) : '—';
+        const waitingCell = isPartial
+          ? `<span class="badge ghost">Awaiting final</span>`
+          : `<span class="mono" data-live="pending" data-date="${r.date}" data-timein="${r.timeIn}">${fmtDuration(w||0)}</span>`;
+        const agingCell = isPartial
+          ? `<span class="badge partial">Partial</span>`
+          : `<span data-live="aging" data-date="${r.date}" data-timein="${r.timeIn}">${agingBadge(w||0)}</span>`;
+        const actionBtns = isPartial
+          ? `<button class="btn btn-purple btn-xs" data-action="final-close-dr" data-id="${r.id}">${ic('checkSm',12)} Final Close</button>
+             <button class="btn btn-ghost btn-xs btn-icon" data-action="edit-dr" data-id="${r.id}" title="Edit">${ic('edit',12)}</button>
+             <button class="btn btn-ghost btn-xs btn-icon" data-action="delete-dr" data-id="${r.id}" title="Delete">${ic('x',12)}</button>`
+          : `<button class="btn btn-primary btn-xs" data-action="close-dr" data-id="${r.id}">${ic('checkSm',12)} Close</button>
+             <button class="btn btn-ghost btn-xs btn-icon" data-action="edit-dr" data-id="${r.id}" title="Edit">${ic('edit',12)}</button>
+             <button class="btn btn-ghost btn-xs btn-icon" data-action="delete-dr" data-id="${r.id}" title="Delete">${ic('x',12)}</button>`;
+        return `<tr class="${rowClass}">
+          <td class="num">${i+1}</td>
+          <td>${esc(r.planId)}</td>
+          <td><strong>${esc(r.drNumber)}</strong></td>
+          <td>${esc(r.vehicleNumber)}</td>
+          <td>${esc(r.site||'—')}</td>
+          <td>${formatDateDisplay(r.date)}</td>
+          <td class="mono">${formatTimeDisplay(r.timeIn)}</td>
+          <td class="mono">${timeOutCell}</td>
+          <td>${palletBadge(r.palletized)}</td>
+          <td>${waitingCell}</td>
+          <td>${agingCell}</td>
+          <td>${statusBadge(st)}</td>
+          <td><div class="tbl-actions">${actionBtns}</div></td>
+        </tr>`;
+      }).join('')}
     </tbody></table>`;
 }
 
 /* ============================================================
-   CLOSED
+   CLOSED — fully closed only, with Edit button
    ============================================================ */
 function renderClosed(){
-  const list=records.filter(r=>getStatus(r)==='CLOSED').filter(matchesFilters).filter(r=>!filters.status||filters.status==='CLOSED')
+  const list=records.filter(r=>getStatus(r)==='CLOSED').filter(matchesFilters)
     .sort((a,b)=>pktToMs(b.date,b.timeOut)-pktToMs(a.date,a.timeOut));
   $('#closedCount').textContent=list.length;
-  if(!list.length){ $('#closedTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="17">No closed DRs yet.</td></tr></tbody></table>`; return; }
+  if(!list.length){ $('#closedTable').innerHTML=`<table><tbody><tr><td class="empty" colspan="18">No fully closed DRs yet.</td></tr></tbody></table>`; return; }
   $('#closedTable').innerHTML=`
     <table><thead><tr>
       <th>S.No</th><th>Plan ID</th><th>DR Number</th><th>Vehicle</th><th>Site</th>
       <th>Date</th><th>In</th><th>Out</th><th>Duration</th>
-      <th>Stuffing</th><th>Remarks</th><th>DBMS</th><th>WMS</th><th>Disc.</th><th>Receive</th><th>Status</th><th></th>
+      <th>Stuffing</th><th>Remarks</th><th>DBMS</th><th>WMS</th><th>Disc.</th><th>Receive</th><th>Status</th><th>Action</th>
     </tr></thead><tbody>
       ${list.map((r,i)=>`<tr>
         <td class="num">${i+1}</td>
@@ -1254,7 +1331,10 @@ function renderClosed(){
         <td>${discrepancyBadge(r)}</td>
         <td>${receiveBadge(r.receive)}</td>
         <td>${statusBadge('CLOSED')}</td>
-        <td><button class="btn btn-ghost btn-xs btn-icon" data-action="delete-dr" data-id="${r.id}" title="Delete">${ic('x',12)}</button></td>
+        <td><div class="tbl-actions">
+          <button class="btn btn-ghost btn-xs btn-icon" data-action="edit-dr" data-id="${r.id}" title="Edit">${ic('edit',12)}</button>
+          <button class="btn btn-ghost btn-xs btn-icon" data-action="delete-dr" data-id="${r.id}" title="Delete">${ic('x',12)}</button>
+        </div></td>
       </tr>`).join('')}
     </tbody></table>`;
 }
@@ -1339,7 +1419,7 @@ function validateForm(d){
 }
 
 /* ============================================================
-   SAVE
+   SAVE (create or update)
    ============================================================ */
 async function handleSave(){
   if(!supabase){ toast('Not connected','error'); return; }
@@ -1356,10 +1436,12 @@ async function handleSave(){
         const dup=records.find(x=>x.id!==rec.id && x.drNumber.toLowerCase()===data.drNumber.toLowerCase());
         if(dup){ toast(`DR "${data.drNumber}" already exists on another record`,'error'); setDbState('connected','Live'); return; }
       }
+      /* If user entered a NEW timeOut on a record without one → open close modal to capture receive/discrepancy */
       if(data.timeOut && !rec.timeOut){
         Object.assign(rec,{planId:data.planId,drNumber:data.drNumber,vehicleNumber:data.vehicleNumber,site:data.site,date:data.date,palletized:data.palletized,remarks:data.remarks,dbms:data.dbms,timeIn:data.timeIn});
         openCloseModal(rec.id,data.timeOut); setDbState('connected','Live'); return;
       }
+      /* Preserve existing timeOut and receive/discrepancy/wms fields if not supplied */
       if(rec.timeOut && !data.timeOut) data.timeOut=rec.timeOut;
       const updated=await dbUpdate(rec.id,{...rec,...data});
       const idx=records.findIndex(x=>x.id===rec.id); if(idx>=0) records[idx]=updated;
@@ -1410,7 +1492,7 @@ async function saveTimeIn(){
 }
 
 /* ============================================================
-   CLOSE DR
+   CLOSE DR (initial close — pending → closed or partially closed)
    ============================================================ */
 function setDiscrepancy(v){
   $$('input[name="disc"]').forEach(i=>{ i.checked=(i.value===v); });
@@ -1449,15 +1531,82 @@ async function saveClose(){
   const btn=document.querySelector('[data-action="modal-save"]'); if(btn) btn.disabled=true;
   setDbState('syncing','Closing…');
   try {
-    const updated=await dbUpdate(r.id,{...r,timeOut:t,discrepancy:disc,discrepancyDetail:(disc==='YES')?detail:'',receive:(disc==='YES')?'':recv,wms});
+    const payload = {
+      ...r,
+      timeOut:t,
+      discrepancy:disc,
+      discrepancyDetail:(disc==='YES')?detail:'',
+      receive:(disc==='YES')?'':recv,
+      wms
+    };
+    const updated=await dbUpdate(r.id,payload);
     const idx=records.findIndex(x=>x.id===r.id); if(idx>=0) records[idx]=updated;
     const dur=offloadMs(updated);
-    const discMsg=(disc==='YES')?' · Discrepancy':` · ${recv}`;
-    const wmsMsg=(wms==='YES')?' · WMS done':'';
-    closeModal(); toast(`DR ${updated.drNumber} closed · ${fmtDuration(dur)}${discMsg}${wmsMsg}`);
+    const newStatus = getStatus(updated);
+    const durMsg = disc==='YES' ? 'Discrepancy recorded' : recv;
+    const finalMsg = newStatus === 'PARTIALLY CLOSED' ? ' — PARTIALLY CLOSED, needs Final Close' : '';
+    closeModal(); toast(`DR ${updated.drNumber} · ${fmtDuration(dur)} · ${durMsg}${finalMsg}`, newStatus==='PARTIALLY CLOSED'?'info':'success');
     renderActiveView(); setDbState('connected','Live');
   } catch(e){ $('#modalHint').textContent='Save failed: '+e.message; $('#modalHint').className='hint warn'; setDbState('error','Error'); }
   finally { if(btn) btn.disabled=false; }
+}
+
+/* ============================================================
+   FINAL CLOSE (for PARTIALLY CLOSED records)
+   ============================================================ */
+function openFinalCloseModal(id){
+  const r=records.find(x=>x.id===id); if(!r) return;
+  if(getStatus(r) !== 'PARTIALLY CLOSED'){ toast('This DR is not partially closed','info'); return; }
+  finalClosingId=id;
+  $('#finalCloseInfo').innerHTML=`
+    <div class="row"><span>Plan ID</span><span>${esc(r.planId)}</span></div>
+    <div class="row"><span>DR Number</span><span>${esc(r.drNumber)}</span></div>
+    <div class="row"><span>Vehicle</span><span>${esc(r.vehicleNumber)}</span></div>
+    <div class="row"><span>Site</span><span>${esc(r.site||'—')}</span></div>
+    <div class="row"><span>Date</span><span>${formatDateDisplay(r.date)}</span></div>
+    <div class="row"><span>Time In</span><span>${formatTimeDisplay(r.timeIn)}</span></div>
+    <div class="row"><span>Original Time Out</span><span>${formatTimeDisplay(r.timeOut)}</span></div>
+    <div class="row"><span>Original Receive</span><span><span class="badge partial">PARTIAL</span></span></div>`;
+  $('#finalCloseTimeOut').value = r.timeOut || pktNow().time;
+  $('#finalCloseReceive').value = 'RECEIVED';
+  $('#finalCloseDiscDetail').value = '';
+  $('#finalCloseHint').textContent = '';
+  $('#finalCloseHint').className = 'hint';
+  $('#finalCloseModal').classList.add('show');
+  setTimeout(()=>$('#finalCloseTimeOut').focus(),60);
+}
+function closeFinalCloseModal(){ $('#finalCloseModal').classList.remove('show'); finalClosingId=null; }
+async function saveFinalClose(){
+  const r=records.find(x=>x.id===finalClosingId);
+  if(!r){ closeFinalCloseModal(); return; }
+  const t = $('#finalCloseTimeOut').value;
+  const recv = $('#finalCloseReceive').value;
+  const detail = $('#finalCloseDiscDetail').value.trim();
+  if(!t){ $('#finalCloseHint').textContent='Please enter a final Time Out.'; $('#finalCloseHint').className='hint warn'; return; }
+  if(!recv){ $('#finalCloseHint').textContent='Please select a final receive status.'; $('#finalCloseHint').className='hint warn'; return; }
+  const btn=document.querySelector('[data-action="final-save"]'); if(btn) btn.disabled=true;
+  setDbState('syncing','Final closing…');
+  try {
+    const payload = {
+      ...r,
+      timeOut: t,
+      receive: recv,
+      discrepancyDetail: detail || r.discrepancyDetail || '',
+      updatedAt: new Date().toISOString()
+    };
+    const updated = await dbUpdate(r.id, payload);
+    const idx = records.findIndex(x=>x.id===r.id);
+    if(idx>=0) records[idx]=updated;
+    const dur = offloadMs(updated);
+    closeFinalCloseModal();
+    toast(`DR ${updated.drNumber} FINALLY CLOSED · ${fmtDuration(dur)} · ${recv}`);
+    renderActiveView();
+    setDbState('connected','Live');
+  } catch(e){
+    $('#finalCloseHint').textContent='Save failed: '+e.message;
+    $('#finalCloseHint').className='hint warn';
+    setDbState('error','Error');
+  } finally { if(btn) btn.disabled=false; }
 }
 
 /* ============================================================
@@ -1624,6 +1773,7 @@ function getReportRecords(){
 function computeReportStats(rows){
   const transit=rows.filter(r=>getStatus(r)==='IN TRANSIT');
   const pending=rows.filter(r=>getStatus(r)==='PENDING OFFLOADING');
+  const partial=rows.filter(r=>getStatus(r)==='PARTIALLY CLOSED');
   const closed=rows.filter(r=>getStatus(r)==='CLOSED');
   const durations=closed.map(offloadMs).filter(v=>v!==null);
   const avg=durations.length?durations.reduce((a,b)=>a+b,0)/durations.length:null;
@@ -1637,7 +1787,8 @@ function computeReportStats(rows){
   const dbmsCount=rows.filter(r=>r.dbms==='YES').length;
   const wmsCount=rows.filter(r=>r.wms==='YES').length;
   const sites=new Set(rows.map(r=>r.site).filter(Boolean)).size;
-  return {total:rows.length,transit:transit.length,pending:pending.length,closed:closed.length,avg,max,over4,over6,palletized,nonPalletized,discrepancies,dbmsCount,wmsCount,sites};
+  return {total:rows.length,transit:transit.length,pending:pending.length,partial:partial.length,closed:closed.length,
+    avg,max,over4,over6,palletized,nonPalletized,discrepancies,dbmsCount,wmsCount,sites};
 }
 function renderReports(){
   if(reportPreset!=='all' && !reportRange.from && !reportRange.to) reportRange={from:pktNow().date,to:pktNow().date};
@@ -1645,7 +1796,8 @@ function renderReports(){
   $('#rangeLabel').textContent=reportPreset==='all'?`All records (${rows.length})`:`${formatDateDisplay(reportRange.from)} → ${formatDateDisplay(reportRange.to)}`;
   const cards=[
     {l:'Total DRs Received',v:stats.total},{l:'Vehicles In Transit',v:stats.transit},
-    {l:'Pending Offloading',v:stats.pending},{l:'Closed DRs',v:stats.closed},
+    {l:'Pending Offloading',v:stats.pending},{l:'Partially Closed',v:stats.partial},
+    {l:'Fully Closed DRs',v:stats.closed},
     {l:'Avg Offloading Duration',v:stats.avg===null?'—':fmtDuration(stats.avg)},
     {l:'Max Offloading Duration',v:stats.max===null?'—':fmtDuration(stats.max)},
     {l:'Pending > 4 Hours',v:stats.over4},{l:'Pending > 6 Hours',v:stats.over6},
@@ -1694,12 +1846,12 @@ function renderReports(){
 }
 
 /* ============================================================
-   ACTIVE VEHICLES REPORT — PENDING + IN TRANSIT COMBINED
+   ACTIVE VEHICLES REPORT — PENDING + IN TRANSIT
    ============================================================ */
 function getActiveRecords(){
   return records.filter(r=>{
     const st = getStatus(r);
-    if(st === 'CLOSED') return false;
+    if(st !== 'PENDING OFFLOADING' && st !== 'IN TRANSIT') return false;
     if(reportRange.from && r.date < reportRange.from) return false;
     if(reportRange.to   && r.date > reportRange.to)   return false;
     return matchesSearch(r);
@@ -1711,9 +1863,7 @@ function renderActiveReport(){
   const rows = getActiveRecords()
     .map(r => ({ ...r, _age: pendingWaitMs(r), _status: getStatus(r) }))
     .sort(compareRecords);
-
   $('#agingCount').textContent = rows.length;
-
   if(!rows.length){
     el.innerHTML = `<table><tbody><tr><td class="empty" colspan="8">No active vehicles (Pending + In Transit) in this period.</td></tr></tbody></table>`;
     return;
@@ -1741,7 +1891,6 @@ function renderActiveReport(){
               <td><span class="badge ${b.cls}">${b.label}</span></td>
             </tr>`;
           }
-          /* In Transit — no aging */
           return `<tr>
             <td class="num">${i+1}</td>
             <td>${formatDateDisplay(r.date)}</td>
@@ -1903,7 +2052,7 @@ function exportCSV(){
   if(!rows.length){ toast('No records to export','error'); return; }
   const header=['S.No','Plan ID','DR Number','Vehicle Number','Site','Date','Stuffing','Remarks','DBMS','Time In','Time Out','Status','Offloading Duration (mins)','Offloading Duration (readable)','WMS','Discrepancy','Discrepancy Detail','Receive'];
   const body=rows.map((r,i)=>{
-    const st=getStatus(r); const dur=st==='CLOSED'?offloadMs(r):null;
+    const st=getStatus(r); const dur=(st==='CLOSED'||st==='PARTIALLY CLOSED')?offloadMs(r):null;
     return [i+1,r.planId,r.drNumber,r.vehicleNumber,r.site||'',r.date,(r.palletized||'PALLETIZED'),r.remarks||'',r.dbms||'NO',
       r.timeIn?formatTimeDisplay(r.timeIn):'',r.timeOut?formatTimeDisplay(r.timeOut):'',st,
       dur===null?'':Math.round(dur/60000),dur===null?'':fmtDuration(dur),
@@ -1916,12 +2065,12 @@ function exportCSV(){
 function buildPrintableReport(){
   const rows=getReportRecords().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   const stats=computeReportStats(rows); const now=pktNow();
-  const statLines=[['Total DRs',stats.total],['In Transit',stats.transit],['Pending',stats.pending],['Closed',stats.closed],
+  const statLines=[['Total DRs',stats.total],['In Transit',stats.transit],['Pending',stats.pending],['Partially Closed',stats.partial],['Closed',stats.closed],
     ['Avg Offloading',stats.avg===null?'—':fmtDuration(stats.avg)],['Max Offloading',stats.max===null?'—':fmtDuration(stats.max)],
     ['Pending > 4h',stats.over4],['Pending > 6h',stats.over6],['Palletized',stats.palletized],['Non-Palletized',stats.nonPalletized],
     ['DBMS',stats.dbmsCount],['WMS',stats.wmsCount],['Discrepancies',stats.discrepancies],['Sites',stats.sites]];
   const tableRows=rows.map((r,i)=>{
-    const st=getStatus(r); const dur=st==='CLOSED'?fmtDuration(offloadMs(r)):'—';
+    const st=getStatus(r); const dur=(st==='CLOSED'||st==='PARTIALLY CLOSED')?fmtDuration(offloadMs(r)):'—';
     return `<tr><td>${i+1}</td><td>${esc(r.date)}</td><td>${esc(r.planId)}</td><td>${esc(r.drNumber)}</td><td>${esc(r.vehicleNumber)}</td><td>${esc(r.site||'—')}</td><td>${esc(r.palletized||'PALLETIZED')}</td><td>${r.timeIn?formatTimeDisplay(r.timeIn):'—'}</td><td>${r.timeOut?formatTimeDisplay(r.timeOut):'—'}</td><td>${dur}</td><td>${esc(r.remarks||'—')}</td><td>${esc(r.dbms||'—')}</td><td>${esc(r.wms||'—')}</td><td>${esc(r.discrepancy||'—')}${r.discrepancyDetail?' ('+esc(r.discrepancyDetail)+')':''}</td><td>${esc(r.receive||'—')}</td><td>${st}</td></tr>`;
   }).join('');
   const rangeLabel=reportPreset==='all'?'All Records':`${esc(formatDateDisplay(reportRange.from))} → ${esc(formatDateDisplay(reportRange.to))}`;
@@ -1964,12 +2113,14 @@ function renderBackupStats(){
   const el=$('#backupStats'); if(!el) return;
   const transit=records.filter(r=>getStatus(r)==='IN TRANSIT').length;
   const pending=records.filter(r=>getStatus(r)==='PENDING OFFLOADING').length;
+  const partial=records.filter(r=>getStatus(r)==='PARTIALLY CLOSED').length;
   const closed=records.filter(r=>getStatus(r)==='CLOSED').length;
   const disc=records.filter(r=>r.discrepancy==='YES').length;
   el.innerHTML=`
     <div class="rstat"><div class="l">Total</div><div class="v">${records.length}</div></div>
     <div class="rstat"><div class="l">In Transit</div><div class="v">${transit}</div></div>
     <div class="rstat"><div class="l">Pending</div><div class="v">${pending}</div></div>
+    <div class="rstat"><div class="l">Partial</div><div class="v">${partial}</div></div>
     <div class="rstat"><div class="l">Closed</div><div class="v">${closed}</div></div>
     <div class="rstat"><div class="l">Discrepancies</div><div class="v">${disc}</div></div>
     <div class="rstat"><div class="l">Status</div><div class="v" style="font-size:14px;margin-top:8px">${dbState==='connected'?'🟢 Live':dbState==='error'?'🔴 Error':'🟡 '+dbState}</div></div>`;
@@ -1988,7 +2139,7 @@ function renderBackupStats(){
 }
 function exportJSON(){
   if(!records.length){ toast('No records to back up','error'); return; }
-  const payload={app:'DR Tracking System',version:14,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
+  const payload={app:'DR Tracking System',version:15,exportedAt:new Date().toISOString(),exportedAtPKT:pktNow().date+' '+pktNow().timeSec,count:records.length,records};
   download(`DR_Backup_${pktNow().date}.json`,JSON.stringify(payload,null,2),'application/json'); toast('Backup file downloaded');
 }
 async function importJSON(file){
@@ -2062,7 +2213,7 @@ async function copySql(){ try{ await navigator.clipboard.writeText(SCHEMA_SQL); 
    EVENT DELEGATION
    ============================================================ */
 document.addEventListener('click', e=>{
-  /* Pagination click first */
+  /* Pagination */
   const pg = e.target.closest('.pg-btn[data-page]');
   if(pg){
     if(pg.disabled) return;
@@ -2085,10 +2236,15 @@ document.addEventListener('click', e=>{
     case 'goto-add': navigate('add'); break;
     case 'set-timein': openTimeInModal(id); break;
     case 'close-dr': openCloseModal(id); break;
+    case 'final-close-dr': openFinalCloseModal(id); break;
+    case 'edit-dr': navigate('add'); selectRecordForEdit(id); break;
     case 'delete-dr': deleteRecord(id); break;
     case 'modal-cancel': closeModal(); break;
     case 'modal-save': saveClose(); break;
     case 'modal-now': $('#modalTimeOut').value=pktNow().time; break;
+    case 'final-cancel': closeFinalCloseModal(); break;
+    case 'final-save': saveFinalClose(); break;
+    case 'final-now': $('#finalCloseTimeOut').value=pktNow().time; break;
     case 'ti-cancel': closeTimeInModal(); break;
     case 'ti-save': saveTimeIn(); break;
     case 'ti-now': $('#tiTime').value=pktNow().time; break;
@@ -2128,6 +2284,7 @@ function buildFilterBar(){
         <option value="">All Statuses</option>
         <option value="IN TRANSIT">In Transit</option>
         <option value="PENDING OFFLOADING">Pending Offloading</option>
+        <option value="PARTIALLY CLOSED">Partially Closed</option>
         <option value="CLOSED">Closed</option>
       </select>
     </div>
@@ -2169,17 +2326,20 @@ async function init(){
   $('#rFrom').addEventListener('change',()=>{reportRange.from=$('#rFrom').value; reportPreset='custom'; $$('.chip[data-preset]').forEach(c=>c.classList.toggle('active',c.dataset.preset==='custom')); $('#customRange').classList.add('show'); renderReports();});
   $('#rTo').addEventListener('change',()=>{reportRange.to=$('#rTo').value; reportPreset='custom'; $$('.chip[data-preset]').forEach(c=>c.classList.toggle('active',c.dataset.preset==='custom')); $('#customRange').classList.add('show'); renderReports();});
   $('#closeModal').addEventListener('click',e=>{if(e.target.id==='closeModal') closeModal();});
+  $('#finalCloseModal').addEventListener('click',e=>{if(e.target.id==='finalCloseModal') closeFinalCloseModal();});
   $('#timeInModal').addEventListener('click',e=>{if(e.target.id==='timeInModal') closeTimeInModal();});
   $('#authModal').addEventListener('click',e=>{if(e.target.id==='authModal') finishAuth(false);});
   $('#schemaModal').addEventListener('click',e=>{if(e.target.id==='schemaModal') $('#schemaModal').classList.remove('show');});
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape') return;
     if($('#closeModal').classList.contains('show')) closeModal();
+    else if($('#finalCloseModal').classList.contains('show')) closeFinalCloseModal();
     else if($('#timeInModal').classList.contains('show')) closeTimeInModal();
     else if($('#authModal').classList.contains('show')) finishAuth(false);
     else if($('#schemaModal').classList.contains('show')) $('#schemaModal').classList.remove('show');
   });
   $('#modalTimeOut').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); saveClose();}});
+  $('#finalCloseTimeOut').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); saveFinalClose();}});
   $('#tiTime').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); saveTimeIn();}});
   $('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); submitAuth();}});
   $('#importFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; if(f) importJSON(f); e.target.value='';});
